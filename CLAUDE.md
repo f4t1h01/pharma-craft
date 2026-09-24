@@ -8,6 +8,14 @@ Research-проект 4 курса CS. **Образовательная** веб
 В команде **три человека**, каждый работает со своим Claude. Этот файл — общие правила для всех
 трёх сессий. Личные настройки кладите в `CLAUDE.local.md` (он в .gitignore).
 
+| Кто | GitHub | Зона |
+|---|---|---|
+| Umidjon | @umidjon1521 | frontend: `apps/web`, `apps/landing` |
+| Sayidazam | @scullzz | backend: `apps/api`, `packages/contracts` |
+| Fatih | @f4t1h01 | `apps/chem-engine`, research, `infra/`, сервер, правила репо |
+
+Если задача залезает в чужую зону, предупреди пользователя: PR туда ревьюит владелец зоны.
+
 ## Начало каждой сессии
 
 1. На старте сессии автоматически запускается `pnpm doctor` (хук в `.claude/settings.json`).
