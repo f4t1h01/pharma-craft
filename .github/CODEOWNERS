@@ -1,0 +1,13 @@
+# Зоны ответственности: владелец зоны ревьюит PR в неё.
+# TODO: заменить @frontend-owner / @backend-owner / @chem-owner на реальные GitHub-ники.
+
+*                      @f4t1h01
+/apps/web/             @frontend-owner
+/apps/landing/         @frontend-owner
+/apps/api/             @backend-owner
+/packages/contracts/   @backend-owner @frontend-owner
+/apps/chem-engine/     @chem-owner
+/docs/research/        @chem-owner
+/infra/                @f4t1h01
+/CLAUDE.md             @f4t1h01
+/.claude/              @f4t1h01

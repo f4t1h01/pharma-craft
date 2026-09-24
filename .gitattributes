@@ -1,0 +1,6 @@
+# Normalize line endings so Windows and macOS/Linux teammates produce identical diffs
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.sdf binary

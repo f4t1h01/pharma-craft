@@ -1,0 +1,37 @@
+# deps
+node_modules/
+.pnpm-store/
+
+# build
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# env (commit only *.example)
+.env
+.env.*
+!.env.example
+infra/env/*.env
+!infra/env/*.env.example
+
+# claude: personal overrides stay local
+.claude/settings.local.json
+CLAUDE.local.md
+
+# os / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+coverage/
+*.log

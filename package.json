@@ -1,0 +1,33 @@
+{
+  "name": "pharma-craft",
+  "private": true,
+  "description": "PharmaCraft: interactive platform for pharmaceutical molecular modeling and analysis",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "setup": "pnpm install && pnpm --filter @pharma/chem-engine run setup && pnpm build:packages",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "build:packages": "turbo run build --filter=./packages/*",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "biome check . && pnpm --filter @pharma/chem-engine run lint",
+    "format": "biome check --write . && pnpm --filter @pharma/chem-engine run format",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.14",
+    "turbo": "2.11.3",
+    "typescript": "~6.0.3"
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "@parcel/watcher",
+      "unrs-resolver"
+    ]
+  }
+}

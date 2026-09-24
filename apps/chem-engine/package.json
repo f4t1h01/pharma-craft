@@ -1,0 +1,14 @@
+{
+  "name": "@pharma/chem-engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "pnpm/turbo wrapper around the Python (uv) chem-engine so `pnpm dev|test|lint` covers it too",
+  "scripts": {
+    "setup": "uv sync",
+    "dev": "uv run uvicorn chem_engine.main:app --reload --port 8000",
+    "test": "uv run pytest -q",
+    "typecheck": "uv run python -m compileall -q src",
+    "lint": "uv run ruff check . && uv run ruff format --check .",
+    "format": "uv run ruff check --fix . && uv run ruff format ."
+  }
+}

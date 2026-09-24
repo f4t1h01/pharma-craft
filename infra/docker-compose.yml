@@ -1,0 +1,57 @@
+# Server-only. Locally we run without Docker (see README).
+# One compose file for both environments; the env file + project name select test or prod:
+#   docker compose -p pharmacraft-test -f infra/docker-compose.yml --env-file infra/env/test.env up -d --build
+#   docker compose -p pharmacraft-prod -f infra/docker-compose.yml --env-file infra/env/prod.env up -d --build
+
+name: pharmacraft
+
+services:
+  chem-engine:
+    build:
+      context: ../apps/chem-engine
+    restart: unless-stopped
+    mem_limit: 700m
+    # internal only: reachable from api, not from outside
+    expose:
+      - "8000"
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    mem_limit: 400m
+    environment:
+      API_PORT: 3000
+      CHEM_ENGINE_URL: http://chem-engine:8000
+      CORS_ORIGIN: ${CORS_ORIGIN}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      - chem-engine
+    expose:
+      - "3000"
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/frontend.Dockerfile
+      args:
+        APP: web
+    restart: unless-stopped
+    mem_limit: 64m
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT}:80"
+
+  landing:
+    build:
+      context: ..
+      dockerfile: infra/docker/frontend.Dockerfile
+      args:
+        APP: landing
+        VITE_APP_URL: ${PUBLIC_WEB_URL}
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "${LANDING_PORT}:80"
