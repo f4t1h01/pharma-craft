@@ -85,10 +85,7 @@ const branch = sh('git rev-parse --is-inside-work-tree') && sh('git branch --sho
 if (!branch) fail('not a git repo (or detached HEAD)');
 else {
   if (branch === 'prod' || branch === 'test')
-    warn(
-      `on branch '${branch}'`,
-      'do not develop here: git switch dev (or a feat/* branch from dev)',
-    );
+    warn(`on branch '${branch}'`, 'do not develop here: git switch <your personal branch>');
   else ok(`branch ${branch}`);
 
   const dirty = sh('git status --porcelain');
@@ -114,7 +111,8 @@ else {
     }
     if (branch !== 'dev' && sh('git rev-parse --verify origin/dev')) {
       const behindDev = Number(sh('git rev-list --count HEAD..origin/dev') ?? 0);
-      if (behindDev > 0) warn(`${behindDev} commit(s) behind origin/dev`, 'git rebase origin/dev');
+      // merge, not rebase: personal branches are pushed, rebasing them would need a force-push
+      if (behindDev > 0) warn(`${behindDev} commit(s) behind origin/dev`, 'git merge origin/dev');
     }
   }
 }
