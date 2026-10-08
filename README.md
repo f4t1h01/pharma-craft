@@ -34,6 +34,7 @@ scripts/           doctor (проверка репо), guard-branches (хук Cl
 
 ## Как работаем
 
+- План работ и сроки: [docs/roadmap.md](docs/roadmap.md)
 - Правила для людей и для Claude: [CLAUDE.md](CLAUDE.md)
 - Ветки `dev → test → prod`: [docs/git-workflow.md](docs/git-workflow.md)
 - Сервер: [infra/README.md](infra/README.md)
