@@ -1,0 +1,305 @@
+% Week 10 practice session: PharmaCraft (Team ChemioSims)
+% Uses IEEEtran (conference) if installed; otherwise an IEEE-like fallback layout.
+\newif\ifieee
+\IfFileExists{IEEEtran.cls}{\ieeetrue}{\ieeefalse}
+\ifieee
+  \documentclass[conference]{IEEEtran}
+\else
+  \documentclass[10pt,twocolumn,letterpaper]{article}
+  \usepackage[margin=0.75in,columnsep=0.25in,top=0.8in,bottom=0.9in]{geometry}
+  \usepackage{mathptmx}
+  \usepackage[T1]{fontenc}
+  \makeatletter
+  \renewcommand\thesection{\Roman{section}}
+  \renewcommand\thesubsection{\Alph{subsection}}
+  \def\@seccntformat#1{\csname the#1\endcsname.\ }
+  \renewcommand\section{\@startsection{section}{1}{\z@}{1.4ex plus .3ex}{0.8ex}{\centering\normalfont\small\scshape}}
+  \renewcommand\subsection{\@startsection{subsection}{2}{\z@}{1.0ex plus .2ex}{0.5ex}{\normalfont\itshape}}
+  \makeatother
+  \setlength{\parindent}{1em}
+  \usepackage{caption}
+  \captionsetup{font=footnotesize,labelfont=footnotesize,labelsep=period}
+\fi
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.multipart,fit,backgrounds,calc}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=0pt,topsep=2pt,parsep=0pt}
+
+\begin{document}
+
+\title{PharmaCraft: IMRaD Outline, Architecture Views and MVP Definition\\
+\large Week 10 Practice Session --- Team ChemioSims}
+
+\ifieee
+\author{\IEEEauthorblockN{Umidjon Gofurov, Saidazamxon Rasulhujaev, Mehmmet Fatih Shaxin}
+\IEEEauthorblockA{BS in Computer Science, Central Asian University, Uzbekistan\\
+Supervisor: Dr. Eugene Castro \quad|\quad Attendance ID: \underline{\hspace{2.2cm}}}}
+\maketitle
+\else
+\twocolumn[{%
+\begin{center}
+{\LARGE\bfseries PharmaCraft: IMRaD Outline, Architecture Views\\ and MVP Definition\par}
+\vspace{0.4em}
+{\large Week 10 Practice Session --- Team ChemioSims\par}
+\vspace{0.6em}
+{\large Umidjon Gofurov, Saidazamxon Rasulhujaev, and Mehmmet Fatih Shaxin\par}
+{\small\itshape BS in Computer Science, Central Asian University, Uzbekistan\par}
+{\small Supervisor: Dr. Eugene Castro \quad$|$\quad Attendance ID: \underline{\hspace{2.2cm}}\par}
+\end{center}
+\vspace{0.8em}
+}]
+\fi
+
+\begin{abstract}
+This document accompanies the PharmaCraft project (an interactive, browser-based platform for edit--analyze--compare analysis of drug-like molecules with RDKit). It contains (i) a one-page IMRaD outline of the planned article, (ii) the deployment map, repository file structure and class diagram, and (iii) the MVP defined with the MoSCoW method, with its Must features and evaluation metrics.
+\end{abstract}
+
+%==================================================================
+\section{IMRaD Outline}
+%==================================================================
+
+\subsection{Introduction}
+\begin{itemize}
+\item \textbf{Background:} drug-likeness rules (Lipinski, Veber, QED) are calculated from a SMILES string, not measured; RDKit, PubChem and SwissADME make the data public \cite{lipinski,veber,qed,rdkit}.
+\item \textbf{Gap:} the workflow is split across tools, coding is a barrier, feedback is slow, and the reliability of numbers is unclear (e.g., Crippen logP vs.\ XLogP3 \cite{crippen,xlogp3}).
+\item \textbf{Problems and questions:} RP1 responsiveness on CPU-only hardware, RP2 usability for non-programmers, RP3 reliability. RQ1: $t_{95}\le 1$\,s? RQ2: mean SUS $\ge 68$? RQ3: agreement with PubChem?
+\item \textbf{Contributions:} (i) architecture separating chemistry from the UI, (ii) unified edit--analyze--compare workflow, (iii) reproducible evaluation protocol.
+\end{itemize}
+
+\subsection{Methods}
+\begin{itemize}
+\item \textbf{Process:} Scrum, two-week sprints, API-first contracts, monorepo with dev$\rightarrow$test$\rightarrow$prod branches, automated lint/type/test checks, ADRs.
+\item \textbf{System:} four layers (React web, NestJS API, FastAPI + RDKit chem-engine, PostgreSQL).
+\item \textbf{Pipeline:} validate $\rightarrow$ descriptors $\rightarrow$ Lipinski/Veber/QED $\rightarrow$ PAINS $\rightarrow$ compare ($\Delta p$, Tanimoto) $\rightarrow$ 2D SVG.
+\item \textbf{Evaluation:} Obj.~1 latency benchmark ($\ge$1000 requests, 4\,GB server); Obj.~2 SUS study ($\ge$15 non-programmers) \cite{sus}; Obj.~3 validation on 40 drugs against PubChem \cite{pubchem}.
+\end{itemize}
+
+\subsection{Results (planned, Weeks 12--13)}
+No measurements exist yet. The article will report:
+\begin{itemize}
+\item \textbf{R1:} table of p50/p95/p99 latency for \texttt{/analyze} and \texttt{/compare}.
+\item \textbf{R2:} SUS score distribution (mean, SD, min--max) for all participants.
+\item \textbf{R3:} table of formula/MW match rate, TPSA difference rate, and the logP MAD (Eq.~\ref{eq:mad}), plus a per-drug outlier list.
+\end{itemize}
+
+\subsection{Discussion}
+\begin{itemize}
+\item Compare each result with its target and answer RQ1--RQ3.
+\item Explain logP differences by the method difference (atom-based Crippen vs.\ knowledge-based XLogP3).
+\item \textbf{Limitations:} small sample, 40 drugs, rule-based analysis only, educational use only (no clinical or dosage advice), desktop only.
+\item \textbf{Future work:} 3D viewer, AI explanation module, larger library.
+\end{itemize}
+
+\begin{equation}
+\mathrm{MAD}=\frac{1}{N}\sum_{i=1}^{N}\left|\log P_i^{\mathrm{Crippen}}-\log P_i^{\mathrm{XLogP3}}\right|
+\label{eq:mad}
+\end{equation}
+\clearpage
+
+%==================================================================
+\section{Deployment Map}
+%==================================================================
+Fig.~\ref{fig:deploy} shows where each component runs. The user works in a desktop browser (min.\ width 1280\,px). Everything else runs on one CPU-only server with 4\,GB RAM using Docker Compose; local development runs without containers. Only the API container talks to the chem-engine and the database, so the browser never reaches them directly. The optional LLM service (Stage~3) is called only from the API, which keeps API keys out of the browser.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=9mm,minimum width=24mm,fill=gray!8},
+  ext/.style={draw,dashed,rounded corners=2pt,align=center,minimum height=9mm,minimum width=24mm},
+  arr/.style={-{Stealth[length=1.8mm]},thick},
+  lab/.style={font=\tiny,midway,fill=white,inner sep=1pt}]
+\node[box] (user) {\textbf{User}\\desktop browser};
+\node[box,right=24mm of user] (web) {\textbf{web}\\React 19, Vite,\\Tailwind (static)};
+\node[box,right=24mm of web] (api) {\textbf{api}\\NestJS, Node\\auth, validation};
+\node[box,right=24mm of api] (chem) {\textbf{chem-engine}\\FastAPI + RDKit\\(stateless)};
+\node[box,below=10mm of api] (db) {\textbf{postgres}\\users, projects,\\history (volume)};
+\node[box,above=10mm of web] (land) {\textbf{landing}\\mobile-friendly\\page};
+\node[ext,above=10mm of chem] (llm) {\textbf{LLM API}\\Stage 3 only\\(external)};
+\node[box,below=10mm of web] (ci) {\textbf{CI pipeline}\\lint, types, tests,\\image build};
+\draw[arr] (user) -- (web) node[lab]{HTTPS};
+\draw[arr] (web) -- (api) node[lab]{REST/JSON};
+\draw[arr] (api) -- (chem) node[lab]{HTTP/JSON};
+\draw[arr] (api) -- (db) node[lab]{SQL};
+\draw[arr,dashed] (api.north east) -- ++(0,8mm) -| (llm.south) node[lab,pos=.25]{RDKit output only};
+\draw[arr] (user.north) |- (land.west) node[lab,pos=.7]{HTTPS};
+\draw[arr] (ci) -- (web) node[lab]{deploy};
+\begin{pgfonlayer}{background}
+\node[draw,rounded corners=3pt,fill=blue!4,fit=(web)(api)(chem)(db)(ci)(land),inner sep=4mm,label={[font=\scriptsize\itshape,anchor=north east]north east:Test / prod server: 4\,GB RAM, no GPU, Docker Compose}] {};
+\end{pgfonlayer}
+\end{tikzpicture}
+\caption{Deployment map of PharmaCraft. Branches \texttt{dev}$\rightarrow$\texttt{test}$\rightarrow$\texttt{prod} are promoted in one direction; \texttt{test} is deployed to the test server.}
+\label{fig:deploy}
+\end{figure*}
+
+%==================================================================
+\section{Repository File Structure}
+%==================================================================
+The project is one monorepo (pnpm workspaces and Turborepo). Each layer has its own application folder, and the shared \texttt{contracts} package keeps the TypeScript types and Python models in step (API first).
+
+\begin{footnotesize}
+\begin{verbatim}
+pharmacraft/
++-- apps/
+|   +-- web/          React UI: library,
+|   |                 editor, comparison
+|   +-- landing/      landing page
+|   +-- api/          NestJS: auth, drugs,
+|   |                 projects, proxy
+|   +-- chem-engine/  FastAPI + RDKit, tests
++-- packages/
+|   +-- contracts/    shared types
+|                     (camelCase JSON)
++-- docs/adr/         decision records
++-- docker-compose.yml
++-- pnpm-workspace.yaml
++-- turbo.json
+\end{verbatim}
+\end{footnotesize}
+
+\medskip
+\noindent The folder names \texttt{apps/web}, \texttt{apps/landing}, \texttt{apps/api}, \texttt{apps/chem-engine} and the \texttt{contracts} package follow the architecture of the project; the remaining entries are the standard files of such a monorepo.
+
+%==================================================================
+\section{Class Diagram}
+%==================================================================
+Fig.~\ref{fig:class} shows the main classes. The upper row is the data model (same entities as the database): a \textit{User} owns \textit{Projects}; a project starts from one library \textit{Drug} and keeps an ordered chain of \textit{Modifications} (each points to its predecessor); a modification may carry one cached \textit{AnalysisSnapshot} that stores the RDKit version for reproducibility. The lower rows are the service classes: the API forwards requests through a client to \textit{AnalysisService} in the chem-engine, which orchestrates the validator, calculators and depictor in the fixed pipeline order.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  cls/.style={draw,rectangle split,rectangle split parts=2,rectangle split part fill={gray!15,white},
+              text width=27mm,align=left,inner sep=2pt},
+  rel/.style={-{Stealth[open,length=1.8mm]},thin},
+  lab/.style={font=\tiny,fill=white,inner sep=1pt}]
+% data model
+\node[cls] (user) {\textbf{User}\nodepart{second}id: UUID\\email: string\\passwordHash: string\\createdAt: timestamp};
+\node[cls,right=6mm of user] (proj) {\textbf{Project}\nodepart{second}id: UUID\\userId: UUID\\drugId: UUID\\title: string};
+\node[cls,right=6mm of proj] (drug) {\textbf{Drug}\nodepart{second}id: UUID\\name: string\\smiles: text\\pubchemCid: int\\category: string};
+\node[cls,right=6mm of drug] (mod) {\textbf{Modification}\nodepart{second}id: UUID\\projectId: UUID\\parentId: UUID? (self)\\smiles: text\\note: string};
+\node[cls,right=6mm of mod] (snap) {\textbf{AnalysisSnapshot}\nodepart{second}id: UUID\\properties: json\\ruleResults: json\\qed, similarity: float\\rdkitVersion: string};
+\draw[rel] (user) -- (proj) node[lab,pos=.5,above]{1..*};
+\draw[rel] (drug) -- (proj) node[lab,pos=.5,above]{1..*};
+\draw[rel] (proj) to[out=-30,in=-150] node[lab,pos=.5,below]{1..*} (mod);
+\draw[rel] (mod) -- (snap) node[lab,pos=.5,above]{0..1};
+% services
+\node[cls,below=18mm of user] (ctrl) {\textbf{MoleculesController}\nodepart{second}analyze(smiles)\\compare(orig, mod)\\properties(smiles)};
+\node[cls,right=6mm of ctrl] (client) {\textbf{ChemEngineClient}\nodepart{second}post(path, body)\\checkLength(smiles)};
+\node[cls,right=6mm of client] (anal) {\textbf{AnalysisService}\nodepart{second}analyze(smiles)\\compare(orig, mod)};
+\node[cls,below=12mm of ctrl] (val) {\textbf{MoleculeValidator}\nodepart{second}sanitize(smiles)\\checkValence(mol)};
+\node[cls,right=6mm of val] (desc) {\textbf{DescriptorCalculator}\nodepart{second}mw, formula, logP,\\tpsa, hbd, hba, rotB};
+\node[cls,right=6mm of desc] (rule) {\textbf{RuleEvaluator}\nodepart{second}lipinski(), veber()\\qed(), pains()};
+\node[cls,right=6mm of rule] (sim) {\textbf{SimilarityCalculator}\nodepart{second}delta(a, b)\\tanimoto(a, b)\\morgan(r=2, 2048)};
+\node[cls,right=6mm of sim] (dep) {\textbf{Depictor}\nodepart{second}toSvg(mol, alerts)};
+\draw[rel] (ctrl) -- (client);
+\draw[rel] (client) -- (anal) node[lab,pos=.5,above]{HTTP};
+\coordinate (bus) at ($(anal.south)+(0,-6mm)$);
+\draw[thin] (anal.south) -- (bus);
+\foreach \t in {val,desc,rule,sim,dep}{\draw[rel,dashed] (bus) -| (\t.north);}
+\end{tikzpicture}
+\caption{Class diagram: data model (top) and service classes of the API and chem-engine (bottom). Dashed arrows show ``uses'' dependencies.}
+\label{fig:class}
+\end{figure*}
+
+%==================================================================
+\section{MVP Definition (MoSCoW)}
+%==================================================================
+The MVP is the edit--analyze--compare scenario of Fig.~\ref{fig:mvp}: select a drug, modify it in the editor, validate, analyze, compare with the original, and save to a project. Table~\ref{tab:moscow} classifies all features with MoSCoW; the Must features are the minimum needed to run the scenario and to answer RQ1--RQ3.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  n/.style={draw,rounded corners=2pt,align=center,minimum height=7mm,fill=gray!8,text width=13mm},
+  a/.style={-{Stealth[length=1.6mm]}}]
+\node[n] (s1) {Select drug};
+\node[n,right=4mm of s1] (s2) {Edit in Ketcher};
+\node[n,right=4mm of s2] (s3) {Validate (RDKit)};
+\node[n,below=6mm of s3] (s4) {Analyze: descr., rules};
+\node[n,left=4mm of s4] (s5) {Compare: $\Delta p$, Tanimoto};
+\node[n,left=4mm of s5] (s6) {Save to project};
+\draw[a] (s1)--(s2); \draw[a] (s2)--(s3); \draw[a] (s3)--(s4); \draw[a] (s4)--(s5); \draw[a] (s5)--(s6);
+\draw[a,dashed] (s3.north) -- ++(0,4mm) -| node[pos=.25,above,font=\tiny]{invalid: highlight} (s2.north);
+\end{tikzpicture}
+\caption{MVP scenario.}
+\label{fig:mvp}
+\end{figure}
+
+\begin{table*}[!t]
+\centering
+\caption{MoSCoW Prioritization of PharmaCraft Features}
+\label{tab:moscow}
+\small
+\begin{tabular}{@{}p{14mm}p{108mm}p{50mm}@{}}
+\toprule
+\textbf{Priority} & \textbf{Features} & \textbf{Reason}\\
+\midrule
+\textbf{Must} &
+(M1) Drug library of 30--50 drugs with SMILES and PubChem CID;
+(M2) Ketcher molecule editor (JSME fallback) with live validity check;
+(M3) Descriptors: formula, MW, Crippen logP, TPSA, HBD/HBA, rotatable bonds, rings;
+(M4) Lipinski and Veber checks and QED;
+(M5) PAINS alerts;
+(M6) Comparison with $\Delta p$ and Tanimoto similarity (Morgan, $r{=}2$, 2048 bit);
+(M7) 2D SVG depiction with highlighted alerts;
+(M8) User accounts, saved projects and modification history;
+(M9) Input checks (e.g., maximum SMILES length) and stateless chem-engine API.
+& Core of the scenario; needed for Objectives 1--3.\\
+\midrule
+\textbf{Should} &
+(S1) Landing page; (S2) drug library moved from static JSON into PostgreSQL;
+(S3) automated lint, type and test pipeline; (S4) ADRs for engine, editor and database.
+& Important for quality and delivery, but the scenario runs without them.\\
+\midrule
+\textbf{Could} &
+(C1) 3D viewer (3Dmol.js, ETKDG conformers); (C2) AI assistant that explains RDKit results in plain language and never generates numbers.
+& Planned only if time permits.\\
+\midrule
+\textbf{Won't} &
+Training ML models; docking; molecular dynamics; quantum chemistry; ADMET or toxicity prediction beyond rule filters; clinical, dosage or treatment advice; mobile layouts; proprietary chemical databases.
+& Out of scope; the platform is strictly educational.\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Metrics}
+Each research question has one measurable target (Table~\ref{tab:metrics}).
+
+\begin{table}[!t]
+\centering
+\caption{Metrics and Success Criteria for the MVP}
+\label{tab:metrics}
+\footnotesize
+\begin{tabular}{@{}p{9mm}p{29mm}p{40mm}@{}}
+\toprule
+\textbf{RQ} & \textbf{Metric} & \textbf{Target and method}\\
+\midrule
+RQ1 & 95th-percentile response time $t_{95}$ & $\le 1.0$\,s; $\ge$1000 requests on the 4\,GB test server, single analysis and pairwise comparison\\
+\addlinespace
+RQ2 & System Usability Scale (SUS) \cite{sus} & mean $\ge 68$; $\ge$15 participants without programming background; ten-item questionnaire, score $=2.5\sum$\\
+\addlinespace
+RQ3 & Formula and MW match vs.\ PubChem & exact formula; $|\Delta \mathrm{MW}|\le0.01$\,g/mol for all 40 drugs\\
+\addlinespace
+RQ3 & TPSA difference & $\le 1$\,\AA$^2$ for at least 90\% of drugs\\
+\addlinespace
+RQ3 & logP MAD (Eq.~\ref{eq:mad}) & reported with analysis of causes (no fixed threshold)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}\footnotesize
+\bibitem{lipinski} C. A. Lipinski et al., ``Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings,'' \emph{Adv. Drug Deliv. Rev.}, vol. 46, no. 1--3, pp. 3--26, 2001.
+\bibitem{veber} D. F. Veber et al., ``Molecular properties that influence the oral bioavailability of drug candidates,'' \emph{J. Med. Chem.}, vol. 45, no. 12, pp. 2615--2623, 2002.
+\bibitem{qed} G. R. Bickerton et al., ``Quantifying the chemical beauty of drugs,'' \emph{Nat. Chem.}, vol. 4, no. 2, pp. 90--98, 2012.
+\bibitem{crippen} S. A. Wildman and G. M. Crippen, ``Prediction of physicochemical parameters by atomic contributions,'' \emph{J. Chem. Inf. Comput. Sci.}, vol. 39, no. 5, pp. 868--873, 1999.
+\bibitem{xlogp3} T. Cheng et al., ``Computation of octanol--water partition coefficients by guiding an additive model with knowledge,'' \emph{J. Chem. Inf. Model.}, vol. 47, no. 6, pp. 2140--2148, 2007.
+\bibitem{pubchem} S. Kim et al., ``PubChem 2023 update,'' \emph{Nucleic Acids Res.}, vol. 51, no. D1, pp. D1373--D1380, 2023.
+\bibitem{rdkit} G. Landrum et al., ``RDKit: Open-source cheminformatics software.'' [Online]. Available: https://www.rdkit.org
+\bibitem{sus} J. Brooke, ``SUS: A `quick and dirty' usability scale,'' in \emph{Usability Evaluation in Industry}, Taylor \& Francis, 1996, pp. 189--194.
+\end{thebibliography}
+
+\end{document}
