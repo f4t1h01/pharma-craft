@@ -11,5 +11,12 @@
 /apps/chem-engine/     @f4t1h01
 /docs/research/        @f4t1h01
 /infra/                @f4t1h01
+# Основная рабочая сборка (ADR 0007): те же зоны, но внутри studio/
+/studio/apps/web/      @umidjon1521
+/studio/apps/api/      @scullzz
+/studio/engine/        @f4t1h01
+/studio/research/      @f4t1h01
+/studio/infra/         @f4t1h01
+/studio/compose.yaml   @f4t1h01
 /CLAUDE.md             @f4t1h01
 /.claude/              @f4t1h01

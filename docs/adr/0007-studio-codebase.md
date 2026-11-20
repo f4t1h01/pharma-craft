@@ -10,11 +10,18 @@ Sayidazam собрал в ветке `saidrasul` полную рабочую с�
 
 ## Решение
 
-- `studio/` вливаем в `dev` как есть и считаем текущей рабочей сборкой. Развиваем в ней.
-- `apps/*` и `packages/contracts` остаются каркасом, пока не решено, что и как переносить.
-- `studio/` вне pnpm-workspace и исключена из Biome (`biome.json`), у неё свои npm-lock и Docker.
+- `studio/` вливаем в `dev` как есть. **Вся дальнейшая разработка идёт в ней** (решение Fatih,
+  2026-11-20), пока только web-версия. Цель ближайшего этапа: выложить `studio/` на `test`
+  для демонстрации.
+- `apps/*` и `packages/contracts` остаются каркасом, не развиваем. Что из них перенести,
+  решим позже.
+- `studio/` вне pnpm-workspace и исключена из Biome (`biome.json`), у неё свои npm-lock и
+  Docker (`studio/compose.yaml`). Проверки: `cd studio/apps/api && npm test`,
+  `cd studio/engine && python -m pytest`, сборка фронта `cd studio/apps/web && npm run build`.
+- Зоны внутри `studio/` повторяют прежние (см. `.github/CODEOWNERS`): web — Umidjon,
+  api — Sayidazam, engine/research/infra — Fatih.
 
 ## Дальше (мелкими коммитами)
 
-Контракты и `models.py`, дублирование chem-engine, единый менеджер пакетов, TypeScript,
-зоны владельцев в CODEOWNERS для `studio/`.
+Приведение `studio/` к нашим правилам (контракты и `models.py`, единый менеджер пакетов,
+TypeScript, `pnpm check` для `studio/`), подготовка к выкладке на `test` (`infra/`).

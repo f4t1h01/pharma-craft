@@ -16,6 +16,17 @@ Research-проект 4 курса CS. **Образовательная** веб
 
 Если задача залезает в чужую зону, предупреди пользователя: PR туда ревьюит владелец зоны.
 
+## Где писать код: `studio/` (ADR 0007)
+
+**Вся разработка сейчас идёт в `studio/`** (рабочая web-сборка Sayidazam), а не в `apps/*`.
+`apps/*` и `packages/contracts` — каркас, не развиваем. Ближайшая цель: выложить `studio/`
+на `test` для демонстрации. Зоны внутри `studio/` те же: `studio/apps/web` — Umidjon,
+`studio/apps/api` — Sayidazam, `studio/engine`, `studio/research`, `studio/infra` — Fatih.
+`studio/` вне pnpm-workspace и Biome, у неё свои npm-lock и `studio/compose.yaml`, поэтому
+`pnpm check` её не проверяет. Проверяй сам: `cd studio/apps/api && npm test`,
+`cd studio/engine && python -m pytest`, `cd studio/apps/web && npm run build`
+(после правок фронта пересобирай `studio/dist`). Подробности: `studio/STACK.md`.
+
 ## Начало каждой сессии
 
 1. На старте сессии автоматически запускается `pnpm doctor` (хук в `.claude/settings.json`).
