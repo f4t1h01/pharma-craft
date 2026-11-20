@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-*
+*.sqlite3
+.env
+.env.*
+!.env.example
+apps/api/build/
+.DS_Store
+.venv/
+
+# The standalone browser runtime and trained model are tracked in this checkout.
+!/dist/

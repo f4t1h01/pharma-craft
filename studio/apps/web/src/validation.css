@@ -1,0 +1,50 @@
+.validation-desk { min-width: 0; }
+.val-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 20px 0 14px; }
+.val-stats > div, .val-inspect { background: #fbfcf8; border: 1px solid var(--edge); border-radius: 10px; }
+.val-stats > div { padding: 15px 16px; }
+.val-stats small, .val-values small, .val-inspect label, .val-review label { display: block; color: #48584b; font-size: 12px; font-weight: 600; }
+.val-stats strong, .val-values strong { display: block; font-variant-numeric: tabular-nums; font-size: clamp(24px,2.3vw,35px); letter-spacing: -.055em; line-height: 1.3; }
+.val-stats strong em { font-size: 16px; font-weight: 500; font-style: normal; color: #687768; }
+.val-stats span, .val-review p, .val-foot p, .val-note { color: #516254; font-size: 13px; line-height: 1.5; }
+.val-stats span { display: block; font-size: 11px; }
+.val-studies { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(245px,1fr); gap: 14px; margin-bottom: 14px; }
+.val-plot { margin: 0; border-radius: 10px; padding: 20px 23px 14px; background: #17332e; color: #f1f7dd; }
+.val-plot figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.val-plot figcaption span, .val-inspect h2, .val-review h2 { font-size: 18px; font-weight: 650; letter-spacing: -.035em; }
+.val-plot figcaption small, .val-key { font-size: 11px; color: #c5d8ca; }
+.val-plot svg { display: block; width: 100%; height: auto; margin: 14px 0 0; overflow: visible; }
+.val-plot svg text { fill: #d6e3d8; font-size: 10px; font-family: ui-monospace, monospace; }
+.plot-grid { stroke: #425d52; stroke-width: .7; }
+.plot-diagonal { stroke: #c0d59b; stroke-width: 1; stroke-dasharray: 4 4; }
+.plot-sample { fill: #84b3a0; opacity: .8; }
+.plot-bar, .plot-queue { fill: #c7ec7c; }
+.plot-focus { fill: none; stroke: #fff; stroke-width: 1.6; }
+.val-key { display: flex; gap: 16px; flex-wrap: wrap; }
+.val-key span { display: inline-flex; align-items: center; gap: 6px; }
+.val-key i { width: 8px; height: 8px; display: inline-block; border-radius: 100%; background: #84b3a0; }
+.val-key .light { background: #c7ec7c; }
+.val-inspect { display: flex; flex-direction: column; padding: 20px; min-width: 0; }
+.val-inspect h2, .val-review h2 { margin: 0; display: flex; align-items: center; gap: 8px; }
+.val-inspect label { margin: 18px 0; }
+.val-inspect select { margin-top: 6px; width: 100%; }
+.val-values { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
+.val-values strong { font-size: 24px; }
+.val-interval { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; color: #4d5f50; margin: 16px 0 0; padding: 10px 0; border-block: 1px solid var(--edge); font-size: 12px; }
+.val-note { font-size: 12px; margin: 12px 0 0; }
+.val-review .ops-panelhead { gap: 18px; }
+.val-review .ops-panelhead p { margin: 4px 0 0; }
+.val-review label { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
+.val-review select { min-width: 60px; }
+.val-review .operational { min-width: 520px; }
+.val-review td button { display: inline-flex; gap: 5px; align-items: center; text-align: left; color: #243d31; font-weight: 650; }
+.val-review td button:hover { text-decoration: underline; }
+.val-review td:not(:first-child) { font-variant-numeric: tabular-nums; }
+.val-selected { background: #edf2e7; }
+.val-observed { margin: 0; padding: 10px 16px; background: #e6efde; border-bottom: 1px solid var(--edge); }
+.val-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 12px; }
+.val-foot p { max-width: 720px; margin: 0; }
+.val-foot a { color: #365646; text-decoration: underline; text-underline-offset: .18em; }
+.val-foot .btn { flex: none; }
+@media (max-width:1050px) { .val-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width:780px) { .val-studies { grid-template-columns: 1fr; } .val-review .ops-panelhead, .val-foot { align-items: flex-start; flex-direction: column; } }
+@media (max-width:470px) { .val-stats { gap: 6px; } .val-stats > div { padding: 11px; } .val-plot, .val-inspect { padding: 15px; } .val-plot svg text { font-size: 12px; } }

@@ -1,0 +1,372 @@
+{
+  "count": 40,
+  "rdkitVersion": "2026.03.6",
+  "exactFormula": 40,
+  "mwWithin001": 29,
+  "tpsaWithin1": 27,
+  "logPMeanAbsoluteDifference": 0.6441,
+  "logPSample": 40,
+  "alternateTpsaSandPWithin1": 34,
+  "compounds": [
+    {
+      "id": "paracetamol",
+      "cid": 1983,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.005,
+      "tpsaAbsoluteDifference": 0.03,
+      "alternateTpsaWithSandP": 49.33,
+      "logPAbsoluteDifference": 0.851
+    },
+    {
+      "id": "aspirin",
+      "cid": 2244,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.001,
+      "tpsaAbsoluteDifference": 0.0,
+      "alternateTpsaWithSandP": 63.6,
+      "logPAbsoluteDifference": 0.11
+    },
+    {
+      "id": "ibuprofen",
+      "cid": 3672,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.005,
+      "tpsaAbsoluteDifference": 0.0,
+      "alternateTpsaWithSandP": 37.3,
+      "logPAbsoluteDifference": 0.427
+    },
+    {
+      "id": "caffeine",
+      "cid": 2519,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.004,
+      "tpsaAbsoluteDifference": 3.42,
+      "alternateTpsaWithSandP": 61.82,
+      "logPAbsoluteDifference": 0.929
+    },
+    {
+      "id": "nicotinamide",
+      "cid": 936,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.007,
+      "tpsaAbsoluteDifference": 0.02,
+      "alternateTpsaWithSandP": 55.98,
+      "logPAbsoluteDifference": 0.58
+    },
+    {
+      "id": "salicylic-acid",
+      "cid": 338,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.002,
+      "tpsaAbsoluteDifference": 0.03,
+      "alternateTpsaWithSandP": 57.53,
+      "logPAbsoluteDifference": 1.21
+    },
+    {
+      "id": "benzoic-acid",
+      "cid": 243,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.003,
+      "tpsaAbsoluteDifference": 0.0,
+      "alternateTpsaWithSandP": 37.3,
+      "logPAbsoluteDifference": 0.515
+    },
+    {
+      "id": "naproxen",
+      "cid": 156391,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.003,
+      "tpsaAbsoluteDifference": 0.03,
+      "alternateTpsaWithSandP": 46.53,
+      "logPAbsoluteDifference": 0.263
+    },
+    {
+      "id": "ketoprofen",
+      "cid": 3825,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.005,
+      "tpsaAbsoluteDifference": 0.03,
+      "alternateTpsaWithSandP": 54.37,
+      "logPAbsoluteDifference": 0.006
+    },
+    {
+      "id": "methyl-salicylate",
+      "cid": 4133,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.001,
+      "tpsaAbsoluteDifference": 0.03,
+      "alternateTpsaWithSandP": 46.53,
+      "logPAbsoluteDifference": 1.121
+    },
+    {
+      "id": "lidocaine",
+      "cid": 3676,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.003,
+      "tpsaAbsoluteDifference": 0.04,
+      "alternateTpsaWithSandP": 32.34,
+      "logPAbsoluteDifference": 0.284
+    },
+    {
+      "id": "benzocaine",
+      "cid": 2337,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.002,
+      "tpsaAbsoluteDifference": 0.02,
+      "alternateTpsaWithSandP": 52.32,
+      "logPAbsoluteDifference": 0.454
+    },
+    {
+      "id": "theophylline",
+      "cid": 2153,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.007,
+      "tpsaAbsoluteDifference": 3.38,
+      "alternateTpsaWithSandP": 72.68,
+      "logPAbsoluteDifference": 1.04
+    },
+    {
+      "id": "metronidazole",
+      "cid": 4173,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.006,
+      "tpsaAbsoluteDifference": 2.71,
+      "alternateTpsaWithSandP": 81.19,
+      "logPAbsoluteDifference": 0.092
+    },
+    {
+      "id": "isoniazid",
+      "cid": 3767,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.002,
+      "tpsaAbsoluteDifference": 0.01,
+      "alternateTpsaWithSandP": 68.01,
+      "logPAbsoluteDifference": 0.385
+    },
+    {
+      "id": "diclofenac",
+      "cid": 3033,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.053,
+      "tpsaAbsoluteDifference": 0.03,
+      "alternateTpsaWithSandP": 49.33,
+      "logPAbsoluteDifference": 0.036
+    },
+    {
+      "id": "fluconazole",
+      "cid": 3365,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.006,
+      "tpsaAbsoluteDifference": 0.05,
+      "alternateTpsaWithSandP": 81.65,
+      "logPAbsoluteDifference": 0.336
+    },
+    {
+      "id": "chloramphenicol",
+      "cid": 5959,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.002,
+      "tpsaAbsoluteDifference": 2.3,
+      "alternateTpsaWithSandP": 112.7,
+      "logPAbsoluteDifference": 0.191
+    },
+    {
+      "id": "sulfamethoxazole",
+      "cid": 5329,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.003,
+      "tpsaAbsoluteDifference": 8.78,
+      "alternateTpsaWithSandP": 106.6,
+      "logPAbsoluteDifference": 0.466
+    },
+    {
+      "id": "dapsone",
+      "cid": 2955,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.007,
+      "tpsaAbsoluteDifference": 8.42,
+      "alternateTpsaWithSandP": 94.56,
+      "logPAbsoluteDifference": 0.684
+    },
+    {
+      "id": "levodopa",
+      "cid": 6047,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.0,
+      "tpsaAbsoluteDifference": 0.22,
+      "alternateTpsaWithSandP": 103.78,
+      "logPAbsoluteDifference": 2.752
+    },
+    {
+      "id": "ascorbic-acid",
+      "cid": 54670067,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.004,
+      "tpsaAbsoluteDifference": 0.22,
+      "alternateTpsaWithSandP": 107.22,
+      "logPAbsoluteDifference": 0.193
+    },
+    {
+      "id": "amoxicillin",
+      "cid": 33613,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.011,
+      "tpsaAbsoluteDifference": 25.04,
+      "alternateTpsaWithSandP": 158.26,
+      "logPAbsoluteDifference": 2.024
+    },
+    {
+      "id": "ampicillin",
+      "cid": 6249,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.012,
+      "tpsaAbsoluteDifference": 25.27,
+      "alternateTpsaWithSandP": 138.03,
+      "logPAbsoluteDifference": 1.418
+    },
+    {
+      "id": "atenolol",
+      "cid": 2249,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.001,
+      "tpsaAbsoluteDifference": 0.02,
+      "alternateTpsaWithSandP": 84.58,
+      "logPAbsoluteDifference": 0.252
+    },
+    {
+      "id": "hydrocortisone",
+      "cid": 5754,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.034,
+      "tpsaAbsoluteDifference": 0.03,
+      "alternateTpsaWithSandP": 94.83,
+      "logPAbsoluteDifference": 0.182
+    },
+    {
+      "id": "dexamethasone",
+      "cid": 5743,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.033,
+      "tpsaAbsoluteDifference": 0.03,
+      "alternateTpsaWithSandP": 94.83,
+      "logPAbsoluteDifference": 0.004
+    },
+    {
+      "id": "erythromycin",
+      "cid": 12560,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.037,
+      "tpsaAbsoluteDifference": 0.09,
+      "alternateTpsaWithSandP": 193.91,
+      "logPAbsoluteDifference": 0.914
+    },
+    {
+      "id": "azithromycin",
+      "cid": 447043,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.004,
+      "tpsaAbsoluteDifference": 0.08,
+      "alternateTpsaWithSandP": 180.08,
+      "logPAbsoluteDifference": 2.099
+    },
+    {
+      "id": "folic-acid",
+      "cid": 135398658,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.004,
+      "tpsaAbsoluteDifference": 4.28,
+      "alternateTpsaWithSandP": 213.28,
+      "logPAbsoluteDifference": 1.055
+    },
+    {
+      "id": "metformin",
+      "cid": 4091,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.007,
+      "tpsaAbsoluteDifference": 0.01,
+      "alternateTpsaWithSandP": 91.49,
+      "logPAbsoluteDifference": 0.056
+    },
+    {
+      "id": "rosiglitazone",
+      "cid": 77999,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.035,
+      "tpsaAbsoluteDifference": 25.27,
+      "alternateTpsaWithSandP": 96.83,
+      "logPAbsoluteDifference": 0.609
+    },
+    {
+      "id": "citalopram",
+      "cid": 2771,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.001,
+      "tpsaAbsoluteDifference": 0.04,
+      "alternateTpsaWithSandP": 36.26,
+      "logPAbsoluteDifference": 0.613
+    },
+    {
+      "id": "fenofibrate",
+      "cid": 3339,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.037,
+      "tpsaAbsoluteDifference": 0.0,
+      "alternateTpsaWithSandP": 52.6,
+      "logPAbsoluteDifference": 0.52
+    },
+    {
+      "id": "chlorpromazine",
+      "cid": 2726,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.027,
+      "tpsaAbsoluteDifference": 25.32,
+      "alternateTpsaWithSandP": 31.78,
+      "logPAbsoluteDifference": 0.306
+    },
+    {
+      "id": "5-fluorouracil",
+      "cid": 3385,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.002,
+      "tpsaAbsoluteDifference": 7.52,
+      "alternateTpsaWithSandP": 65.72,
+      "logPAbsoluteDifference": 0.102
+    },
+    {
+      "id": "cetirizine",
+      "cid": 2678,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.005,
+      "tpsaAbsoluteDifference": 0.01,
+      "alternateTpsaWithSandP": 53.01,
+      "logPAbsoluteDifference": 1.448
+    },
+    {
+      "id": "simvastatin",
+      "cid": 54454,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.026,
+      "tpsaAbsoluteDifference": 0.03,
+      "alternateTpsaWithSandP": 72.83,
+      "logPAbsoluteDifference": 0.114
+    },
+    {
+      "id": "omeprazole",
+      "cid": 4594,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.024,
+      "tpsaAbsoluteDifference": 19.2,
+      "alternateTpsaWithSandP": 96.31,
+      "logPAbsoluteDifference": 0.7
+    },
+    {
+      "id": "propranolol",
+      "cid": 4946,
+      "formulaMatch": true,
+      "mwAbsoluteDifference": 0.009,
+      "tpsaAbsoluteDifference": 0.01,
+      "alternateTpsaWithSandP": 41.49,
+      "logPAbsoluteDifference": 0.422
+    }
+  ]
+}

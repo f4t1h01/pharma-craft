@@ -1,0 +1,54 @@
+name: pharmacraft-studio
+services:
+  db:
+    mem_limit: 768m
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pharmacraft
+      POSTGRES_DB: pharmacraft
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pharmacraft-local}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U pharmacraft -d pharmacraft"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+  chem:
+    mem_limit: 2g
+    build:
+      context: .
+      dockerfile: infra/engine.Dockerfile
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8765/health',timeout=3)"]
+      interval: 8s
+      timeout: 5s
+      retries: 15
+  api:
+    mem_limit: 640m
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://pharmacraft:${POSTGRES_PASSWORD:-pharmacraft-local}@db:5432/pharmacraft
+      CHEM_ENGINE_URL: http://chem:8765
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    depends_on:
+      db: {condition: service_healthy}
+      chem: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000/api/auth/me').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 6s
+      timeout: 3s
+      retries: 15
+  web:
+    mem_limit: 128m
+    build:
+      context: .
+      dockerfile: infra/web.Dockerfile
+    ports:
+      - "127.0.0.1:${PHARMACRAFT_PORT:-8080}:80"
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  database:

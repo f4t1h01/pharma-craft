@@ -1,0 +1,8 @@
+**/node_modules
+**/.git
+**/.venv
+**/__pycache__
+**/*.sqlite*
+**/*.log
+apps/api/build
+.openai

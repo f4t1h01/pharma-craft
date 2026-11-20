@@ -1,0 +1,43 @@
+{
+  "measuredUtc": "2026-11-20T06:08:05.731760+00:00",
+  "rdkitVersion": "2026.03.6",
+  "python": "3.12.9",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "cpu": "Apple M2",
+  "logicalCpus": 8,
+  "physicalMemoryBytes": "8589934592",
+  "memoryLimitApplied": false,
+  "workers": 1,
+  "concurrency": 1,
+  "transport": "loopback HTTP/1.1",
+  "catalogSha256": "960ad89fe19b344136abd6d339845f0d0f259b32596397273bd877a4636d326e",
+  "scope": "Full response through FastAPI including validation, rendering, 3D, JSON and HTTP; fresh process per cold phase; repeated canonical structures cached in warm phase.",
+  "cold": {
+    "analyze": {
+      "n": 82,
+      "medianMs": 12.394,
+      "p95Ms": 88.35,
+      "maxMs": 1246.227
+    },
+    "compare": {
+      "n": 40,
+      "medianMs": 24.042,
+      "p95Ms": 162.838,
+      "maxMs": 1705.974
+    }
+  },
+  "warm": {
+    "analyze": {
+      "n": 1000,
+      "medianMs": 0.668,
+      "p95Ms": 1.363,
+      "maxMs": 1.619
+    },
+    "compare": {
+      "n": 1000,
+      "medianMs": 1.024,
+      "p95Ms": 1.792,
+      "maxMs": 2.844
+    }
+  }
+}

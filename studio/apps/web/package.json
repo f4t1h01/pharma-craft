@@ -1,0 +1,1 @@
+{"name":"@pharmacraft/studio","version":"1.0.0","private":true,"type":"module","scripts":{"build":"vite build"},"dependencies":{"class-variance-authority":"^0.7.1","clsx":"^2.1.1","lucide-react":"^0.563.0","radix-ui":"^1.4.0","react":"^19.0.0","react-dom":"^19.0.0","tailwind-merge":"^3.0.0"},"devDependencies":{"@vitejs/plugin-react":"^5.0.0","vite":"^7.0.0"}}

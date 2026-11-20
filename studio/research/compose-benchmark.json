@@ -1,0 +1,70 @@
+{
+  "measuredUtc": "2026-11-20T06:27:01.682Z",
+  "base": "http://127.0.0.1:8080/api",
+  "concurrency": 1,
+  "client": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "kernel": "25.5.0",
+    "cpu": "Apple M2",
+    "physicalMemoryBytes": 8589934592
+  },
+  "dockerVM": {
+    "memoryBytes": 4179832832,
+    "cpus": 8
+  },
+  "limits": [
+    {
+      "service": "web",
+      "memoryLimitBytes": 134217728,
+      "nanoCpus": 0
+    },
+    {
+      "service": "api",
+      "memoryLimitBytes": 671088640,
+      "nanoCpus": 0
+    },
+    {
+      "service": "chem",
+      "memoryLimitBytes": 2147483648,
+      "nanoCpus": 0
+    },
+    {
+      "service": "db",
+      "memoryLimitBytes": 805306368,
+      "nanoCpus": 0
+    }
+  ],
+  "scope": "Client loopback via nginx -> NestJS -> FastAPI/RDKit. PostgreSQL is up with the stack, chemistry endpoints do not query it. HTTP connection reuse, JSON body parse included. 40 reference structures and 40 neighboring structure pairs, ordered by catalog. 80 warm-up calls; measurements of 1000 analyze + 1000 compare interleaved, one outstanding request, cached inputs. Priming started against a running instance and is not a cold-start test.",
+  "priming": {
+    "count": 80,
+    "p50ms": 2.451,
+    "p95ms": 5.948,
+    "maxMs": 19.955,
+    "errors": 0
+  },
+  "analyze": {
+    "count": 1000,
+    "p50ms": 1.833,
+    "p95ms": 4.236,
+    "maxMs": 13.579,
+    "errors": 0
+  },
+  "compare": {
+    "count": 1000,
+    "p50ms": 2.478,
+    "p95ms": 5.659,
+    "maxMs": 18.08,
+    "errors": 0
+  },
+  "combined": {
+    "count": 2000,
+    "p50ms": 2.156,
+    "p95ms": 5.1,
+    "maxMs": 18.08,
+    "errors": 0
+  },
+  "measuredTotalMs": 5211,
+  "rps": 383.81
+}
