@@ -1,0 +1,52 @@
+# Тестовый сервер (общий, 4 ГБ RAM): Postgres хостовой, HTTPS делает внешний прокси.
+# Запуск: docker compose -f compose.test.yaml up -d --build  (нужен .env с DB_PASSWORD)
+name: pharmacraft
+services:
+  chem:
+    restart: unless-stopped
+    mem_limit: 1g
+    build:
+      context: .
+      dockerfile: infra/engine.Dockerfile
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8765/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  api:
+    restart: unless-stopped
+    mem_limit: 512m
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://pharmacraft:${DB_PASSWORD:?set DB_PASSWORD in .env}@host.docker.internal:5432/pharmacraft
+      CHEM_ENGINE_URL: http://chem:8765
+      # Пользователь заходит по HTTPS (Cloudflare), на сервере TLS нет.
+      COOKIE_SECURE: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      chem: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000/api/auth/me').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 15
+  web:
+    restart: unless-stopped
+    mem_limit: 64m
+    build:
+      context: .
+      dockerfile: infra/web.test.Dockerfile
+    ports:
+      - "70:80"
+    depends_on:
+      api: {condition: service_healthy}
+networks:
+  default:
+    # Хостовой Postgres слушает только 172.17–172.20.0.1, поэтому подсеть закреплена.
+    ipam:
+      config:
+        - subnet: 172.18.0.0/16
+          gateway: 172.18.0.1
