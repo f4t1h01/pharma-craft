@@ -4,13 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "npm run build:ui && vite build",
     "tokens": "node src/ui/tokens/build.mjs",
     "check:tokens": "node src/ui/tokens/check.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "ui-kit": "vite --config vite.ui-kit.config.mjs",
-    "lint": "npm run check:tokens"
+    "lint": "npm run check:tokens",
+    "build:ui": "node src/ui/tokens/build.mjs && node src/ui/build-css.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

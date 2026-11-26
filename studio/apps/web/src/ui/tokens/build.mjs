@@ -12,6 +12,7 @@ const prim = (name) => {
 };
 const root = [];
 for (const [k, v] of Object.entries(t.primitive)) root.push(`  --ui-palette-${k}: ${v};`);
+root.push(`  --ui-blur-overlay: ${t.blur.overlay};`);
 for (const [k, v] of Object.entries(t.radius)) root.push(`  --ui-radius-${k}: ${v};`);
 for (const [k, v] of Object.entries(t["control-height"])) root.push(`  --ui-control-height-${k}: ${v};`);
 for (const [k, v] of Object.entries(t.icon)) root.push(`  --ui-icon-${k}: ${v};`);

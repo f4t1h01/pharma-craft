@@ -1,0 +1,96 @@
+/*
+ * Bridge: applies the design tokens to the existing (hand-written) screens without rewriting them.
+ * Loaded AFTER studio.css, so equal-specificity rules here win. Every value is a token; to change the
+ * look of buttons, dialogs or the page, edit tokens.json or this file, nowhere else.
+ */
+:root {
+  /* Legacy variable names now resolve to semantic tokens. */
+  --ink: var(--ui-fg);
+  --soft: var(--ui-fg-secondary);
+  --paper: var(--ui-canvas);
+  --line: var(--ui-line);
+  --lime: var(--ui-brand);
+  --dark: var(--ui-brand);
+  --sans: var(--ui-font-family);
+  --mono: var(--ui-font-mono);
+  color: var(--ui-fg);
+  background: var(--ui-canvas);
+}
+body { background: var(--ui-canvas); color: var(--ui-fg); }
+.top { background: var(--ui-card); border-bottom-color: var(--ui-line); }
+button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+
+/* ---------- Buttons: same variants as ui/button.tsx ---------- */
+.btn, .iconbutton {
+  min-height: var(--ui-control-height-lg);
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  font-weight: 500;
+  transition: opacity 150ms, background-color 150ms;
+}
+.btn:active { transform: none; }
+.pale, .iconbutton { background: var(--ui-surface-3); color: var(--ui-fg); }
+.pale:hover, .iconbutton:hover { background: var(--ui-surface-4); }
+.lime, .dark, .plain { background: var(--ui-brand); color: var(--ui-on-brand); border: 0; }
+.lime:hover, .dark:hover, .plain:hover { background: var(--ui-brand); opacity: 0.9; }
+.lime:active, .dark:active, .plain:active { opacity: 0.8; }
+.iconbutton { width: var(--ui-control-height-lg); min-height: var(--ui-control-height-lg); }
+.btn:disabled, .iconbutton:disabled {
+  background: var(--ui-disabled);
+  color: var(--ui-fg-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* ---------- Dialogs: same shell and backdrop as ui/dialog.tsx ---------- */
+[data-slot="dialog-overlay"] {
+  background: var(--ui-overlay-2);
+  /* Constant blur; only opacity animates, so the compositor never re-blurs while fading. */
+  backdrop-filter: blur(var(--ui-blur-overlay));
+  -webkit-backdrop-filter: blur(var(--ui-blur-overlay));
+}
+.dialog {
+  border: 0;
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-canvas);
+  color: var(--ui-fg);
+  box-shadow: var(--ui-shadow-overlay);
+  /* Centre without transform: the enter/exit keyframes own `transform`. */
+  inset: 0;
+  transform: none;
+  margin: auto;
+  height: fit-content;
+}
+.dialog dd { color: var(--ui-fg-secondary); }
+.dialog a { color: var(--ui-fg); }
+.dialog [data-slot="dialog-close"] {
+  background: transparent;
+  color: var(--ui-fg-secondary);
+  border-radius: var(--ui-radius-sm);
+  transition: background-color 150ms;
+}
+.dialog [data-slot="dialog-close"]:hover { background: var(--ui-hover); }
+
+/* ---------- App shell (operations.css): neutral side panel on tokens ---------- */
+:root {
+  --rail: var(--ui-card);
+  --railtype: var(--ui-fg-secondary);
+  --workbg: var(--ui-canvas);
+  --edge: var(--ui-line);
+  --slate: var(--ui-fg-secondary);
+}
+.ops-side { background: var(--ui-card); color: var(--ui-fg-secondary); box-shadow: 1px 0 0 var(--ui-line); }
+.ops-brand { color: var(--ui-fg); }
+.tenant { background: var(--ui-surface-2); border: 0; color: var(--ui-fg-secondary); border-radius: var(--ui-radius-sm); }
+.tenant-icon { border-color: var(--ui-line); color: var(--ui-fg-secondary); }
+.tenant b { color: var(--ui-fg); }
+.tenant small { color: var(--ui-fg-tertiary); }
+.ops-side nav h2 { color: var(--ui-fg-tertiary); }
+.ops-side nav a, .sidebottom button { color: var(--ui-fg-secondary); border-radius: var(--ui-radius-sm); transition: background-color 150ms; }
+.ops-side nav a svg { color: var(--ui-icon-tertiary); }
+.ops-side nav a:hover, .sidebottom button:hover { background: var(--ui-hover); }
+.ops-side nav a:active, .sidebottom button:active { background: var(--ui-pressed); }
+.ops-side nav a.selected { color: var(--ui-fg); background: var(--ui-surface-3); }
+.ops-side nav a.selected svg { color: var(--ui-fg); }
+.ops-side nav a small { color: var(--ui-fg-tertiary); }
+.sidebottom { border-top-color: var(--ui-line); }

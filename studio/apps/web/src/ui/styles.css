@@ -17,8 +17,6 @@
   --font-*: initial;
   /* Pixel spacing, not rem: layout must not depend on the browser's root font size. */
   --spacing: 4px;
-  /* Constant backdrop blur for every overlay (see overlay-backdrop.tsx). */
-  --blur-overlay: 12px;
 }
 
 @theme inline {
@@ -50,6 +48,7 @@
   --color-scrim: var(--ui-scrim);
   --color-overlay-2: var(--ui-overlay-2);
 
+  --blur-overlay: var(--ui-blur-overlay);
   --radius-sm: var(--ui-radius-sm);
   --radius-md: var(--ui-radius-md);
   --radius-lg: var(--ui-radius-lg);
@@ -130,37 +129,4 @@
 
 @utility max-h-sheet { max-height: 94dvh; }
 
-/* ---------- Motion: the single vocabulary shared by every overlay ---------- */
-:root {
-  --ease-enter: cubic-bezier(0.32, 0.72, 0, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 0.6, 1);
-}
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes slide-right { from { transform: translate3d(28px, 0, 0) scale(0.985); } to { transform: none; } }
-@keyframes slide-right-out { from { transform: none; } to { transform: translate3d(28px, 0, 0) scale(0.985); } }
-@keyframes slide-up { from { transform: translate3d(0, 32px, 0); } to { transform: none; } }
-@keyframes slide-up-out { from { transform: none; } to { transform: translate3d(0, 32px, 0); } }
-@keyframes rise { from { transform: translate3d(0, 32px, 0) scale(0.98); } to { transform: none; } }
-@keyframes rise-out { from { transform: none; } to { transform: translate3d(0, 32px, 0) scale(0.98); } }
-@keyframes pop { from { transform: scale(0.96); } to { transform: none; } }
-@keyframes pop-out { from { transform: none; } to { transform: scale(0.96); } }
-
-/* Exits use `forwards` so the last frame holds while React removes the node.
-   No will-change or mask-image here: Chromium paints a grey rectangle. */
-@layer components {
-  .overlay-in { animation: fade 420ms var(--ease-enter) both; }
-  .overlay-out { animation: fade-out 260ms var(--ease-exit) forwards; }
-  .drawer-in-right { animation: slide-right 420ms var(--ease-enter) both, fade 320ms var(--ease-enter) both; }
-  .drawer-out-right { animation: slide-right-out 260ms var(--ease-exit) forwards, fade-out 200ms var(--ease-exit) forwards; }
-  .drawer-in-up { animation: slide-up 420ms var(--ease-enter) both, fade 320ms var(--ease-enter) both; }
-  .drawer-out-up { animation: slide-up-out 260ms var(--ease-exit) forwards, fade-out 200ms var(--ease-exit) forwards; }
-  .modal-in { animation: rise 440ms var(--ease-enter) both, fade 320ms var(--ease-enter) both; }
-  .modal-out { animation: rise-out 260ms var(--ease-exit) forwards, fade-out 200ms var(--ease-exit) forwards; }
-  .pop-in { animation: pop 240ms var(--ease-enter) both, fade 160ms var(--ease-enter) both; }
-  .pop-out { animation: pop-out 140ms var(--ease-exit) forwards, fade-out 120ms var(--ease-exit) forwards; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .overlay-in, .overlay-out, .drawer-in-right, .drawer-out-right, .drawer-in-up, .drawer-out-up,
-  .modal-in, .modal-out, .pop-in, .pop-out { animation: none; }
-}
+@import "./motion.css";
