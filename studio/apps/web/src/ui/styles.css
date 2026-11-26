@@ -1,0 +1,166 @@
+/*
+ * UI foundation entry. Tailwind v4 is imported WITHOUT preflight so the legacy screens keep their own
+ * hand-written CSS untouched. Components use ONLY the semantic tokens below; the palette
+ * (--ui-palette-*) is deliberately not exposed to Tailwind.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./tokens/tokens.css";
+@source "./";
+
+@theme {
+  /* Drop Tailwind's default palette, type scale, radii and shadows: only our tokens remain. */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+  /* Pixel spacing, not rem: layout must not depend on the browser's root font size. */
+  --spacing: 4px;
+  /* Constant backdrop blur for every overlay (see overlay-backdrop.tsx). */
+  --blur-overlay: 12px;
+}
+
+@theme inline {
+  --color-canvas: var(--ui-canvas);
+  --color-card: var(--ui-card);
+  --color-surface-2: var(--ui-surface-2);
+  --color-surface-3: var(--ui-surface-3);
+  --color-surface-4: var(--ui-surface-4);
+  --color-hover: var(--ui-hover);
+  --color-pressed: var(--ui-pressed);
+  --color-disabled: var(--ui-disabled);
+  --color-brand: var(--ui-brand);
+  --color-on-brand: var(--ui-on-brand);
+  --color-danger: var(--ui-danger);
+  --color-on-danger: var(--ui-on-danger);
+  --color-danger-subtle: var(--ui-danger-subtle);
+  --color-fg-danger: var(--ui-fg-danger);
+  --color-success: var(--ui-success);
+  --color-on-success: var(--ui-on-success);
+  --color-fg: var(--ui-fg);
+  --color-fg-secondary: var(--ui-fg-secondary);
+  --color-fg-tertiary: var(--ui-fg-tertiary);
+  --color-fg-disabled: var(--ui-fg-disabled);
+  --color-icon-tertiary: var(--ui-icon-tertiary);
+  --color-icon-disabled: var(--ui-icon-disabled);
+  --color-line: var(--ui-line);
+  --color-line-disabled: var(--ui-line-disabled);
+  --color-focus: var(--ui-focus);
+  --color-scrim: var(--ui-scrim);
+  --color-overlay-2: var(--ui-overlay-2);
+
+  --radius-sm: var(--ui-radius-sm);
+  --radius-md: var(--ui-radius-md);
+  --radius-lg: var(--ui-radius-lg);
+  --radius-2xl: var(--ui-radius-2xl);
+
+  --shadow-element: var(--ui-shadow-element);
+  --shadow-card: var(--ui-shadow-card);
+  --shadow-raised: var(--ui-shadow-raised);
+  --shadow-overlay: var(--ui-shadow-overlay);
+  --shadow-sheet: var(--ui-shadow-sheet);
+
+  --spacing-control-height-sm: var(--ui-control-height-sm);
+  --spacing-control-height-md: var(--ui-control-height-md);
+  --spacing-control-height-lg: var(--ui-control-height-lg);
+  --spacing-control-height-xl: var(--ui-control-height-xl);
+  --spacing-icon-sm: var(--ui-icon-sm);
+  --spacing-icon-md: var(--ui-icon-md);
+  --spacing-icon-lg: var(--ui-icon-lg);
+  --spacing-page-padding: var(--ui-page-padding);
+  --spacing-card-padding: var(--ui-card-padding);
+  --spacing-list-gap: var(--ui-list-gap);
+  --spacing-drawer-width: var(--ui-drawer-width);
+  --spacing-modal-width-sm: var(--ui-modal-width-sm);
+  --spacing-modal-width-md: var(--ui-modal-width-md);
+  --spacing-modal-width-lg: var(--ui-modal-width-lg);
+
+  --font-sans: var(--ui-font-family);
+  --font-mono: var(--ui-font-mono);
+
+  --text-display-01: var(--ui-text-display-01);
+  --text-display-01--line-height: var(--ui-text-display-01--line-height);
+  --text-display-01--font-weight: var(--ui-text-display-01--font-weight);
+  --text-display-01--letter-spacing: var(--ui-text-display-01--letter-spacing);
+  --text-heading-04-semibold: var(--ui-text-heading-04-semibold);
+  --text-heading-04-semibold--line-height: var(--ui-text-heading-04-semibold--line-height);
+  --text-heading-04-semibold--font-weight: var(--ui-text-heading-04-semibold--font-weight);
+  --text-heading-04-semibold--letter-spacing: var(--ui-text-heading-04-semibold--letter-spacing);
+  --text-title-02: var(--ui-text-title-02);
+  --text-title-02--line-height: var(--ui-text-title-02--line-height);
+  --text-title-02--font-weight: var(--ui-text-title-02--font-weight);
+  --text-title-02--letter-spacing: var(--ui-text-title-02--letter-spacing);
+  --text-title-03: var(--ui-text-title-03);
+  --text-title-03--line-height: var(--ui-text-title-03--line-height);
+  --text-title-03--font-weight: var(--ui-text-title-03--font-weight);
+  --text-title-03--letter-spacing: var(--ui-text-title-03--letter-spacing);
+  --text-body-02-regular: var(--ui-text-body-02-regular);
+  --text-body-02-regular--line-height: var(--ui-text-body-02-regular--line-height);
+  --text-body-02-regular--font-weight: var(--ui-text-body-02-regular--font-weight);
+  --text-body-02-regular--letter-spacing: var(--ui-text-body-02-regular--letter-spacing);
+  --text-caption-02-regular: var(--ui-text-caption-02-regular);
+  --text-caption-02-regular--line-height: var(--ui-text-caption-02-regular--line-height);
+  --text-caption-02-regular--font-weight: var(--ui-text-caption-02-regular--font-weight);
+  --text-caption-02-regular--letter-spacing: var(--ui-text-caption-02-regular--letter-spacing);
+  --text-label-01: var(--ui-text-label-01);
+  --text-label-01--line-height: var(--ui-text-label-01--line-height);
+  --text-label-01--font-weight: var(--ui-text-label-01--font-weight);
+  --text-label-01--letter-spacing: var(--ui-text-label-01--letter-spacing);
+  --text-button-small-medium: var(--ui-text-button-small-medium);
+  --text-button-small-medium--line-height: var(--ui-text-button-small-medium--line-height);
+  --text-button-small-medium--font-weight: var(--ui-text-button-small-medium--font-weight);
+  --text-button-small-medium--letter-spacing: var(--ui-text-button-small-medium--letter-spacing);
+  --text-button-medium-medium: var(--ui-text-button-medium-medium);
+  --text-button-medium-medium--line-height: var(--ui-text-button-medium-medium--line-height);
+  --text-button-medium-medium--font-weight: var(--ui-text-button-medium-medium--font-weight);
+  --text-button-medium-medium--letter-spacing: var(--ui-text-button-medium-medium--letter-spacing);
+  --text-button-large-medium: var(--ui-text-button-large-medium);
+  --text-button-large-medium--line-height: var(--ui-text-button-large-medium--line-height);
+  --text-button-large-medium--font-weight: var(--ui-text-button-large-medium--font-weight);
+  --text-button-large-medium--letter-spacing: var(--ui-text-button-large-medium--letter-spacing);
+}
+
+/* z-index scale comes from tokens too: dropdown < sticky < overlay < modal < toast. */
+@utility z-dropdown { z-index: var(--ui-z-dropdown); }
+@utility z-sticky { z-index: var(--ui-z-sticky); }
+@utility z-overlay { z-index: var(--ui-z-overlay); }
+@utility z-modal { z-index: var(--ui-z-modal); }
+@utility z-toast { z-index: var(--ui-z-toast); }
+
+@utility max-h-sheet { max-height: 94dvh; }
+
+/* ---------- Motion: the single vocabulary shared by every overlay ---------- */
+:root {
+  --ease-enter: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 0.6, 1);
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes slide-right { from { transform: translate3d(28px, 0, 0) scale(0.985); } to { transform: none; } }
+@keyframes slide-right-out { from { transform: none; } to { transform: translate3d(28px, 0, 0) scale(0.985); } }
+@keyframes slide-up { from { transform: translate3d(0, 32px, 0); } to { transform: none; } }
+@keyframes slide-up-out { from { transform: none; } to { transform: translate3d(0, 32px, 0); } }
+@keyframes rise { from { transform: translate3d(0, 32px, 0) scale(0.98); } to { transform: none; } }
+@keyframes rise-out { from { transform: none; } to { transform: translate3d(0, 32px, 0) scale(0.98); } }
+@keyframes pop { from { transform: scale(0.96); } to { transform: none; } }
+@keyframes pop-out { from { transform: none; } to { transform: scale(0.96); } }
+
+/* Exits use `forwards` so the last frame holds while React removes the node.
+   No will-change or mask-image here: Chromium paints a grey rectangle. */
+@layer components {
+  .overlay-in { animation: fade 420ms var(--ease-enter) both; }
+  .overlay-out { animation: fade-out 260ms var(--ease-exit) forwards; }
+  .drawer-in-right { animation: slide-right 420ms var(--ease-enter) both, fade 320ms var(--ease-enter) both; }
+  .drawer-out-right { animation: slide-right-out 260ms var(--ease-exit) forwards, fade-out 200ms var(--ease-exit) forwards; }
+  .drawer-in-up { animation: slide-up 420ms var(--ease-enter) both, fade 320ms var(--ease-enter) both; }
+  .drawer-out-up { animation: slide-up-out 260ms var(--ease-exit) forwards, fade-out 200ms var(--ease-exit) forwards; }
+  .modal-in { animation: rise 440ms var(--ease-enter) both, fade 320ms var(--ease-enter) both; }
+  .modal-out { animation: rise-out 260ms var(--ease-exit) forwards, fade-out 200ms var(--ease-exit) forwards; }
+  .pop-in { animation: pop 240ms var(--ease-enter) both, fade 160ms var(--ease-enter) both; }
+  .pop-out { animation: pop-out 140ms var(--ease-exit) forwards, fade-out 120ms var(--ease-exit) forwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay-in, .overlay-out, .drawer-in-right, .drawer-out-right, .drawer-in-up, .drawer-out-up,
+  .modal-in, .modal-out, .pop-in, .pop-out { animation: none; }
+}

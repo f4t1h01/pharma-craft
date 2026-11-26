@@ -1,1 +1,34 @@
-{"name":"@pharmacraft/studio","version":"1.0.0","private":true,"type":"module","scripts":{"build":"vite build"},"dependencies":{"class-variance-authority":"^0.7.1","clsx":"^2.1.1","lucide-react":"^0.563.0","radix-ui":"^1.4.0","react":"^19.0.0","react-dom":"^19.0.0","tailwind-merge":"^3.0.0"},"devDependencies":{"@vitejs/plugin-react":"^5.0.0","vite":"^7.0.0"}}
+{
+  "name": "@pharmacraft/studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "tokens": "node src/ui/tokens/build.mjs",
+    "check:tokens": "node src/ui/tokens/check.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "ui-kit": "vite --config vite.ui-kit.config.mjs",
+    "lint": "npm run check:tokens"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.563.0",
+    "radix-ui": "^1.4.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "vite": "^7.0.0",
+    "vitest": "^5.1.2"
+  }
+}
