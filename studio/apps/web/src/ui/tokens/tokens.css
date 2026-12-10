@@ -57,7 +57,7 @@
   --ui-z-overlay: 50;
   --ui-z-modal: 60;
   --ui-z-toast: 70;
-  --ui-font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  --ui-font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --ui-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   --ui-text-display-01: 40px;
   --ui-text-display-01--line-height: 48px;

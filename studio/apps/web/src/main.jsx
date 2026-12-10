@@ -422,9 +422,8 @@ function App() {
 					<>
 						<div className="pagehead">
 							<div>
-								<Marker>MOLECULAR LAB</Marker>
 								<h1>
-									Structure studio<span className="punct">.</span>
+									Structure studio
 								</h1>
 							</div>
 							<div className="buttonrow">

@@ -253,12 +253,7 @@ export function DesignSeries({ campaigns, inspect, library, fromSmiles, go }) {
 		<>
 			<div className="workhead">
 				<div>
-					<small>{campaign?.name || "Active campaign"}</small>
 					<h1>Design series</h1>
-					<p>
-						Track proposed structures, their parent compounds and the samples
-						registered for testing.
-					</p>
 				</div>
 				<div className="workactions">
 					<Btn onClick={fromSmiles}>Enter SMILES</Btn>

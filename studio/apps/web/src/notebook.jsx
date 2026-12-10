@@ -15,9 +15,8 @@ export function Notebook({
 		<>
 			<div className="pagehead">
 				<div>
-					<Marker>EXPERIMENT HISTORY</Marker>
 					<h1>
-						Lab notebook<span className="punct">.</span>
+						Lab notebook
 					</h1>
 				</div>
 				{user ? (

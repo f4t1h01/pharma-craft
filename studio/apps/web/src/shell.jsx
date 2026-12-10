@@ -207,12 +207,7 @@ export function Handoff({
 		<>
 			<div className="workhead">
 				<div>
-					<small>{a?.name || "Active campaign"}</small>
 					<h1>Lab handoff</h1>
-					<p>
-						Review the selected measurements and export the sample manifest for
-						the lab.
-					</p>
 				</div>
 				<Btn
 					kind="plain"

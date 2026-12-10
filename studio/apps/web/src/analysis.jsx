@@ -41,7 +41,6 @@ export function Heading({ label, title, aside }) {
 	return (
 		<div className="secttitle">
 			<div>
-				<Marker>{label}</Marker>
 				<h2>{title}</h2>
 			</div>
 			{aside}
@@ -84,9 +83,6 @@ function Guide({ base, choose }) {
 	return (
 		<div className="guide">
 			<div>
-				<div className="minilabel">
-					<FlaskConical size={14} /> GUIDED EDIT
-				</div>
 				{presets.length === 1 ? (
 					<strong>{v.action}</strong>
 				) : (
@@ -102,7 +98,6 @@ function Guide({ base, choose }) {
 						))}
 					</select>
 				)}
-				<p>Predict what will change, then compare the calculated values.</p>
 			</div>
 			<Btn kind="plain" onClick={() => choose(v)}>
 				<GitCompareArrows />
@@ -139,7 +134,6 @@ export function Profile({ record, choose }) {
 								{display(record[key], digits)}
 								<small>{unit}</small>
 							</div>
-							<div className="metricfoot">{metricNotes[i]}</div>
 						</article>
 					);
 				})}
@@ -366,9 +360,8 @@ export function Library({ open }) {
 		<>
 			<div className="pagehead">
 				<div>
-					<Marker>COMPOUND COLLECTION</Marker>
 					<h1>
-						Compound library<span className="punct">.</span>
+						Compound library
 					</h1>
 				</div>
 				<span className="engine">

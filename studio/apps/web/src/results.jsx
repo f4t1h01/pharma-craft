@@ -499,9 +499,8 @@ export function AssayResults({ campaigns, rows = [], inspect }) {
 			<style>{styles}</style>
 			<div className="pagehead">
 				<div>
-					<Marker>EXPERIMENTAL READOUTS</Marker>
 					<h1>
-						Assay results<span className="punct">.</span>
+						Assay results
 					</h1>
 				</div>
 				<div className="ar-actions">
@@ -528,10 +527,6 @@ export function AssayResults({ campaigns, rows = [], inspect }) {
 					</Btn>
 				</div>
 			</div>
-			<p className="note">
-				Link laboratory observations to campaign samples and compare matched
-				readouts. Calculated molecular properties are available in the studio.
-			</p>
 			<div className="ar-tiles">
 				<div>
 					<small>Observed readings</small>

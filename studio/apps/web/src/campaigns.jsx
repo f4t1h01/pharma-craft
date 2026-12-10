@@ -1024,12 +1024,7 @@ export function CampaignsHub({ campaigns, onOpen }) {
 			<style>{css}</style>
 			<div className="cam-head">
 				<div>
-					<div className="cam-kicker">
-						<Layers3 size={14} />
-						Research operations
-					</div>
 					<h1>Campaigns</h1>
-					<p>Manage studies, review queues and saved revisions.</p>
 				</div>
 				<Btn kind="plain" onClick={() => setDialog(true)}>
 					<Plus size={16} />

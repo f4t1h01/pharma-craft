@@ -160,10 +160,7 @@ export function Viewport({ record }) {
 				</g>
 			</svg>
 			<div className="viewtop">
-				<span className="viewlabel">
-					<Box size={15} />
-					{view === "3D" ? "CONFORMER VIEW" : "STRUCTURE VIEW"}
-				</span>
+				<span />
 				<div className="switch" aria-label="Structure view">
 					{["3D", "2D"].map((dim) => (
 						<button
@@ -239,10 +236,12 @@ export function Stage({ record, base, edit, library, showBase }) {
 	return (
 		<div className="stage">
 			<div className="stagecopy">
-				<div className="eyeline">
-					<i />
-					{isBase ? "ACTIVE COMPOUND" : "COMPARISON COMPOUND"}
-				</div>
+				{!isBase && (
+					<div className="eyeline">
+						<i />
+						Comparison
+					</div>
+				)}
 				<h2>{record.name}</h2>
 				<div className="identity">
 					{record.category || "Custom structure"}

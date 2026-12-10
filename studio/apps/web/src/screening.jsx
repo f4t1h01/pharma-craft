@@ -110,7 +110,6 @@ function Inspector({ row, inspect, details }) {
 	return (
 		<aside className="inspector">
 			<div className="inspect-top">
-				<div className="ops-caption">SPECIMEN INSPECTOR</div>
 				<h2>{known?.name || row.name}</h2>
 				<p>
 					{row.name} · {row.batch || "No lot"}
@@ -630,15 +629,7 @@ export function Screening({ inspect, page, go, campaigns }) {
 		<>
 			<div className="workhead">
 				<div>
-					<small>
-						{current.name} / {current.draft.stage || "Intake"}
-					</small>
 					<h1>Candidate review</h1>
-					<p>
-						{filename} ·{" "}
-						{busy ? "Reading structures…" : rows.length + " records"} ·{" "}
-						{current.study || "Screening campaign"}
-					</p>
 				</div>
 				<div className="workactions">
 					<Btn onClick={() => setDialog("settings")}>
@@ -665,7 +656,6 @@ export function Screening({ inspect, page, go, campaigns }) {
 							<Icon size={16} />
 						</div>
 						<div className="metricvalue">{value}</div>
-						<div className="metricfoot">{help}</div>
 					</div>
 				))}
 			</div>

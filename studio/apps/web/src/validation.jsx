@@ -91,15 +91,14 @@ export function ModelValidation() {
 	return (
 		<div className="validation-desk">
 			<style>{styles}</style>
-			<div className="workhead"><div><small>Public benchmark / Aqueous solubility</small><h1>Model validation</h1>
-				<p>Choose a test budget, then compare the model’s shortlist with published solubility measurements.</p></div>
+			<div className="workhead"><div><h1>Model validation</h1></div>
 				<Btn kind="plain" onClick={() => setRevealed(!revealed)}>{revealed ? <EyeOff/> : <Eye/>}{revealed ? "Hide measurements" : "Reveal measurements"}</Btn>
 			</div>
 			<div className="val-stats">
-				<div><small>Held-out structures</small><strong>{measurements.length}</strong><span>Excluded from fitting and calibration</span></div>
-				<div><small>Model coverage</small><strong>{supported.length}<em> / {measurements.length}</em></strong><span>Test compounds inside the model domain</span></div>
-				<div><small>Model mean absolute error</small><strong>{revealed ? short(model.test.mae) : "—"}</strong><span>{revealed ? "logS units on supported compounds" : "Shown with measured outcomes"}</span></div>
-				<div><small>logP-only model error</small><strong>{revealed ? short(model.test.logPBaselineMae) : "—"}</strong><span>One-property model on the same test compounds</span></div>
+				<div><small>Held-out structures</small><strong>{measurements.length}</strong></div>
+				<div><small>Model coverage</small><strong>{supported.length}<em> / {measurements.length}</em></strong></div>
+				<div><small>Model mean absolute error</small><strong>{revealed ? short(model.test.mae) : "—"}</strong></div>
+				<div><small>logP-only model error</small><strong>{revealed ? short(model.test.logPBaselineMae) : "—"}</strong></div>
 			</div>
 			<div className="val-studies">
 				<AgreementPlot revealed={revealed} queue={queue} selected={selected}/>
