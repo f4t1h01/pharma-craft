@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PharmaCraft · Live telemetry</title>
+<link rel="icon" href="icon.svg">
+<style>
+  :root { color-scheme: dark; --bg:#0b1020; --card:#131a2e; --line:#26304d; --text:#e7ecf7; --muted:#8a96b5; --accent:#5b8cff; --ok:#38c793; --bad:#ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; padding:28px 36px; min-width:1100px; }
+  h1 { font-size:20px; margin:0 0 4px; } .sub { color:var(--muted); margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .k { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .v { font-size:26px; font-weight:600; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .v small { font-size:13px; color:var(--muted); font-weight:400; }
+  .row { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; }
+  canvas { width:100%; height:220px; display:block; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th,td { text-align:right; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th:first-child,td:first-child { text-align:left; } th { color:var(--muted); font-weight:500; font-size:12px; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ok); margin-right:6px; }
+  .down { background:var(--bad); } h2 { font-size:14px; margin:0 0 10px; color:var(--muted); font-weight:500; }
+</style>
+</head>
+<body>
+<h1>Live telemetry</h1>
+<div class="sub"><span id="state" class="dot"></span><span id="stamp">connecting…</span> · window of the last 2,000 requests per route · refresh 2 s</div>
+<div class="grid">
+  <div class="card"><div class="k">Throughput</div><div class="v" id="rps">–</div></div>
+  <div class="card"><div class="k">Analyze p95</div><div class="v" id="ap95">–</div></div>
+  <div class="card"><div class="k">Compare p95</div><div class="v" id="cp95">–</div></div>
+  <div class="card"><div class="k">5xx errors</div><div class="v" id="err">–</div></div>
+  <div class="card"><div class="k">API memory</div><div class="v" id="amem">–</div></div>
+  <div class="card"><div class="k">Engine memory</div><div class="v" id="cmem">–</div></div>
+</div>
+<div class="row">
+  <div class="card"><h2>p95 latency at the API (ms) and throughput (req/s), last 3 min</h2><canvas id="chart" width="1200" height="440"></canvas></div>
+  <div class="card"><h2>Routes (API side)</h2><table><thead><tr><th>Route</th><th>n</th><th>p50</th><th>p95</th><th>p99</th><th>5xx</th></tr></thead><tbody id="routes"></tbody></table>
+  <h2 style="margin-top:16px">Engine</h2><div id="engine" class="sub" style="margin:0"></div></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const mb = (b) => b == null ? '–' : (b / 1048576).toFixed(0) + '<small> MB</small>';
+const ms = (v) => v == null ? '–' : v.toFixed(v < 10 ? 1 : 0) + '<small> ms</small>';
+const history = []; let last = null;
+const total = (routes) => routes.reduce((s, r) => s + r.count, 0);
+async function tick() {
+  try {
+    const t = await (await fetch('api/telemetry', { cache: 'no-store' })).json();
+    const now = Date.now(), api = t.api, n = total(api.routes);
+    const rps = last ? Math.max(0, (n - last.n) / ((now - last.t) / 1000)) : 0; last = { n, t: now };
+    const find = (s) => api.routes.find((r) => r.route === 'POST /api/' + s) || {};
+    $('rps').innerHTML = rps.toFixed(1) + '<small> req/s</small>';
+    $('ap95').innerHTML = ms(find('analyze').p95ms); $('cp95').innerHTML = ms(find('compare').p95ms);
+    $('err').textContent = api.routes.reduce((s, r) => s + r.errors, 0);
+    $('amem').innerHTML = mb(api.memory.rssBytes); $('cmem').innerHTML = mb(t.chemEngine?.memory?.rssBytes);
+    $('routes').innerHTML = api.routes.map((r) => `<tr><td>${r.route}</td><td>${r.count}</td><td>${r.p50ms ?? '–'}</td><td>${r.p95ms ?? '–'}</td><td>${r.p99ms ?? '–'}</td><td>${r.errors}</td></tr>`).join('');
+    const c = t.chemEngine || {};
+    $('engine').textContent = c.cache ? `cache ${c.cache.hits} hits / ${c.cache.misses} misses · CPU ${c.cpuSeconds}s · uptime ${Math.round(c.uptimeS / 60)} min · event-loop p99 (API) ${api.eventLoopDelayMs.p99} ms` : 'engine telemetry unavailable';
+    history.push({ p95: find('analyze').p95ms || 0, rps }); if (history.length > 90) history.shift();
+    $('state').className = 'dot'; $('stamp').textContent = 'live · ' + new Date(t.measuredUtc).toLocaleTimeString();
+    draw();
+  } catch { $('state').className = 'dot down'; $('stamp').textContent = 'telemetry unreachable'; }
+}
+function draw() {
+  const cv = $('chart'), g = cv.getContext('2d'), W = cv.width, H = cv.height, pad = 44;
+  g.clearRect(0, 0, W, H); g.font = '20px system-ui'; g.fillStyle = '#8a96b5'; g.strokeStyle = '#26304d';
+  for (let i = 0; i <= 4; i++) { const y = pad + (H - 2 * pad) * i / 4; g.beginPath(); g.moveTo(pad, y); g.lineTo(W - pad, y); g.stroke(); }
+  const line = (key, color, max) => { g.strokeStyle = color; g.lineWidth = 3; g.beginPath();
+    history.forEach((h, i) => { const x = pad + (W - 2 * pad) * i / 89, y = H - pad - (H - 2 * pad) * h[key] / max; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); };
+  const mp = Math.max(5, ...history.map((h) => h.p95)) * 1.2, mr = Math.max(5, ...history.map((h) => h.rps)) * 1.2;
+  line('p95', '#5b8cff', mp); line('rps', '#38c793', mr);
+  g.fillStyle = '#5b8cff'; g.fillText('p95 ≤ ' + mp.toFixed(0) + ' ms', pad, 28); g.fillStyle = '#38c793'; g.fillText('req/s ≤ ' + mr.toFixed(0), W - pad - 150, 28);
+}
+tick(); setInterval(tick, 2000);
+</script>
+</body>
+</html>

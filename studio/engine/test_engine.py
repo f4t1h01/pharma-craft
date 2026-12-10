@@ -73,3 +73,17 @@ class EngineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_telemetry_reports_route_percentiles():
+    from fastapi.testclient import TestClient
+    from server import app
+    client = TestClient(app)
+    for _ in range(5):
+        assert client.post("/api/analyze", json={"smiles": "CC(=O)Nc1ccc(O)cc1"}).status_code == 200
+    client.post("/api/analyze", json={"smiles": "not a molecule"})
+    data = client.get("/api/telemetry").json()
+    route = next(r for r in data["routes"] if r["route"] == "/api/analyze")
+    assert route["count"] >= 6 and route["errors"] == 0
+    assert 0 < route["p50ms"] <= route["p95ms"] <= route["maxMs"]
+    assert data["cache"]["hits"] >= 4

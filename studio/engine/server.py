@@ -1,11 +1,12 @@
 """Same-origin local application and API. Run with python engine/server.py."""
 import argparse
 import json
+import time
 from functools import lru_cache
 from pathlib import Path
 
 import uvicorn
-from fastapi import HTTPException
+from fastapi import HTTPException, Request
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from rdkit import Chem, rdBase
@@ -13,6 +14,7 @@ from rdkit import Chem, rdBase
 from chem_engine.main import app
 from chem_engine.models import MoleculeRequest
 from science import analyze, compare, validated_molecule
+from telemetry import Telemetry
 
 BASE = Path(__file__).resolve().parent
 CATALOG = json.loads((BASE / "catalog.json").read_text())
@@ -36,6 +38,31 @@ def lookup(smiles):
         return cached_analysis(canonical)
     except (ValueError, RuntimeError) as exc:
         raise HTTPException(status_code=422, detail=str(exc) or "Unsupported molecule.") from exc
+
+
+TELEMETRY = Telemetry()
+
+
+@app.middleware("http")
+async def record_latency(request: Request, call_next):
+    start = time.perf_counter()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        if request.url.path != "/api/telemetry":
+            TELEMETRY.record(request.url.path, status, (time.perf_counter() - start) * 1000)
+
+
+@app.get("/api/telemetry")
+def telemetry():
+    cache = cached_analysis.cache_info()
+    return TELEMETRY.snapshot() | {
+        "cache": {"hits": cache.hits, "misses": cache.misses, "size": cache.currsize,
+                  "maxSize": cache.maxsize},
+    }
 
 
 @app.get("/api/health")
