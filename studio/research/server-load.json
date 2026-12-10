@@ -1,0 +1,483 @@
+{
+  "measuredUtc": "2026-12-10T07:05:20.885Z",
+  "base": "http://127.0.0.1:70/api",
+  "host": {
+    "node": "v18.19.1",
+    "arch": "x64",
+    "kernel": "6.8.0-149-generic",
+    "cpu": "Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz",
+    "cores": 4,
+    "memoryBytes": 4105379840
+  },
+  "memoryLimitsBytes": {
+    "web": 67108864,
+    "api": 536870912,
+    "chem": 1073741824
+  },
+  "scope": "Loopback on the deployment host: nginx -> NestJS -> FastAPI/RDKit. 40 reference drugs, analyze and compare interleaved, 80 warm-up calls. Sequential step = one outstanding request; sweep = N concurrent clients, 1000 requests per level. The production instance kept serving users during the run.",
+  "sequential": {
+    "concurrency": 1,
+    "rps": 129.4,
+    "analyze": {
+      "count": 1000,
+      "p50ms": 6.214,
+      "p95ms": 10.156,
+      "p99ms": 13.363,
+      "maxMs": 17.526,
+      "errors": 0
+    },
+    "compare": {
+      "count": 1000,
+      "p50ms": 7.976,
+      "p95ms": 14.57,
+      "p99ms": 18.924,
+      "maxMs": 24.296,
+      "errors": 0
+    },
+    "combined": {
+      "count": 2000,
+      "p50ms": 7.109,
+      "p95ms": 12.88,
+      "p99ms": 17.586,
+      "maxMs": 24.296,
+      "errors": 0
+    },
+    "containers": {
+      "web": {
+        "samples": 8,
+        "peakMemBytes": 5874123,
+        "peakCpuPct": 6.82,
+        "meanCpuPct": 4.4
+      },
+      "api": {
+        "samples": 8,
+        "peakMemBytes": 55417242,
+        "peakCpuPct": 57.85,
+        "meanCpuPct": 36.4
+      },
+      "chem": {
+        "samples": 8,
+        "peakMemBytes": 86444605,
+        "peakCpuPct": 54.53,
+        "meanCpuPct": 46.7
+      }
+    }
+  },
+  "sweep": [
+    {
+      "concurrency": 1,
+      "rps": 139.9,
+      "analyze": {
+        "count": 500,
+        "p50ms": 5.915,
+        "p95ms": 9.581,
+        "p99ms": 11.28,
+        "maxMs": 14.294,
+        "errors": 0
+      },
+      "compare": {
+        "count": 500,
+        "p50ms": 7.514,
+        "p95ms": 13.435,
+        "p99ms": 15.54,
+        "maxMs": 36.17,
+        "errors": 0
+      },
+      "combined": {
+        "count": 1000,
+        "p50ms": 6.555,
+        "p95ms": 12.024,
+        "p99ms": 14.841,
+        "maxMs": 36.17,
+        "errors": 0
+      },
+      "containers": {
+        "web": {
+          "samples": 4,
+          "peakMemBytes": 6147801,
+          "peakCpuPct": 4.54,
+          "meanCpuPct": 3.4
+        },
+        "api": {
+          "samples": 4,
+          "peakMemBytes": 56455332,
+          "peakCpuPct": 45.6,
+          "meanCpuPct": 27.5
+        },
+        "chem": {
+          "samples": 4,
+          "peakMemBytes": 86402662,
+          "peakCpuPct": 55.77,
+          "meanCpuPct": 41.3
+        }
+      }
+    },
+    {
+      "concurrency": 2,
+      "rps": 208.8,
+      "analyze": {
+        "count": 500,
+        "p50ms": 8.79,
+        "p95ms": 14.539,
+        "p99ms": 20.18,
+        "maxMs": 23.868,
+        "errors": 0
+      },
+      "compare": {
+        "count": 500,
+        "p50ms": 8.89,
+        "p95ms": 14.912,
+        "p99ms": 22.762,
+        "maxMs": 28.553,
+        "errors": 0
+      },
+      "combined": {
+        "count": 1000,
+        "p50ms": 8.858,
+        "p95ms": 14.821,
+        "p99ms": 21.521,
+        "maxMs": 28.553,
+        "errors": 0
+      },
+      "containers": {
+        "web": {
+          "samples": 3,
+          "peakMemBytes": 6422528,
+          "peakCpuPct": 6.59,
+          "meanCpuPct": 4.4
+        },
+        "api": {
+          "samples": 3,
+          "peakMemBytes": 56927191,
+          "peakCpuPct": 58.08,
+          "meanCpuPct": 35.1
+        },
+        "chem": {
+          "samples": 3,
+          "peakMemBytes": 86790636,
+          "peakCpuPct": 80.49,
+          "meanCpuPct": 53.4
+        }
+      }
+    },
+    {
+      "concurrency": 4,
+      "rps": 262.7,
+      "analyze": {
+        "count": 500,
+        "p50ms": 13.981,
+        "p95ms": 24.742,
+        "p99ms": 30.932,
+        "maxMs": 44.594,
+        "errors": 0
+      },
+      "compare": {
+        "count": 500,
+        "p50ms": 14.048,
+        "p95ms": 25.175,
+        "p99ms": 33.734,
+        "maxMs": 43.747,
+        "errors": 0
+      },
+      "combined": {
+        "count": 1000,
+        "p50ms": 14.008,
+        "p95ms": 25.138,
+        "p99ms": 32.769,
+        "maxMs": 44.594,
+        "errors": 0
+      },
+      "containers": {
+        "web": {
+          "samples": 2,
+          "peakMemBytes": 6705644,
+          "peakCpuPct": 7.72,
+          "meanCpuPct": 6.9
+        },
+        "api": {
+          "samples": 2,
+          "peakMemBytes": 57503908,
+          "peakCpuPct": 54.12,
+          "meanCpuPct": 49
+        },
+        "chem": {
+          "samples": 2,
+          "peakMemBytes": 87220552,
+          "peakCpuPct": 91.77,
+          "meanCpuPct": 81.7
+        }
+      }
+    },
+    {
+      "concurrency": 8,
+      "rps": 254.9,
+      "analyze": {
+        "count": 500,
+        "p50ms": 29.534,
+        "p95ms": 48.911,
+        "p99ms": 60.786,
+        "maxMs": 64.196,
+        "errors": 0
+      },
+      "compare": {
+        "count": 500,
+        "p50ms": 29.395,
+        "p95ms": 50.829,
+        "p99ms": 61.653,
+        "maxMs": 65.287,
+        "errors": 0
+      },
+      "combined": {
+        "count": 1000,
+        "p50ms": 29.429,
+        "p95ms": 50.554,
+        "p99ms": 61.653,
+        "maxMs": 65.287,
+        "errors": 0
+      },
+      "containers": {
+        "web": {
+          "samples": 2,
+          "peakMemBytes": 6987710,
+          "peakCpuPct": 8.1,
+          "meanCpuPct": 7.5
+        },
+        "api": {
+          "samples": 2,
+          "peakMemBytes": 60576236,
+          "peakCpuPct": 65.39,
+          "meanCpuPct": 61.4
+        },
+        "chem": {
+          "samples": 2,
+          "peakMemBytes": 88657101,
+          "peakCpuPct": 91.66,
+          "meanCpuPct": 86.3
+        }
+      }
+    },
+    {
+      "concurrency": 16,
+      "rps": 266.9,
+      "analyze": {
+        "count": 500,
+        "p50ms": 56.269,
+        "p95ms": 97.881,
+        "p99ms": 122.567,
+        "maxMs": 138.337,
+        "errors": 0
+      },
+      "compare": {
+        "count": 500,
+        "p50ms": 56.675,
+        "p95ms": 98.111,
+        "p99ms": 110.222,
+        "maxMs": 133.531,
+        "errors": 0
+      },
+      "combined": {
+        "count": 1000,
+        "p50ms": 56.411,
+        "p95ms": 98.111,
+        "p99ms": 122.567,
+        "maxMs": 138.337,
+        "errors": 0
+      },
+      "containers": {
+        "web": {
+          "samples": 2,
+          "peakMemBytes": 7466910,
+          "peakCpuPct": 7.74,
+          "meanCpuPct": 6.9
+        },
+        "api": {
+          "samples": 2,
+          "peakMemBytes": 60439921,
+          "peakCpuPct": 59.96,
+          "meanCpuPct": 52.5
+        },
+        "chem": {
+          "samples": 2,
+          "peakMemBytes": 90869596,
+          "peakCpuPct": 114.38,
+          "meanCpuPct": 91.5
+        }
+      }
+    },
+    {
+      "concurrency": 32,
+      "rps": 268.5,
+      "analyze": {
+        "count": 500,
+        "p50ms": 117.043,
+        "p95ms": 169.533,
+        "p99ms": 189.219,
+        "maxMs": 207.327,
+        "errors": 0
+      },
+      "compare": {
+        "count": 500,
+        "p50ms": 119.101,
+        "p95ms": 172.531,
+        "p99ms": 195.899,
+        "maxMs": 207.202,
+        "errors": 0
+      },
+      "combined": {
+        "count": 1000,
+        "p50ms": 118.125,
+        "p95ms": 171.333,
+        "p99ms": 195.473,
+        "maxMs": 207.327,
+        "errors": 0
+      },
+      "containers": {
+        "web": {
+          "samples": 2,
+          "peakMemBytes": 8019509,
+          "peakCpuPct": 6.62,
+          "meanCpuPct": 6
+        },
+        "api": {
+          "samples": 2,
+          "peakMemBytes": 62128128,
+          "peakCpuPct": 55.58,
+          "meanCpuPct": 51.7
+        },
+        "chem": {
+          "samples": 2,
+          "peakMemBytes": 94812242,
+          "peakCpuPct": 91.68,
+          "meanCpuPct": 77.5
+        }
+      }
+    }
+  ],
+  "invalidInputs": [
+    {
+      "smiles": "C1CC",
+      "status": 422
+    },
+    {
+      "smiles": "not-a-smiles",
+      "status": 422
+    },
+    {
+      "smiles": "C(C)(C)(C)(C)C",
+      "status": 422
+    },
+    {
+      "smiles": "",
+      "status": 400
+    }
+  ],
+  "serverTelemetry": {
+    "measuredUtc": "2026-12-10T07:06:11.951Z",
+    "api": {
+      "service": "api",
+      "uptimeS": 109.9,
+      "memory": {
+        "rssBytes": 123412480,
+        "heapUsedBytes": 28146808,
+        "heapTotalBytes": 35856384
+      },
+      "eventLoopDelayMs": {
+        "p50": 20.17,
+        "p99": 23.69
+      },
+      "window": 2000,
+      "routes": [
+        {
+          "route": "GET /api/auth/me",
+          "count": 10,
+          "errors": 0,
+          "p50ms": 1.219,
+          "p95ms": 6.987,
+          "p99ms": 6.987,
+          "maxMs": 6.987
+        },
+        {
+          "route": "GET /api/drugs",
+          "count": 1,
+          "errors": 0,
+          "p50ms": 11.635,
+          "p95ms": 11.635,
+          "p99ms": 11.635,
+          "maxMs": 11.635
+        },
+        {
+          "route": "POST /api/analyze",
+          "count": 4045,
+          "errors": 0,
+          "p50ms": 33.512,
+          "p95ms": 127.167,
+          "p99ms": 149.008,
+          "maxMs": 176.365
+        },
+        {
+          "route": "POST /api/compare",
+          "count": 4040,
+          "errors": 0,
+          "p50ms": 34.048,
+          "p95ms": 126.638,
+          "p99ms": 154.008,
+          "maxMs": 172.857
+        }
+      ]
+    },
+    "chemEngine": {
+      "service": "chem-engine",
+      "uptimeS": 119.7,
+      "memory": {
+        "rssBytes": 154779648,
+        "peakRssBytes": 154329088
+      },
+      "cpuSeconds": 35.1,
+      "window": 2000,
+      "routes": [
+        {
+          "route": "/api/analyze",
+          "count": 4044,
+          "errors": 0,
+          "p50ms": 22.39,
+          "p95ms": 97.655,
+          "p99ms": 118.775,
+          "maxMs": 137.161
+        },
+        {
+          "route": "/api/compare",
+          "count": 4040,
+          "errors": 0,
+          "p50ms": 22.982,
+          "p95ms": 98.056,
+          "p99ms": 118.258,
+          "maxMs": 136.684
+        },
+        {
+          "route": "/api/library",
+          "count": 1,
+          "errors": 0,
+          "p50ms": 4.003,
+          "p95ms": 4.003,
+          "p99ms": 4.003,
+          "maxMs": 4.003
+        },
+        {
+          "route": "/health",
+          "count": 11,
+          "errors": 0,
+          "p50ms": 1.829,
+          "p95ms": 35.034,
+          "p99ms": 35.034,
+          "maxMs": 35.034
+        }
+      ],
+      "cache": {
+        "hits": 12081,
+        "misses": 40,
+        "size": 40,
+        "maxSize": 256
+      }
+    }
+  }
+}

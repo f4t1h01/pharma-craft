@@ -16,7 +16,8 @@ interface RouteStats {
 
 const routes = new Map<string, RouteStats>();
 const started = Date.now();
-const loopDelay = monitorEventLoopDelay({ resolution: 20 });
+const LOOP_RESOLUTION_MS = 20;
+const loopDelay = monitorEventLoopDelay({ resolution: LOOP_RESOLUTION_MS });
 loopDelay.enable();
 
 // Ids in paths would create one bucket per project, so they are folded into ":id".
@@ -58,7 +59,11 @@ export function apiSnapshot() {
     service: 'api',
     uptimeS: Math.round((Date.now() - started) / 100) / 10,
     memory: { rssBytes: memory.rss, heapUsedBytes: memory.heapUsed, heapTotalBytes: memory.heapTotal },
-    eventLoopDelayMs: { p50: +(loopDelay.percentile(50) / 1e6).toFixed(2), p99: +(loopDelay.percentile(99) / 1e6).toFixed(2) },
+    // The histogram samples whole timer intervals, so the sampling resolution is subtracted.
+    eventLoopDelayMs: {
+      p50: +Math.max(0, loopDelay.percentile(50) / 1e6 - LOOP_RESOLUTION_MS).toFixed(2),
+      p99: +Math.max(0, loopDelay.percentile(99) / 1e6 - LOOP_RESOLUTION_MS).toFixed(2),
+    },
     window: WINDOW,
     routes: [...routes.entries()]
       .sort(([a], [b]) => a.localeCompare(b))

@@ -1,0 +1,11 @@
+{
+  "measuredUtc": "2026-12-10T07:35:25.954Z",
+  "requests": 500,
+  "ok": 500,
+  "rejected4xx": 0,
+  "errors5xx": 0,
+  "p50ms": 22.31,
+  "p95ms": 75.92,
+  "p99ms": 123.93,
+  "maxMs": 801.23
+}
