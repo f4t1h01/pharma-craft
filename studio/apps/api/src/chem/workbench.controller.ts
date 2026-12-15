@@ -38,7 +38,7 @@ export class WorkbenchController {
     @Query('compare') compare?: string,
   ) {
     if (!Buffer.isBuffer(photo) || !photo.length) throw new BadRequestException('Upload a JPEG or PNG image.');
-    return this.chem.request(`/api/recognize?compare=${compare !== 'false'}`, {
+    return this.chem.request(`/api/recognize?compare=${compare === 'true'}`, {
       method: 'POST',
       headers: { 'content-type': type },
       body: new Uint8Array(photo),

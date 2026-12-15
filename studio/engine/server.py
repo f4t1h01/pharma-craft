@@ -119,7 +119,7 @@ async def recognize_status():
 
 
 @app.post("/api/recognize")
-async def recognize_photo(request: Request, compare: bool = True):
+async def recognize_photo(request: Request, compare: bool = False):
     body = await request.body()
     if not body:
         raise HTTPException(status_code=400, detail="No image was uploaded.")

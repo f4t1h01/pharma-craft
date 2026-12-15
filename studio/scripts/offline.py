@@ -2,6 +2,7 @@
 import argparse
 import base64
 import html as markup
+import json
 import re
 from pathlib import Path
 
@@ -10,6 +11,10 @@ ROOT = Path(__file__).resolve().parents[1] / "dist"
 
 def make_html():
     html = (ROOT / "index.html").read_text()
+    photos = {p.name: "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
+              for p in sorted((ROOT / "data/photo-samples").glob("*.png"))}
+    html = html.replace("</head>", "<script>window.PHARMA_PHOTOS=" + json.dumps(photos)
+                        + "</script></head>")
     icon = "data:image/svg+xml;base64," + base64.b64encode((ROOT / "icon.svg").read_bytes()).decode()
     html = html.replace('href="icon.svg"', f'href="{icon}"')
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: "<style>" + (ROOT / m[1]).read_text() + "</style>", html)
