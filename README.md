@@ -5,6 +5,10 @@
 Образовательная платформа: берёшь известное лекарство, смотришь структуру, меняешь её и
 видишь, как меняются свойства молекулы (расчёты на RDKit).
 
+## Computer Vision final project (4-COV-10-413)
+
+P05, chemical structure recognition from phone photos. Setup, data, settings and the commands that reproduce the results: [studio/research/cv](studio/research/cv/README.md). Paper, poster and demo video: [docs/cv-final](docs/cv-final). Live demo: https://procurement.shaxin.uz (Structure studio, From photo).
+
 ## Запуск PharmaCraft Studio
 
 Рабочая система отбора кандидатов, редактор структур, модель водной растворимости и кампании находятся в [studio/](studio/README.md). Из корня репозитория запустите Docker Desktop или Docker Engine с Compose и выполните:
