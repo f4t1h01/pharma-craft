@@ -239,7 +239,7 @@ function Register({ design, campaigns, done }) {
 		</form>
 	);
 }
-export function DesignSeries({ campaigns, inspect, library, fromSmiles, go }) {
+export function DesignSeries({ campaigns, inspect, library, fromSmiles, fromPhoto, go }) {
 	const [sample, setSample] = useState(null),
 		[search, setSearch] = useState("");
 	const campaign = campaigns.active,
@@ -257,6 +257,7 @@ export function DesignSeries({ campaigns, inspect, library, fromSmiles, go }) {
 				</div>
 				<div className="workactions">
 					<Btn onClick={fromSmiles}>Enter SMILES</Btn>
+					{fromPhoto && <Btn onClick={fromPhoto}>From photo</Btn>}
 					<Btn kind="plain" onClick={library}>
 						<Library />
 						Choose a starting compound

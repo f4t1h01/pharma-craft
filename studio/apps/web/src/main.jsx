@@ -1,6 +1,7 @@
 import { Shell, names } from "./shell";
 import { CampaignsHub, useCampaigns } from "./campaigns";
 import { DesignSeries, SaveDesign, FromSmiles } from "./designs";
+import { FromPhoto } from "./photo";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Activity, BookOpen, GitCompareArrows } from "lucide-react";
@@ -363,6 +364,7 @@ function App() {
 	const dialogTitles = {
 		design: "Save molecular design",
 		smiles: "Enter a structure",
+		photo: "Structure from a photo",
 		account: "Account",
 		methods: "Calculation methods",
 		save: "Save experiment",
@@ -415,6 +417,7 @@ function App() {
 						inspect={inspectSafe}
 						library={() => go("library")}
 						fromSmiles={() => setDialog("smiles")}
+						fromPhoto={() => setDialog("photo")}
 						go={go}
 					/>
 				)}
@@ -430,6 +433,9 @@ function App() {
 								<Btn onClick={() => go("designs")}>Design series</Btn>
 								<Btn kind="plain" onClick={() => setDialog("smiles")}>
 									Enter SMILES
+								</Btn>
+								<Btn kind="plain" onClick={() => setDialog("photo")}>
+									From photo
 								</Btn>
 							</div>
 						</div>
@@ -506,7 +512,9 @@ function App() {
 					if (!open) setDialog(null);
 				}}
 			>
-				<DialogContent className="dialog">
+				<DialogContent
+					className={dialog === "photo" ? "dialog photo-dialog" : "dialog"}
+				>
 					<DialogTitle>{dialogTitles[dialog] || "Workspace"}</DialogTitle>
 					<DialogDescription className="sr">
 						{dialog === "history"
@@ -516,6 +524,9 @@ function App() {
 					{dialog === "methods" && methods}
 					{dialog === "smiles" && (
 						<FromSmiles inspect={inspect} done={() => setDialog(null)} />
+					)}
+					{dialog === "photo" && (
+						<FromPhoto inspect={inspect} done={() => setDialog(null)} />
 					)}
 					{dialog === "design" && result && (
 						<SaveDesign

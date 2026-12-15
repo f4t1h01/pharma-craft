@@ -1,12 +1,16 @@
 """Same-origin local application and API. Run with python engine/server.py."""
 import argparse
 import json
+import os
 import time
+import urllib.error
+import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
 import uvicorn
 from fastapi import HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from rdkit import Chem, rdBase
@@ -85,6 +89,45 @@ def analyze_structure(request: MoleculeRequest):
 @app.post("/api/compare")
 def compare_structures(request: PairRequest):
     return compare(lookup(request.original), lookup(request.modified))
+
+
+# Photo recognition runs in a separate process (ocsr/service.py, its own Python 3.10
+# environment for MolScribe). The engine only forwards, so it needs no ML dependencies.
+OCSR_URL = os.environ.get("OCSR_URL", "http://127.0.0.1:8766").rstrip("/")
+OCSR_DOWN = "Photo recognition is not running. Start it with: ocsr/.venv/Scripts/python ocsr/service.py"
+
+
+def ocsr_call(path, body=None, content_type="application/octet-stream", timeout=120):
+    req = urllib.request.Request(OCSR_URL + path, data=body, method="POST" if body is not None else "GET",
+                                 headers={"Content-Type": content_type} if body is not None else {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            return json.loads(response.read())
+    except urllib.error.HTTPError as exc:
+        try:
+            detail = json.loads(exc.read()).get("detail")
+        except (ValueError, AttributeError):
+            detail = None
+        raise HTTPException(status_code=exc.code, detail=detail or "Recognition failed.") from exc
+    except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+        raise HTTPException(status_code=503, detail=OCSR_DOWN) from exc
+
+
+@app.get("/api/recognize/status")
+async def recognize_status():
+    return await run_in_threadpool(ocsr_call, "/health", None, "", 5)
+
+
+@app.post("/api/recognize")
+async def recognize_photo(request: Request, compare: bool = True):
+    body = await request.body()
+    if not body:
+        raise HTTPException(status_code=400, detail="No image was uploaded.")
+    if len(body) > 15 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="The image is larger than 15 MB.")
+    query = "?compare=" + ("true" if compare else "false")
+    return await run_in_threadpool(ocsr_call, "/recognize" + query, body,
+                                   request.headers.get("content-type") or "application/octet-stream")
 
 
 app.mount("/", StaticFiles(directory=BASE.parent / "dist", html=True), name="workbench")

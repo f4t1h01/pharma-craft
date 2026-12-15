@@ -1,0 +1,13 @@
+# Photo recognition service (Python 3.10). Same pins as research/cv/Dockerfile, where the
+# experiment ran. Install torch from the CPU index first:
+#   pip install torch==2.1.2 torchvision==0.16.2 --index-url https://download.pytorch.org/whl/cpu
+# (on a CUDA machine use the matching CUDA index instead; the service picks the GPU itself)
+numpy<2
+opencv-python==4.9.0.80
+opencv-python-headless==4.9.0.80
+rdkit==2023.9.6
+MolScribe @ git+https://github.com/thomas0809/MolScribe.git@main
+huggingface_hub==0.23.4
+scipy
+fastapi
+uvicorn

@@ -13,3 +13,6 @@ apps/api/build/
 
 # The standalone browser runtime and trained model are tracked in this checkout.
 !/dist/
+
+# MolScribe checkpoint for photo recognition (1.1 GB, downloaded by ocsr/setup)
+ocsr/models/
