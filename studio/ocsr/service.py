@@ -2,7 +2,7 @@
 
 Runs the pipeline from research/cv unchanged: the capture-aware preprocessing from
 research/cv/preprocess.py feeds the frozen MolScribe checkpoint. With compare=1 the raw
-photo is recognised in the same batch, so the demo shows the baseline next to ours.
+photo is recognised in a separate batch to limit peak memory.
 
 It lives in its own Python 3.10 environment because MolScribe pins OpenNMT-py 2.2 and
 numpy<2, which do not fit the engine's environment. The engine forwards
@@ -41,7 +41,7 @@ PREVIEW_SIDE = 480
 
 state = {"model": None, "device": None, "error": None, "loadMs": None}
 lock = threading.Lock()  # one batch at a time keeps CPU latency predictable
-MAX_PENDING = 4  # running + queued; beyond that callers would only hit proxy timeouts
+MAX_PENDING = 1  # bound the whole pipeline, including image decode and preprocessing
 pending = 0  # touched only on the event loop
 
 
@@ -50,7 +50,8 @@ def load_model():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cpu":
-        torch.set_num_threads(max(1, min(8, (os.cpu_count() or 2) - 1)))
+        torch.set_num_threads(max(1, min(2, (os.cpu_count() or 2) - 1)))
+        cv2.setNumThreads(1)
     if not CHECKPOINT.exists():
         raise FileNotFoundError(f"MolScribe checkpoint not found at {CHECKPOINT}")
     t0 = time.perf_counter()
@@ -85,7 +86,9 @@ def decode(data):
     h, w = img.shape[:2]
     if max(h, w) > MAX_SIDE:
         scale = MAX_SIDE / max(h, w)
-        img = cv2.resize(img, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
+        img = cv2.resize(img, (max(1, round(w * scale)), max(1, round(h * scale))), interpolation=cv2.INTER_AREA)
+    if min(img.shape[:2]) < 64:
+        raise HTTPException(status_code=415, detail="Use a larger crop of one drawing.")
     return img
 
 
@@ -147,21 +150,22 @@ def health():
 
 
 @app.post("/recognize")
-async def recognize(request: Request, compare: bool = True):
+async def recognize(request: Request, compare: bool = False):
     if state["model"] is None:
         raise HTTPException(status_code=503, detail="The recognition model is not loaded. " + (state["error"] or ""))
-    data = await request.body()
-    if not data:
-        raise HTTPException(status_code=400, detail="No image was uploaded.")
-    if len(data) > MAX_UPLOAD:
-        raise HTTPException(status_code=413, detail="The image is larger than 15 MB.")
-
     # Inference takes seconds, so it runs off the event loop and /health keeps answering.
     global pending
     if pending >= MAX_PENDING:
         raise HTTPException(status_code=503, detail="Recognition is busy. Try again in a few seconds.")
     pending += 1
     try:
+        data = bytearray()
+        async for chunk in request.stream():
+            if len(data) + len(chunk) > MAX_UPLOAD:
+                raise HTTPException(status_code=413, detail="The image is larger than 15 MB.")
+            data.extend(chunk)
+        if not data:
+            raise HTTPException(status_code=400, detail="No image was uploaded.")
         return await run_in_threadpool(run_pipelines, data, compare)
     finally:
         pending -= 1
@@ -175,9 +179,9 @@ def run_pipelines(data, compare):
     prep_ms = (time.perf_counter() - t0) * 1000
 
     images = [prepared, photo] if compare else [prepared]
-    with lock:
+    with lock, torch.inference_mode():
         t0 = time.perf_counter()  # model time only, without the wait in the queue
-        predictions = state["model"].predict_images(images, return_confidence=True, batch_size=len(images))
+        predictions = state["model"].predict_images(images, return_confidence=True, batch_size=1)
     model_ms = (time.perf_counter() - t0) * 1000
 
     results = [describe(predictions[0], "capture")]
