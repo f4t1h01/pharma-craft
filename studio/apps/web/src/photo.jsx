@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Camera, ImageUp, ScanLine } from "lucide-react";
-import { Btn, Formula } from "./visual";
-import { drugs, imageUrl } from "./data";
-import { scanPhoto } from "./photo-scan";
+import { Camera, ImageUp, ScanLine, ShieldCheck, CloudUpload } from "lucide-react";
+import { Btn } from "./visual";
+import { drugs } from "./data";
+import { scanPhoto, decodePhoto, renderFrame, exportFrame } from "./photo-scan";
+import { PhotoStage, LibraryResult } from "./photo-workspace";
+import { initialFrame } from "./photo-frame.mjs";
 
 // Simulated phone captures from the OCSR experiment (studio/research/cv), shipped so the
 // demo works without a camera. Same images the paper reports on.
@@ -100,43 +102,6 @@ function Result({ result, best, open }) {
 	);
 }
 
-function Suggestions({ scan, open }) {
-	return (
-		<div className="scan-results" aria-live="polite">
-			{scan.soft && (
-				<p className="photo-warning">
-					Soft edges detected. Retake in focus to avoid missing thin bonds.
-				</p>
-			)}
-			{scan.matches.length === 0 ? (
-				<p>No close library match. Crop around one drawing or enter it manually in Studio.</p>
-			) : (
-				<>
-					<small>
-						Compare the drawing before opening. Similarity measures line shapes only. Check
-						labels and stereochemistry.
-					</small>
-					{scan.matches.map(({ record, score }) => (
-						<div className="scan-match" key={record.id}>
-							<img src={imageUrl(record)} alt={record.name + " reference drawing"} />
-							<div>
-								<b>{record.name}</b>
-								<div>
-									<Formula value={record.formula} />
-								</div>
-								<small>Visual similarity {score.toFixed(2)} / 1</small>
-							</div>
-							<Btn kind="plain" onClick={() => open(record)}>
-								Open in studio
-							</Btn>
-						</div>
-					))}
-				</>
-			)}
-		</div>
-	);
-}
-
 export function FromPhoto({ inspect, done }) {
 	const [photo, setPhoto] = useState(null);
 	const [server, setServer] = useState(false);
@@ -145,10 +110,15 @@ export function FromPhoto({ inspect, done }) {
 	const [error, setError] = useState("");
 	const [answer, setAnswer] = useState(null);
 	const [name, setName] = useState("");
+	const [history, setHistory] = useState([]);
+	const [frame, setFrame] = useState("");
+	const [drag, setDrag] = useState(false);
+	const edit = history.at(-1);
 	const responseArea = useRef(null);
 	useEffect(() => {
-		if (answer || error) responseArea.current?.scrollIntoView({ block: "nearest" });
-	}, [answer, error]);
+		if (server && (answer || error))
+			responseArea.current?.scrollIntoView({ block: "nearest" });
+	}, [answer, error, server]);
 	const [status, setStatus] = useState(null);
 	const fileInput = useRef(null),
 		cameraInput = useRef(null),
@@ -170,13 +140,41 @@ export function FromPhoto({ inspect, done }) {
 			});
 		return () => controller.abort();
 	}, [server]);
-	useEffect(() => () => current.current?.abort(), []);
-	useEffect(
-		() => () => {
-			if (photo?.blob) URL.revokeObjectURL(photo.url);
-		},
-		[photo],
-	);
+	useEffect(() => {
+		choose(samples[1].file, true);
+		function paste(e) {
+			const file = e.clipboardData?.files[0];
+			if (file?.type.startsWith("image/")) {
+				e.preventDefault();
+				choose(file);
+			}
+		}
+		document.addEventListener("paste", paste);
+		return () => {
+			current.current?.abort();
+			document.removeEventListener("paste", paste);
+		};
+	}, []);
+	useEffect(() => {
+		if (!photo || !edit) return;
+		try {
+			const canvas = renderFrame(photo.image, edit, 512);
+			setFrame(canvas.toDataURL());
+			if (!server) setAnswer(scanPhoto(canvas));
+		} catch (e) {
+			setError(e.message);
+		}
+	}, [photo, edit, server]);
+	function switchMode(value) {
+		if (server === value || (!photo && busy)) return;
+		reset();
+		setServer(value);
+		setStatus(null);
+	}
+	function updateHistory(next) {
+		reset();
+		setHistory(next);
+	}
 
 	function reset() {
 		current.current?.abort();
@@ -190,34 +188,37 @@ export function FromPhoto({ inspect, done }) {
 		if (!file) return;
 		const signal = reset();
 		setPhoto(null);
+		setFrame("");
+		setHistory([]);
 		setName("");
-		if (sample && location.protocol === "file:") {
-			setPhoto({ url: sampleUrl(file) });
-			return;
-		}
+		setBusy(true);
+		let localUrl;
 		try {
-			let blob = file;
-			if (sample) {
-				const response = await fetch(sampleUrl(file), { signal });
-				if (!response.ok) throw new Error("Sample unavailable.");
-				blob = await response.blob();
+			if (!sample) {
+				if (!["image/jpeg", "image/png", "image/webp"].includes(file.type))
+					throw new Error("Choose a JPEG, PNG or WebP image.");
+				if (file.size > 15 * 1024 * 1024) throw new Error("Choose a photo up to 15 MB.");
+				localUrl = URL.createObjectURL(file);
 			}
+			const url = sample ? sampleUrl(file) : localUrl;
+			const image = await decodePhoto(url);
 			if (signal.aborted) return;
-			if (!["image/jpeg", "image/png", "image/webp"].includes(blob.type))
-				throw new Error("Choose a JPEG, PNG or WebP image.");
-			if (blob.size > 15 * 1024 * 1024) throw new Error("Choose a photo up to 15 MB.");
-			setPhoto({ blob, url: URL.createObjectURL(blob) });
+			setPhoto({ image, blob: sample ? null : file, sample: sample ? file : null });
+			setHistory([initialFrame(image)]);
 		} catch (e) {
 			if (!signal.aborted) setError(e.message);
+		} finally {
+			if (localUrl) URL.revokeObjectURL(localUrl);
+			if (!signal.aborted) setBusy(false);
 		}
 	}
 	async function run() {
 		const signal = reset();
 		setBusy(true);
 		try {
-			const result = server
-				? await recognize(photo.blob, compare, signal)
-				: await scanPhoto(photo.url);
+			const blob = await exportFrame(photo, edit);
+			if (signal.aborted) return;
+			const result = await recognize(blob, compare, signal);
 			if (!signal.aborted) setAnswer(result);
 		} catch (e) {
 			if (!signal.aborted) setError(e.message);
@@ -240,104 +241,120 @@ export function FromPhoto({ inspect, done }) {
 	const [ours, raw] = answer?.results || [];
 	const preview = answer?.preview || answer?.preprocessed;
 	return (
-		<div className="photo-flow">
-			<div className="scan-modes" role="group" aria-label="Recognition method">
-				{[false, true].map((value) => (
-					<button
-						type="button"
-						key={String(value)}
-						aria-pressed={server === value}
-						onClick={() => {
-							if (server === value) return;
-							reset();
-							setServer(value);
-							setStatus(null);
-						}}
-					>
-						{value ? "MolScribe · Server" : "Library · On device"}
-					</button>
-				))}
+		<div
+			className={"photo-flow" + (drag ? " cv-drop" : "")}
+			onDragOver={(e) => {
+				e.preventDefault();
+				setDrag(true);
+			}}
+			onDragLeave={(e) => {
+				if (!e.currentTarget.contains(e.relatedTarget)) setDrag(false);
+			}}
+			onDrop={(e) => {
+				e.preventDefault();
+				setDrag(false);
+				choose(e.dataTransfer.files[0]);
+			}}
+		>
+			<div className="cv-bar">
+				<div className="scan-modes" role="group" aria-label="Recognition method">
+					{[false, true].map((value) => (
+						<button
+							type="button"
+							key={String(value)}
+							aria-pressed={server === value}
+							onClick={() => switchMode(value)}
+						>
+							{value ? "MolScribe · Server" : "Library · On device"}
+						</button>
+					))}
+				</div>
+				<div className="buttonrow">
+					<Btn onClick={() => fileInput.current.click()}>
+						<ImageUp size={15} />
+						Upload photo
+					</Btn>
+					<Btn onClick={() => cameraInput.current.click()}>
+						<Camera size={15} />
+						Take photo
+					</Btn>
+				</div>
 			</div>
-			<p className="note">
-				{server
-					? "Send one drawing to the server to read its atoms and bonds. Check the result against your photo."
-					: "Find a similar drawing among " +
-						drugs.length +
-						" library structures. Your photo stays on this device. Frame one diagram on light paper."}
-			</p>
-			{server &&
-				(status ? (
-					<label className="scan-option">
-						<input
-							type="checkbox"
-							checked={compare}
-							disabled={busy}
-							onChange={(e) => {
-								reset();
-								setCompare(e.target.checked);
-							}}
-						/>
-						Compare with raw photo (two model runs)
-					</label>
+			<div className="cv-note">
+				{server ? (
+					<>
+						<CloudUpload size={16} /> Only “Send to MolScribe” uploads the current frame.
+					</>
 				) : (
-					<p role="status">
-						{status === null
-							? "Checking MolScribe…"
-							: "MolScribe is offline. Use Library to search on this device."}
-					</p>
-				))}
-			<div className="buttonrow">
-				<Btn onClick={() => fileInput.current.click()}>
-					<ImageUp size={15} /> Upload photo
-				</Btn>
-				<Btn onClick={() => cameraInput.current.click()}>
-					<Camera size={15} /> Take photo
-				</Btn>
-				{[fileInput, cameraInput].map((ref, i) => (
+					<>
+						<ShieldCheck size={16} /> Drop or paste a drawing to search {drugs.length}{" "}
+						structures. Photos stay on this device.
+					</>
+				)}
+			</div>
+			{server && status && (
+				<label className="scan-option">
 					<input
-						key={i}
-						ref={ref}
-						type="file"
-						accept="image/jpeg,image/png,image/webp"
-						capture={i ? "environment" : undefined}
-						hidden
+						type="checkbox"
+						checked={compare}
+						disabled={busy}
 						onChange={(e) => {
-							choose(e.target.files[0]);
-							e.target.value = "";
+							reset();
+							setCompare(e.target.checked);
 						}}
 					/>
-				))}
-			</div>
-			<div className="photo-samples">
-				<span>Try a sample</span>
-				{samples.map((item) => (
-					<button
-						key={item.file}
-						type="button"
-						className="photo-sample"
-						onClick={() => choose(item.file, true)}
-					>
-						<img src={sampleUrl(item.file)} alt="" />
-						{item.name}
-						<small>{item.note}</small>
-					</button>
-				))}
-			</div>
-			{photo && (
-				<>
-					<div className="photo-pair">
-						<figure>
-							<img src={photo.url} alt="Uploaded drawing" />
-							<figcaption>Photo</figcaption>
-						</figure>
-						{preview && (
-							<figure>
-								<img src={preview} alt="Filtered drawing" />
-								<figcaption>{server ? "MolScribe input" : "Detected strokes"}</figcaption>
-							</figure>
+					Compare with raw photo (two model runs)
+				</label>
+			)}
+			{[fileInput, cameraInput].map((ref, i) => (
+				<input
+					key={i}
+					ref={ref}
+					type="file"
+					accept="image/jpeg,image/png,image/webp"
+					capture={i ? "environment" : undefined}
+					hidden
+					onChange={(e) => {
+						choose(e.target.files[0]);
+						e.target.value = "";
+					}}
+				/>
+			))}
+			<div className="cv-work">
+				{photo && frame && (
+					<PhotoStage
+						key={server}
+						server={server}
+						frame={frame}
+						preview={preview}
+						edit={edit}
+						canUndo={history.length > 1}
+						undo={() => updateHistory(history.slice(0, -1))}
+						change={(next) => updateHistory([...history.slice(-19), next])}
+					/>
+				)}
+				{!server && answer?.matches && (
+					<LibraryResult key={history.length} scan={answer} open={open} />
+				)}
+				{photo && server && !status && (
+					<div className="cv-empty" role="status">
+						{status === null ? (
+							"Checking MolScribe…"
+						) : (
+							<>
+								<b>MolScribe is offline</b>
+								<p>
+									Keep your crop and search the {drugs.length} library drawings on this device.
+								</p>
+								<Btn kind="plain" onClick={() => switchMode(false)}>
+									Search on device
+								</Btn>
+							</>
 						)}
 					</div>
-					{server && status && (
+				)}
+				{photo && server && status && (
+					<div className="cv-send">
 						<label>
 							Structure name
 							<input
@@ -348,20 +365,19 @@ export function FromPhoto({ inspect, done }) {
 								onChange={(e) => setName(e.target.value)}
 							/>
 						</label>
-					)}
-					<Btn kind="plain" onClick={run} disabled={busy || (server && !status)}>
-						<ScanLine size={15} />
-						{busy ? "Reading…" : server ? "Send to MolScribe" : "Search library"}
-					</Btn>
-				</>
-			)}
-			<div className="scan-response" ref={responseArea} aria-live="polite">
-				{error && (
-					<p className="error" role="alert">
-						{error}
-					</p>
+						<Btn kind="plain" onClick={run} disabled={busy}>
+							<ScanLine size={15} />
+							{busy ? "Reading…" : "Send to MolScribe"}
+						</Btn>
+					</div>
 				)}
-				{answer?.matches && <Suggestions scan={answer} open={open} />}
+				{(error || (!photo && busy)) && (
+					<div className="cv-empty" role="status">
+						{error || "Loading drawing…"}
+					</div>
+				)}
+			</div>
+			<div className="scan-response" ref={responseArea} aria-live="polite">
 				{ours && (
 					<>
 						<div className="photo-results">
@@ -379,6 +395,23 @@ export function FromPhoto({ inspect, done }) {
 						</small>
 					</>
 				)}
+			</div>
+			<div className="photo-samples">
+				{samples.map((item) => (
+					<button
+						type="button"
+						key={item.file}
+						aria-pressed={photo?.sample === item.file}
+						className="photo-sample"
+						onClick={() => choose(item.file, true)}
+					>
+						<img src={sampleUrl(item.file)} alt="" />
+						<span>
+							{item.name}
+							<small>{item.note}</small>
+						</span>
+					</button>
+				))}
 			</div>
 		</div>
 	);

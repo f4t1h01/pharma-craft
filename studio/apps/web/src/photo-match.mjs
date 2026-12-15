@@ -118,11 +118,18 @@ export function rank(drawing, templates) {
 		for (const match of matches) {
 			let dot = 0;
 			for (let i = 0; i < query.length; i++) dot += query[i] * match.vector[i];
-			match.score = Math.max(match.score, dot / (length * match.length));
+			const score = dot / (length * match.length);
+			if (!match.query || score > match.score) Object.assign(match, { score, angle, query });
 		}
 	}
 	return matches
 		.sort((a, b) => b.score - a.score)
 		.slice(0, 3)
-		.map(({ id, score }) => ({ id, score }));
+		.map(({ id, score, angle, query, vector }) => ({ id, score, angle, query, vector }));
+}
+
+// Each cell contributes its normalised product to the cosine similarity.
+export function contributions({ query, vector }) {
+	const divisor = norm(query) * norm(vector);
+	return Float64Array.from(query, (value, i) => (value * vector[i]) / divisor);
 }
