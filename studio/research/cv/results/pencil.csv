@@ -1,0 +1,49 @@
+split,molecule,method,exact,confidence,prediction
+tuning,paracetamol,raw,0,0.0,CC.CC.CC.CC.CC.CC.CC.CC.CCCCCCCCCCCCCC
+tuning,paracetamol,generic,0,0.0,"(garbage, over 120 characters)"
+tuning,paracetamol,capture,0,0.469,[2HH].[2HH].[2HH].[2HH].[2HH].[2HH].[2H]
+tuning,paracetamol,pencil,1,0.809,CC(=O)Nc1ccc(O)cc1
+tuning,aspirin,raw,0,0.0,
+tuning,aspirin,generic,0,0.0,"(garbage, over 120 characters)"
+tuning,aspirin,capture,0,0.401,"(garbage, over 120 characters)"
+tuning,aspirin,pencil,1,0.835,CC(=O)Oc1ccccc1C(=O)O
+tuning,ibuprofen,raw,0,0.0,
+tuning,ibuprofen,generic,0,0.0,
+tuning,ibuprofen,capture,0,0.0,
+tuning,ibuprofen,pencil,0,0.843,CC(C)Cc1ccc([C@H](C)C(=O)O)cc1
+tuning,caffeine,raw,0,0.0,"(garbage, over 120 characters)"
+tuning,caffeine,generic,0,0.0,"(garbage, over 120 characters)"
+tuning,caffeine,capture,0,0.604,"(garbage, over 120 characters)"
+tuning,caffeine,pencil,1,0.848,Cn1c(=O)c2c(ncn2C)n(C)c1=O
+tuning,nicotinamide,raw,0,0.0,
+tuning,nicotinamide,generic,0,0.0,
+tuning,nicotinamide,capture,0,0.0,
+tuning,nicotinamide,pencil,1,0.843,NC(=O)c1cccnc1
+tuning,salicylic-acid,raw,1,0.52,O=C(O)c1ccccc1O
+tuning,salicylic-acid,generic,1,0.688,O=C(O)c1ccccc1O
+tuning,salicylic-acid,capture,0,0.555,O=C(O)C1CCCCC1O
+tuning,salicylic-acid,pencil,1,0.769,O=C(O)c1ccccc1O
+held-out,benzocaine,raw,0,0.0,CCCCCCCCCCCCC.CCCCCCCCCCCCCCCCC
+held-out,benzocaine,generic,0,0.0,
+held-out,benzocaine,capture,0,0.557,"(garbage, over 120 characters)"
+held-out,benzocaine,pencil,0,0.815,Nc1ccc(C(=O)OCI)cc1
+held-out,isoniazid,raw,0,0.0,
+held-out,isoniazid,generic,0,0.0,
+held-out,isoniazid,capture,0,0.558,"(garbage, over 120 characters)"
+held-out,isoniazid,pencil,1,0.801,NNC(=O)c1ccncc1
+held-out,phenacetin,raw,0,0.03,
+held-out,phenacetin,generic,0,0.0,"(garbage, over 120 characters)"
+held-out,phenacetin,capture,0,0.524,"(garbage, over 120 characters)"
+held-out,phenacetin,pencil,1,0.877,CCOc1ccc(NC(C)=O)cc1
+held-out,mefenamic-acid,raw,0,0.01,CC1=C(Nc2ccc3c(c2C(=O)O)C3C)C=CCC1(C)C.CCCC1C2C(C3CC3C)C12
+held-out,mefenamic-acid,generic,0,0.0,"(garbage, over 120 characters)"
+held-out,mefenamic-acid,capture,0,0.278,"(garbage, over 120 characters)"
+held-out,mefenamic-acid,pencil,1,0.861,Cc1cccc(Nc2ccccc2C(=O)O)c1C
+held-out,metronidazole,raw,0,0.0,
+held-out,metronidazole,generic,0,0.0,
+held-out,metronidazole,capture,0,0.303,"(garbage, over 120 characters)"
+held-out,metronidazole,pencil,1,0.834,Cc1ncc([N+](=O)[O-])n1CCO
+held-out,theophylline,raw,0,0.0,"(garbage, over 120 characters)"
+held-out,theophylline,generic,0,0.0,"(garbage, over 120 characters)"
+held-out,theophylline,capture,0,0.656,"(garbage, over 120 characters)"
+held-out,theophylline,pencil,1,0.845,Cn1c(=O)c2[nH]cnc2n(C)c1=O

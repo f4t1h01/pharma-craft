@@ -36,9 +36,10 @@ export class WorkbenchController {
     @Body() photo: unknown,
     @Headers('content-type') type: string,
     @Query('compare') compare?: string,
+    @Query('pencil') pencil?: string,
   ) {
     if (!Buffer.isBuffer(photo) || !photo.length) throw new BadRequestException('Upload a JPEG or PNG image.');
-    return this.chem.request(`/api/recognize?compare=${compare === 'true'}`, {
+    return this.chem.request(`/api/recognize?compare=${compare === 'true'}&pencil=${pencil === 'true'}`, {
       method: 'POST',
       headers: { 'content-type': type },
       body: new Uint8Array(photo),

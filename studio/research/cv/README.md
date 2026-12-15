@@ -76,6 +76,11 @@ Capture-aware vs raw, paired McNemar: 125 vs 82 discordant photos, p = 0.003.
 
 Full table: `results/summary.json`.
 
+## Extra check: pencil on notebook paper
+
+Added after the experiment and not part of its numbers: [pencil.md](pencil.md), twelve
+AI-generated pencil drawings and a step that removes notebook ruling.
+
 ## Limits
 
 The photos are simulated; no real phone photos or hand drawings were evaluated. The simulator parameters were set by inspection. `library.*` belongs to a separate on-device search added to the app after this experiment and is not part of these results.

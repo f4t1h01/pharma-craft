@@ -11,8 +11,9 @@ ROOT = Path(__file__).resolve().parents[1] / "dist"
 
 def make_html():
     html = (ROOT / "index.html").read_text()
-    photos = {p.name: "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
-              for p in sorted((ROOT / "data/photo-samples").glob("*.png"))}
+    photos = {p.name: f"data:image/{'png' if p.suffix == '.png' else 'jpeg'};base64,"
+              + base64.b64encode(p.read_bytes()).decode()
+              for p in sorted((ROOT / "data/photo-samples").glob("*.[pj][np]g"))}
     html = html.replace("</head>", "<script>window.PHARMA_PHOTOS=" + json.dumps(photos)
                         + "</script></head>")
     icon = "data:image/svg+xml;base64," + base64.b64encode((ROOT / "icon.svg").read_bytes()).decode()

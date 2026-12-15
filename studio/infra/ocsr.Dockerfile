@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir fastapi uvicorn
 # A small file can unpack into a huge bitmap; OpenCV refuses anything above this.
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 HOME=/tmp MOLSCRIBE_CKPT=/models/swin_base_char_aux_1m.pth OPENCV_IO_MAX_IMAGE_PIXELS=64000000
 WORKDIR /app
-COPY research/cv/preprocess.py research/cv/
+COPY research/cv/preprocess.py research/cv/pencil.py research/cv/
 COPY ocsr/service.py ocsr/
 USER 65534:65534
 CMD ["python","ocsr/service.py","--host","0.0.0.0","--port","8766"]

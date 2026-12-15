@@ -46,7 +46,12 @@ powershell -ExecutionPolicy Bypass -File ocsr/demo.ps1
 Or start the two processes yourself: `ocsr/.venv/Scripts/python ocsr/service.py`, then
 `cd engine && .venv/Scripts/python server.py`. Open http://127.0.0.1:8765, go to
 Structure studio and click **From photo**. Four sample captures from the experiment are
-built in (`dist/data/photo-samples/`).
+built in (`dist/data/photo-samples/`), plus twelve AI-generated pencil drawings.
+
+For a pencil drawing on squared or plain paper choose **Pencil on notebook paper**
+(`?pencil=true`). It replaces the capture-aware step with `research/cv/pencil.py`, which
+removes the blue ruling first. Crop away the table, the page edge and any red margin
+line. Blue pen is not supported. See [the check](../research/cv/pencil.md).
 
 `GET /api/recognize/status` reports whether the model has loaded and on which device.
 

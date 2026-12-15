@@ -119,13 +119,13 @@ async def recognize_status():
 
 
 @app.post("/api/recognize")
-async def recognize_photo(request: Request, compare: bool = False):
+async def recognize_photo(request: Request, compare: bool = False, pencil: bool = False):
     body = await request.body()
     if not body:
         raise HTTPException(status_code=400, detail="No image was uploaded.")
     if len(body) > 15 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="The image is larger than 15 MB.")
-    query = "?compare=" + ("true" if compare else "false")
+    query = f"?compare={str(compare).lower()}&pencil={str(pencil).lower()}"
     return await run_in_threadpool(ocsr_call, "/recognize" + query, body,
                                    request.headers.get("content-type") or "application/octet-stream")
 

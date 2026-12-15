@@ -2,7 +2,8 @@
 
 Runs the pipeline from research/cv unchanged: the capture-aware preprocessing from
 research/cv/preprocess.py feeds the frozen MolScribe checkpoint. With compare=1 the raw
-photo is recognised in a separate batch to limit peak memory.
+photo is recognised in a separate batch to limit peak memory. With pencil=1 the photo goes
+through research/cv/pencil.py instead, which removes notebook ruling.
 
 It lives in its own Python 3.10 environment because MolScribe pins OpenNMT-py 2.2 and
 numpy<2, which do not fit the engine's environment. The engine forwards
@@ -29,6 +30,7 @@ from rdkit import Chem, RDLogger
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "research" / "cv"))
+from pencil import pencil as pencil_aware  # noqa: E402
 from preprocess import capture_aware  # noqa: E402  same code the experiment measured
 
 RDLogger.DisableLog("rdApp.*")
@@ -150,7 +152,7 @@ def health():
 
 
 @app.post("/recognize")
-async def recognize(request: Request, compare: bool = False):
+async def recognize(request: Request, compare: bool = False, pencil: bool = False):
     if state["model"] is None:
         raise HTTPException(status_code=503, detail="The recognition model is not loaded. " + (state["error"] or ""))
     # Inference takes seconds, so it runs off the event loop and /health keeps answering.
@@ -166,16 +168,16 @@ async def recognize(request: Request, compare: bool = False):
             data.extend(chunk)
         if not data:
             raise HTTPException(status_code=400, detail="No image was uploaded.")
-        return await run_in_threadpool(run_pipelines, data, compare)
+        return await run_in_threadpool(run_pipelines, data, compare, pencil)
     finally:
         pending -= 1
 
 
-def run_pipelines(data, compare):
+def run_pipelines(data, compare, pencil=False):
     photo = decode(data)
 
     t0 = time.perf_counter()
-    prepared = capture_aware(photo)
+    prepared = pencil_aware(photo) if pencil else capture_aware(photo)
     prep_ms = (time.perf_counter() - t0) * 1000
 
     images = [prepared, photo] if compare else [prepared]
@@ -184,7 +186,7 @@ def run_pipelines(data, compare):
         predictions = state["model"].predict_images(images, return_confidence=True, batch_size=1)
     model_ms = (time.perf_counter() - t0) * 1000
 
-    results = [describe(predictions[0], "capture")]
+    results = [describe(predictions[0], "pencil" if pencil else "capture")]
     if compare:
         results.append(describe(predictions[1], "raw"))
     return {

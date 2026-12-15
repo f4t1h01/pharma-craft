@@ -15,7 +15,25 @@ const samples = [
 	{ file: "ibuprofen-blur.png", name: "Ibuprofen", note: "soft focus" },
 ];
 
+// Pencil drawings generated with ChatGPT, not drawn by hand and not part of the paper's
+// numbers. All twelve from research/cv/pencil.md are here, including the misread ones.
+const pencilSamples = [
+	["paracetamol", "Paracetamol"],
+	["aspirin", "Aspirin"],
+	["caffeine", "Caffeine"],
+	["ibuprofen", "Ibuprofen"],
+	["nicotinamide", "Nicotinamide"],
+	["salicylic-acid", "Salicylic acid"],
+	["benzocaine", "Benzocaine"],
+	["isoniazid", "Isoniazid"],
+	["phenacetin", "Phenacetin"],
+	["mefenamic-acid", "Mefenamic acid"],
+	["metronidazole", "Metronidazole"],
+	["theophylline", "Theophylline"],
+].map(([id, name]) => ({ file: `pencil-${id}.jpg`, name, pencil: true }));
+
 const labels = {
+	pencil: "Pencil preprocessing (ours)",
 	capture: "Capture-aware preprocessing (ours)",
 	raw: "Raw photo (baseline)",
 };
@@ -24,8 +42,8 @@ function sampleUrl(file) {
 	return window.PHARMA_PHOTOS?.[file] || "data/photo-samples/" + file;
 }
 
-async function recognize(blob, compare, signal) {
-	const response = await fetch("/api/recognize?compare=" + compare, {
+async function recognize(blob, compare, pencil, signal) {
+	const response = await fetch(`/api/recognize?compare=${compare}&pencil=${pencil}`, {
 		signal,
 		method: "POST",
 		credentials: "same-origin",
@@ -106,6 +124,7 @@ export function FromPhoto({ inspect, done }) {
 	const [photo, setPhoto] = useState(null);
 	const [server, setServer] = useState(false);
 	const [compare, setCompare] = useState(false);
+	const [pencil, setPencil] = useState(false);
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
 	const [answer, setAnswer] = useState(null);
@@ -218,7 +237,7 @@ export function FromPhoto({ inspect, done }) {
 		try {
 			const blob = await exportFrame(photo, edit);
 			if (signal.aborted) return;
-			const result = await recognize(blob, compare, signal);
+			const result = await recognize(blob, compare, pencil, signal);
 			if (!signal.aborted) setAnswer(result);
 		} catch (e) {
 			if (!signal.aborted) setError(e.message);
@@ -292,6 +311,24 @@ export function FromPhoto({ inspect, done }) {
 					</>
 				)}
 			</div>
+			{server && status && (
+				<div className="scan-modes" role="group" aria-label="Drawing type">
+					{[false, true].map((value) => (
+						<button
+							type="button"
+							key={String(value)}
+							aria-pressed={pencil === value}
+							onClick={() => {
+								if (pencil === value) return;
+								reset();
+								setPencil(value);
+							}}
+						>
+							{value ? "Pencil on notebook paper" : "Printed drawing"}
+						</button>
+					))}
+				</div>
+			)}
 			{server && status && (
 				<label className="scan-option">
 					<input
@@ -396,23 +433,36 @@ export function FromPhoto({ inspect, done }) {
 					</>
 				)}
 			</div>
-			<div className="photo-samples">
-				{samples.map((item) => (
-					<button
-						type="button"
-						key={item.file}
-						aria-pressed={photo?.sample === item.file}
-						className="photo-sample"
-						onClick={() => choose(item.file, true)}
-					>
-						<img src={sampleUrl(item.file)} alt="" />
-						<span>
-							{item.name}
-							<small>{item.note}</small>
-						</span>
-					</button>
-				))}
-			</div>
+			{[
+				["Simulated phone photos from the experiment", samples],
+				["Pencil drawings, AI-generated. Read with MolScribe", pencilSamples],
+			].map(([title, items]) => (
+				<section key={title} aria-label={title}>
+					<small className="photo-samples-title">{title}</small>
+					<div className="photo-samples">
+						{items.map((item) => (
+							<button
+								type="button"
+								key={item.file}
+								aria-pressed={photo?.sample === item.file}
+								className="photo-sample"
+								onClick={() => {
+									// The library search was not built for ruled paper.
+									if (item.pencil) switchMode(true);
+									setPencil(Boolean(item.pencil));
+									choose(item.file, true);
+								}}
+							>
+								<img src={sampleUrl(item.file)} alt="" loading="lazy" />
+								<span>
+									{item.name}
+									{item.note && <small>{item.note}</small>}
+								</span>
+							</button>
+						))}
+					</div>
+				</section>
+			))}
 		</div>
 	);
 }
