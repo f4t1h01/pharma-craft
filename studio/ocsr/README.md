@@ -58,22 +58,18 @@ built in (`dist/data/photo-samples/`).
 
 ## On the server
 
-The default test stack leaves MolScribe off. From studio/ with the existing host
-PostgreSQL configuration, use the following commands to select a profile.
+The test stack runs MolScribe by default next to the on-device library search. From
+studio/ with the existing host PostgreSQL configuration:
 
 ```sh
-# Default for a shared 4 GB host
 docker compose -f compose.test.yaml up -d --build
 
-# Optional recognition service
-docker compose -f compose.test.yaml --profile molscribe up -d --build
-
-# Stop an already running model when returning to the default
-docker compose -f compose.test.yaml --profile molscribe stop ocsr
+# Free its memory on the shared 4 GB host; the rest of Studio keeps working
+docker compose -f compose.test.yaml stop ocsr
 ```
 
-The optional service has a 2 GiB limit, two CPU cores and a 20 MP decode limit.
+The service has a 2 GiB limit, two CPU cores and a 50 MP decode limit (current phones shoot 24 MP and more).
 The worker accepts one request at a time and returns 503 when busy. The upload
 limit is 15 MiB. The three core container limits sum to 1600 MiB. These limits
 exclude host PostgreSQL, OS, build processes and other services. Measure actual
-usage with docker stats and host monitoring before enabling the model.
+usage with docker stats and host monitoring.

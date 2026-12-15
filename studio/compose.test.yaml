@@ -16,7 +16,6 @@ services:
       timeout: 5s
       retries: 15
   ocsr:
-    profiles: ["molscribe"]
     # Распознавание структуры по фото: MolScribe на CPU. Никто не ждёт его при старте:
     # если он упал, остальной сайт работает, а диалог сообщает, что функция недоступна.
     restart: unless-stopped
@@ -25,7 +24,7 @@ services:
     environment:
       OMP_NUM_THREADS: "2"
       OPENBLAS_NUM_THREADS: "1"
-      OPENCV_IO_MAX_IMAGE_PIXELS: "20000000"
+      OPENCV_IO_MAX_IMAGE_PIXELS: "50000000"
     build:
       context: .
       dockerfile: infra/ocsr.Dockerfile
