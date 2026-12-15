@@ -27,8 +27,8 @@ export class ChemClient {
     try {
       res = await fetch(`${this.baseUrl}${path}`, {
         ...init,
-        headers: { 'content-type': 'application/json' },
-        signal: AbortSignal.timeout(30000),
+        headers: { 'content-type': 'application/json', ...init.headers },
+        signal: init.signal ?? AbortSignal.timeout(30000),
       });
     } catch {
       throw new ServiceUnavailableException('chem-engine is unreachable');

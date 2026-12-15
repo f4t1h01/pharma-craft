@@ -11,6 +11,8 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.setGlobalPrefix('api');
   app.useBodyParser('json', { limit: '8mb' });
+  // Photos for /api/recognize. nginx caps every other route well below this.
+  app.useBodyParser('raw', { limit: '15mb', type: ['image/*', 'application/octet-stream'] });
   app.use(recordRequest);
   app.use((req: IncomingMessage, res: ServerResponse, next: () => void) => {
     res.setHeader('Cache-Control', 'no-store');

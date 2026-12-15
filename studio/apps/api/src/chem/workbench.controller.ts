@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, Headers, HttpCode, Post, Query } from '@nestjs/common';
 import { ChemClient } from './chem.client';
 
 function smiles(value: unknown) {
@@ -26,6 +26,24 @@ export class WorkbenchController {
     return this.chem.request('/api/compare', {
       method: 'POST',
       body: JSON.stringify({ original: smiles(body?.original), modified: smiles(body?.modified) }),
+    });
+  }
+  @Get('recognize/status') recognizeStatus() {
+    return this.chem.request('/api/recognize/status');
+  }
+  /** The photo arrives as the raw request body (see the raw parser in main.ts). */
+  @Post('recognize') @HttpCode(200) recognize(
+    @Body() photo: unknown,
+    @Headers('content-type') type: string,
+    @Query('compare') compare?: string,
+  ) {
+    if (!Buffer.isBuffer(photo) || !photo.length) throw new BadRequestException('Upload a JPEG or PNG image.');
+    return this.chem.request(`/api/recognize?compare=${compare !== 'false'}`, {
+      method: 'POST',
+      headers: { 'content-type': type },
+      body: new Uint8Array(photo),
+      // CPU inference plus a short queue; stays under the proxy's 100 s limit.
+      signal: AbortSignal.timeout(90000),
     });
   }
 }

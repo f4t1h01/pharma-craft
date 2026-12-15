@@ -32,7 +32,11 @@ async function recognize(blob) {
 		throw new Error(
 			json?.detail ||
 				json?.message ||
-				"Photo recognition is unavailable. Start the local recognition service.",
+				response.status === 429
+					? "Too many photos in a row. Wait a minute and try again."
+					: response.status === 413
+						? "The image is larger than 15 MB."
+						: "Photo recognition is not available right now.",
 		);
 	return json;
 }
@@ -167,9 +171,7 @@ export function FromPhoto({ inspect, done }) {
 			</p>
 			{status && !status.ready && (
 				<p className="error" role="alert">
-					{status.error
-						? "Recognition model failed to load: " + status.error
-						: "Photo recognition service is not running (ocsr/service.py)."}
+					Photo recognition is not available right now.
 				</p>
 			)}
 			<div className="buttonrow">

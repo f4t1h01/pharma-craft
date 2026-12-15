@@ -6,3 +6,4 @@
 **/*.log
 apps/api/build
 .openai
+ocsr/models

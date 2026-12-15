@@ -24,6 +24,7 @@ import numpy as np
 import torch
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from rdkit import Chem, RDLogger
 
 HERE = Path(__file__).resolve().parent
@@ -40,6 +41,8 @@ PREVIEW_SIDE = 480
 
 state = {"model": None, "device": None, "error": None, "loadMs": None}
 lock = threading.Lock()  # one batch at a time keeps CPU latency predictable
+MAX_PENDING = 4  # running + queued; beyond that callers would only hit proxy timeouts
+pending = 0  # touched only on the event loop
 
 
 def load_model():
@@ -72,7 +75,10 @@ app = FastAPI(title="PharmaCraft OCSR", lifespan=lifespan)
 
 def decode(data):
     # IMREAD_COLOR applies the JPEG EXIF orientation, so portrait phone photos stay upright.
-    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+    try:
+        img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+    except cv2.error:  # e.g. more pixels than OPENCV_IO_MAX_IMAGE_PIXELS
+        img = None
     if img is None:
         raise HTTPException(status_code=415, detail="The file is not a readable image (use JPEG or PNG).")
     img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
@@ -149,6 +155,19 @@ async def recognize(request: Request, compare: bool = True):
         raise HTTPException(status_code=400, detail="No image was uploaded.")
     if len(data) > MAX_UPLOAD:
         raise HTTPException(status_code=413, detail="The image is larger than 15 MB.")
+
+    # Inference takes seconds, so it runs off the event loop and /health keeps answering.
+    global pending
+    if pending >= MAX_PENDING:
+        raise HTTPException(status_code=503, detail="Recognition is busy. Try again in a few seconds.")
+    pending += 1
+    try:
+        return await run_in_threadpool(run_pipelines, data, compare)
+    finally:
+        pending -= 1
+
+
+def run_pipelines(data, compare):
     photo = decode(data)
 
     t0 = time.perf_counter()
@@ -156,8 +175,8 @@ async def recognize(request: Request, compare: bool = True):
     prep_ms = (time.perf_counter() - t0) * 1000
 
     images = [prepared, photo] if compare else [prepared]
-    t0 = time.perf_counter()
     with lock:
+        t0 = time.perf_counter()  # model time only, without the wait in the queue
         predictions = state["model"].predict_images(images, return_confidence=True, batch_size=len(images))
     model_ms = (time.perf_counter() - t0) * 1000
 

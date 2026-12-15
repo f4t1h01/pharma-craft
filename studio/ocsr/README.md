@@ -50,4 +50,9 @@ built in (`dist/data/photo-samples/`).
 - Expect the accuracy measured in the paper: about 57% exact match on degraded photos, and
   worse on blurred ones. Always check the structure before using its properties.
 - One structure per photo. Crop or frame it so the drawing fills most of the picture.
-- Not yet wired into the server deployment (nginx → NestJS); this runs locally.
+
+## On the server
+
+`compose.test.yaml` runs the service as the `ocsr` container (`infra/ocsr.Dockerfile`, CPU,
+2 GB memory limit). The path is nginx (15 MB, 12 photos a minute per address) → NestJS
+`POST /api/recognize` → engine → `ocsr`. At most four photos are processed or queued at once.

@@ -94,7 +94,7 @@ def compare_structures(request: PairRequest):
 # Photo recognition runs in a separate process (ocsr/service.py, its own Python 3.10
 # environment for MolScribe). The engine only forwards, so it needs no ML dependencies.
 OCSR_URL = os.environ.get("OCSR_URL", "http://127.0.0.1:8766").rstrip("/")
-OCSR_DOWN = "Photo recognition is not running. Start it with: ocsr/.venv/Scripts/python ocsr/service.py"
+OCSR_DOWN = "Photo recognition is not available right now."  # start it: see ocsr/README.md
 
 
 def ocsr_call(path, body=None, content_type="application/octet-stream", timeout=120):
