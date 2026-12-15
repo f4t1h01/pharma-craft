@@ -2,6 +2,7 @@ import { Shell, names } from "./shell";
 import { CampaignsHub, useCampaigns } from "./campaigns";
 import { DesignSeries, SaveDesign, FromSmiles } from "./designs";
 import { FromPhoto } from "./photo";
+import { installScrollThumb } from "./ui/scroll-thumb";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Activity, BookOpen, GitCompareArrows } from "lucide-react";
@@ -609,4 +610,5 @@ function App() {
 		</>
 	);
 }
+installScrollThumb();
 createRoot(document.getElementById("root")).render(<App />);

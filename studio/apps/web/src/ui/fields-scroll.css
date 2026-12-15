@@ -1,0 +1,72 @@
+/*
+ * Fields and scrolling.
+ * A field is a soft fill without a stroke. The fill is translucent, so it reads the same on
+ * the page, on cards and in dialogs. A ring appears only on focus: without it keyboard users
+ * cannot see where they are.
+ */
+:root { --field: color-mix(in srgb, var(--ui-fg) 6%, transparent); --field-hover: color-mix(in srgb, var(--ui-fg) 9%, transparent); }
+.pc-editor { --field: color-mix(in srgb, var(--ed-ink) 8%, transparent); --field-hover: color-mix(in srgb, var(--ed-ink) 11%, transparent); }
+
+body :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background-color: var(--field);
+  box-shadow: none;
+  outline: 0;
+  transition: background-color 150ms;
+}
+body :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea):hover:not(:disabled, :focus) { background-color: var(--field-hover); }
+body :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea):focus-visible { outline: 1.5px solid var(--ui-fg-tertiary); outline-offset: -1px; }
+body .pc-editor textarea:focus-visible { outline-color: var(--ed-accent); }
+body ::placeholder { color: var(--ui-fg-secondary); opacity: 1; }
+body .pc-editor ::placeholder { color: var(--ed-muted); }
+
+/* One chevron for every select, instead of a mix of native and custom arrows. */
+/* :not(#_) outranks the screen rules that reset the background shorthand. */
+body select:not(#_) {
+  appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%2352525b' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+body .guide select { padding-block: 8px; padding-left: 12px; }
+body .batchtable select { padding-left: 10px; }
+
+/* Number fields: typed values, no native stepper. */
+body input[type="number"] { appearance: textfield; }
+body input[type="number"]::-webkit-inner-spin-button, body input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+
+/* Search boxes: the wrapper is the field, the input inside is bare. */
+body :is(.search, .cam-search) { border: 0; border-radius: var(--ui-radius-sm); background: var(--field); transition: background-color 150ms; }
+body :is(.search, .cam-search):hover { background: var(--field-hover); }
+body :is(.search, .cam-search):focus-within { outline: 1.5px solid var(--ui-fg-tertiary); outline-offset: -1px; }
+body :is(.search, .cam-search) input { --field: transparent; --field-hover: transparent; }
+body :is(.search, .cam-search) input:focus-visible { outline: 0 !important; }
+
+/*
+ * Native scrollbars always reserve layout space once styled, so they are hidden everywhere.
+ * Vertical position is shown by the overlay thumb from scroll-thumb.js; horizontal has none.
+ */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+.scroll-thumb {
+  position: fixed;
+  z-index: 2147483647;
+  width: 12px;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: none;
+  transition: opacity 200ms;
+}
+.scroll-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0 2px 0 auto;
+  width: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ui-fg-tertiary) 65%, transparent);
+  transition: width 120ms;
+}
+.scroll-thumb.on { opacity: 1; pointer-events: auto; }
+.scroll-thumb:hover::after, .scroll-thumb.drag::after { width: 5px; }

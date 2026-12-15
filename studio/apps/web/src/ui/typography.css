@@ -128,3 +128,8 @@ body .pill { font: 500 12px var(--sans); letter-spacing: 0; padding: 3px 8px; bo
 body .ops-caption, body .minilabel, body .comphead small { font: 500 12px var(--sans); letter-spacing: 0; text-transform: none; }
 body .operational td small { font: 400 12px var(--sans); color: var(--soft); }
 body .formula, body .num, body .resulttable td:not(:first-child), body .monofield, body .wrapsmiles { font-family: var(--mono); }
+
+/* ---------- Structure editor: same faces as the rest of the app ---------- */
+body .pc-editor { font-family: var(--sans); }
+body .pc-editor h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.005em; }
+body .pc-ed-smiles textarea { font-family: var(--mono); }
