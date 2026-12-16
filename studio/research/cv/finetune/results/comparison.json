@@ -1,0 +1,93 @@
+{
+ "split": "test",
+ "drawings": 1364,
+ "models": {
+  "MolScribe": {
+   "structure": 10.1,
+   "structure_95": [
+    8.6,
+    11.7
+   ],
+   "structure_and_stereo": 9.1,
+   "valid": 85.3
+  },
+  "Generic": {
+   "structure": 18.2,
+   "structure_95": [
+    16.1,
+    20.2
+   ],
+   "structure_and_stereo": 16.4,
+   "valid": 85.6
+  },
+  "Clean generator": {
+   "structure": 67.8,
+   "structure_95": [
+    65.3,
+    70.2
+   ],
+   "structure_and_stereo": 63.3,
+   "valid": 94.9
+  },
+  "Generator": {
+   "structure": 67.7,
+   "structure_95": [
+    65.2,
+    70.2
+   ],
+   "structure_and_stereo": 63.0,
+   "valid": 94.0
+  },
+  "Generator+real": {
+   "structure": 84.9,
+   "structure_95": [
+    83.0,
+    86.9
+   ],
+   "structure_and_stereo": 78.4,
+   "valid": 97.4
+  }
+ },
+ "pairs": {
+  "MolScribe vs Generic": {
+   "only_first": 70,
+   "only_second": 180
+  },
+  "MolScribe vs Clean generator": {
+   "only_first": 20,
+   "only_second": 807
+  },
+  "MolScribe vs Generator": {
+   "only_first": 24,
+   "only_second": 810
+  },
+  "MolScribe vs Generator+real": {
+   "only_first": 13,
+   "only_second": 1033
+  },
+  "Generic vs Clean generator": {
+   "only_first": 17,
+   "only_second": 694
+  },
+  "Generic vs Generator": {
+   "only_first": 17,
+   "only_second": 693
+  },
+  "Generic vs Generator+real": {
+   "only_first": 10,
+   "only_second": 920
+  },
+  "Clean generator vs Generator": {
+   "only_first": 88,
+   "only_second": 87
+  },
+  "Clean generator vs Generator+real": {
+   "only_first": 44,
+   "only_second": 277
+  },
+  "Generator vs Generator+real": {
+   "only_first": 45,
+   "only_second": 279
+  }
+ }
+}

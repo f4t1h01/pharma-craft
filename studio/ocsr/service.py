@@ -34,7 +34,11 @@ from pencil import pencil as pencil_aware  # noqa: E402
 from preprocess import capture_aware  # noqa: E402  same code the experiment measured
 
 RDLogger.DisableLog("rdApp.*")
-CHECKPOINT = Path(os.environ.get("MOLSCRIBE_CKPT", HERE / "models" / "swin_base_char_aux_1m.pth"))
+BASE = Path(os.environ.get("MOLSCRIBE_CKPT", HERE / "models" / "swin_base_char_aux_1m.pth"))
+# Our fine-tuned weights (research/cv/finetune) are too large for git. Without the file the
+# service still starts, with the original MolScribe.
+TUNED = Path(os.environ.get("PHARMACRAFT_CKPT", HERE / "models" / "pharmacraft_hand.pth"))
+CHECKPOINT = TUNED if TUNED.exists() else BASE
 MAX_UPLOAD = 15 * 1024 * 1024
 # Phone photos are 12+ MP; the drawing ends up at 384 px inside MolScribe anyway, and
 # non-local-means denoising on full resolution would take seconds.

@@ -40,9 +40,27 @@ prove that a structure is right.
 The table is for the JPEG files shipped with the app. With the original PNG files the
 held-out result was 6 of 6, so one stroke can flip an answer.
 
+## After fine-tuning
+
+The app now uses our fine-tuned weights ([finetune](finetune/README.md)) and shows thirteen
+more AI-generated drawings (`hand-*.jpg`): pencil and pen, squared and ruled paper, messier
+strokes. We compared them with their references by eye. None of these drugs was trained on.
+The service reads each photo twice and the more confident valid reading comes first.
+
+| Reading, fine-tuned model | Exact structures (25 drawings) |
+|---|---|
+| Notebook lines removed | 23 |
+| Photo as it is | 21 |
+| **First answer in the app** | **22** |
+
+For the three misses (fluconazole, mefenamic acid, phenacetin) the second reading is right and
+the app offers both. Rows are in [finetune/results/site_samples.csv](finetune/results/site_samples.csv);
+`finetune/check_samples.py` repeats the check. The app's gallery leaves out salicylic acid,
+which is on plain paper.
+
 ## Limits
 
-- Twelve generated images are a demonstration, not an accuracy estimate.
+- Generated images are a demonstration, not an accuracy estimate.
 - Real pencil drawings were not measured. Real handwriting is messier than these pictures.
 - Pencil only, with blue ruling. Crop out red margin lines and everything that is not paper.
 

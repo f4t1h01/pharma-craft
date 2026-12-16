@@ -1,49 +1,48 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Camera, ImageUp, ScanLine, ShieldCheck, CloudUpload } from "lucide-react";
+import { ArrowUpRight, Camera, ImageUp, ScanLine, ScanSearch } from "lucide-react";
 import { Btn } from "./visual";
 import { drugs } from "./data";
 import { scanPhoto, decodePhoto, renderFrame, exportFrame } from "./photo-scan";
 import { PhotoStage, LibraryResult } from "./photo-workspace";
 import { initialFrame } from "./photo-frame.mjs";
 
-// Simulated phone captures from the OCSR experiment (studio/research/cv), shipped so the
-// demo works without a camera. Same images the paper reports on.
+// Structures on squared or ruled notebook paper. The pictures are AI-generated (ChatGPT),
+// not drawn by a person; research/cv/pencil.md lists how each one was read. Misread ones
+// stay in.
 const samples = [
-	{ file: "paracetamol-texture.png", name: "Paracetamol", note: "paper texture" },
-	{ file: "aspirin-tilt.png", name: "Aspirin", note: "tilted phone" },
-	{ file: "caffeine-combined.png", name: "Caffeine", note: "all factors" },
-	{ file: "ibuprofen-blur.png", name: "Ibuprofen", note: "soft focus" },
-];
-
-// Pencil drawings generated with ChatGPT, not drawn by hand and not part of the paper's
-// numbers. All twelve from research/cv/pencil.md are here, including the misread ones.
-const pencilSamples = [
-	["paracetamol", "Paracetamol"],
-	["aspirin", "Aspirin"],
-	["caffeine", "Caffeine"],
-	["ibuprofen", "Ibuprofen"],
-	["nicotinamide", "Nicotinamide"],
-	["salicylic-acid", "Salicylic acid"],
-	["benzocaine", "Benzocaine"],
-	["isoniazid", "Isoniazid"],
-	["phenacetin", "Phenacetin"],
-	["mefenamic-acid", "Mefenamic acid"],
-	["metronidazole", "Metronidazole"],
-	["theophylline", "Theophylline"],
-].map(([id, name]) => ({ file: `pencil-${id}.jpg`, name, pencil: true }));
-
-const labels = {
-	pencil: "Pencil preprocessing (ours)",
-	capture: "Capture-aware preprocessing (ours)",
-	raw: "Raw photo (baseline)",
-};
+	["hand-lidocaine", "Lidocaine"],
+	["hand-sulfamethoxazole", "Sulfamethoxazole"],
+	["hand-naproxen", "Naproxen"],
+	["hand-ketoprofen", "Ketoprofen"],
+	["hand-metformin", "Metformin"],
+	["hand-5-fluorouracil", "Fluorouracil"],
+	["hand-citalopram", "Citalopram"],
+	["hand-omeprazole", "Omeprazole"],
+	["hand-propranolol", "Propranolol"],
+	["hand-fluconazole", "Fluconazole"],
+	["hand-atenolol", "Atenolol"],
+	["hand-methyl-salicylate", "Methyl salicylate"],
+	["hand-benzoic-acid", "Benzoic acid"],
+	["pencil-paracetamol", "Paracetamol"],
+	["pencil-aspirin", "Aspirin"],
+	["pencil-caffeine", "Caffeine"],
+	["pencil-ibuprofen", "Ibuprofen"],
+	["pencil-nicotinamide", "Nicotinamide"],
+	["pencil-benzocaine", "Benzocaine"],
+	["pencil-isoniazid", "Isoniazid"],
+	["pencil-phenacetin", "Phenacetin"],
+	["pencil-mefenamic-acid", "Mefenamic acid"],
+	["pencil-metronidazole", "Metronidazole"],
+	["pencil-theophylline", "Theophylline"],
+].map(([id, name]) => ({ file: `${id}.jpg`, name }));
+const FIRST = 8; // one row; the rest opens on request
 
 function sampleUrl(file) {
 	return window.PHARMA_PHOTOS?.[file] || "data/photo-samples/" + file;
 }
 
-async function recognize(blob, compare, pencil, signal) {
-	const response = await fetch(`/api/recognize?compare=${compare}&pencil=${pencil}`, {
+async function recognize(blob, signal) {
+	const response = await fetch("/api/recognize?compare=true&pencil=true", {
 		signal,
 		method: "POST",
 		credentials: "same-origin",
@@ -73,7 +72,7 @@ function MoleculeSvg({ smiles }) {
 			const mol = rd.get_mol(smiles);
 			if (!mol) return;
 			try {
-				if (alive) setSvg(mol.get_svg(220, 160));
+				if (alive) setSvg(mol.get_svg(230, 135));
 			} finally {
 				mol.delete();
 			}
@@ -94,37 +93,81 @@ function MoleculeSvg({ smiles }) {
 	);
 }
 
-function Result({ result, best, open }) {
+// The service reads the photo twice: with the notebook lines removed and as it is. The
+// more confident valid reading comes first; a different second one is offered as well.
+function readings(results) {
+	const valid = results.filter((r) => r.valid).sort((a, b) => b.confidence - a.confidence);
+	return valid.filter(
+		(r, i) => valid.findIndex((v) => v.canonicalSmiles === r.canonicalSmiles) === i,
+	);
+}
+
+function Reading({ results, name, setName, open, retry }) {
+	const [choice, setChoice] = useState(0);
+	const result = results[choice];
+	if (!result)
+		return (
+			<>
+				<ScanSearch size={32} />
+				<b>Could not read this drawing</b>
+				<p>Crop closer around one structure, or take a sharper photo in better light.</p>
+				<Btn onClick={retry}>Try again</Btn>
+			</>
+		);
 	return (
-		<div className={"photo-result" + (best ? " best" : "")}>
-			<b>{labels[result.pipeline]}</b>
-			{result.valid ? (
-				<>
-					<MoleculeSvg smiles={result.canonicalSmiles} />
-					<code className="photo-smiles">{result.canonicalSmiles}</code>
-					<small>
-						{result.atoms} heavy atoms · model confidence {Math.round(result.confidence * 100)}
-						%
-					</small>
-					{result.warning && <small className="photo-warning">{result.warning}</small>}
-					<Btn kind={best ? "plain" : "pale"} onClick={() => open(result)}>
-						Open in studio
-					</Btn>
-				</>
-			) : (
-				<p className="error" role="alert">
-					No reliable structure was recognised. {result.reason || ""}
-				</p>
+		<>
+			<div className="cv-title">
+				<h3>Structure found</h3>
+				<div className="cv-score">
+					<small>Model confidence</small>
+					<strong>{Math.round(result.confidence * 100)}%</strong>
+				</div>
+			</div>
+			{results.length > 1 && (
+				<div className="cv-group" role="group" aria-label="Possible readings">
+					{results.map((r, i) => (
+						<button
+							type="button"
+							key={r.canonicalSmiles}
+							aria-pressed={i === choice}
+							onClick={() => setChoice(i)}
+						>
+							Reading {i + 1}
+						</button>
+					))}
+				</div>
 			)}
-		</div>
+			<MoleculeSvg smiles={result.canonicalSmiles} />
+			<p className={results.length > 1 || result.warning ? "photo-warning" : ""}>
+				{results.length > 1
+					? "Two readings are possible. Choose the one that matches the photo."
+					: result.warning || "Compare the atoms and bonds with the photo before you continue."}
+			</p>
+			<details className="cv-map">
+				<summary>SMILES</summary>
+				<code className="photo-smiles">{result.canonicalSmiles}</code>
+			</details>
+			<label>
+				Name
+				<input
+					className="formfield"
+					placeholder="Structure from photo"
+					value={name}
+					maxLength={100}
+					onChange={(e) => setName(e.target.value)}
+				/>
+			</label>
+			<Btn kind="plain" onClick={() => open(result)}>
+				Open in studio <ArrowUpRight size={16} />
+			</Btn>
+		</>
 	);
 }
 
 export function FromPhoto({ inspect, done }) {
 	const [photo, setPhoto] = useState(null);
-	const [server, setServer] = useState(false);
-	const [compare, setCompare] = useState(false);
-	const [pencil, setPencil] = useState(false);
+	const [server, setServer] = useState(true);
+	const [all, setAll] = useState(false);
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
 	const [answer, setAnswer] = useState(null);
@@ -135,9 +178,9 @@ export function FromPhoto({ inspect, done }) {
 	const edit = history.at(-1);
 	const responseArea = useRef(null);
 	useEffect(() => {
-		if (server && (answer || error))
-			responseArea.current?.scrollIntoView({ block: "nearest" });
-	}, [answer, error, server]);
+		// On a narrow screen the result sits below the photo.
+		if (server && answer) responseArea.current?.scrollIntoView({ block: "nearest" });
+	}, [answer, server]);
 	const [status, setStatus] = useState(null);
 	const fileInput = useRef(null),
 		cameraInput = useRef(null),
@@ -160,7 +203,7 @@ export function FromPhoto({ inspect, done }) {
 		return () => controller.abort();
 	}, [server]);
 	useEffect(() => {
-		choose(samples[1].file, true);
+		choose(samples[0].file, true);
 		function paste(e) {
 			const file = e.clipboardData?.files[0];
 			if (file?.type.startsWith("image/")) {
@@ -237,7 +280,7 @@ export function FromPhoto({ inspect, done }) {
 		try {
 			const blob = await exportFrame(photo, edit);
 			if (signal.aborted) return;
-			const result = await recognize(blob, compare, pencil, signal);
+			const result = await recognize(blob, signal);
 			if (!signal.aborted) setAnswer(result);
 		} catch (e) {
 			if (!signal.aborted) setError(e.message);
@@ -257,7 +300,7 @@ export function FromPhoto({ inspect, done }) {
 			setError(e.message);
 		}
 	}
-	const [ours, raw] = answer?.results || [];
+	const found = answer?.results && readings(answer.results);
 	const preview = answer?.preview || answer?.preprocessed;
 	return (
 		<div
@@ -276,20 +319,8 @@ export function FromPhoto({ inspect, done }) {
 			}}
 		>
 			<div className="cv-bar">
-				<div className="scan-modes" role="group" aria-label="Recognition method">
-					{[false, true].map((value) => (
-						<button
-							type="button"
-							key={String(value)}
-							aria-pressed={server === value}
-							onClick={() => switchMode(value)}
-						>
-							{value ? "MolScribe · Server" : "Library · On device"}
-						</button>
-					))}
-				</div>
 				<div className="buttonrow">
-					<Btn onClick={() => fileInput.current.click()}>
+					<Btn kind="plain" onClick={() => fileInput.current.click()}>
 						<ImageUp size={15} />
 						Upload photo
 					</Btn>
@@ -298,51 +329,50 @@ export function FromPhoto({ inspect, done }) {
 						Take photo
 					</Btn>
 				</div>
-			</div>
-			<div className="cv-note">
-				{server ? (
-					<>
-						<CloudUpload size={16} /> Only “Send to MolScribe” uploads the current frame.
-					</>
-				) : (
-					<>
-						<ShieldCheck size={16} /> Drop or paste a drawing to search {drugs.length}{" "}
-						structures. Photos stay on this device.
-					</>
-				)}
-			</div>
-			{server && status && (
-				<div className="scan-modes" role="group" aria-label="Drawing type">
-					{[false, true].map((value) => (
+				<div className="scan-modes" role="group" aria-label="Recognition method">
+					{[true, false].map((value) => (
 						<button
 							type="button"
 							key={String(value)}
-							aria-pressed={pencil === value}
-							onClick={() => {
-								if (pencil === value) return;
-								reset();
-								setPencil(value);
-							}}
+							aria-pressed={server === value}
+							onClick={() => switchMode(value)}
 						>
-							{value ? "Pencil on notebook paper" : "Printed drawing"}
+							{value ? "Read any drawing" : "Find in library"}
 						</button>
 					))}
 				</div>
-			)}
-			{server && status && (
-				<label className="scan-option">
-					<input
-						type="checkbox"
-						checked={compare}
-						disabled={busy}
-						onChange={(e) => {
-							reset();
-							setCompare(e.target.checked);
-						}}
-					/>
-					Compare with raw photo (two model runs)
-				</label>
-			)}
+			</div>
+			<section aria-label="Example drawings">
+				<div className="cv-bar">
+					<small>Or pick a notebook drawing (AI-generated examples)</small>
+					<button
+						type="button"
+						className="cv-more"
+						aria-expanded={all}
+						onClick={() => setAll(!all)}
+					>
+						{all ? "Show fewer" : `Show all ${samples.length}`}
+					</button>
+				</div>
+				<div className="photo-samples">
+					{samples.slice(0, all ? samples.length : FIRST).map((item) => (
+						<button
+							type="button"
+							key={item.file}
+							aria-pressed={photo?.sample === item.file}
+							className="photo-sample"
+							onClick={() => {
+								// The library search was not built for ruled paper.
+								switchMode(true);
+								choose(item.file, true);
+							}}
+						>
+							<img src={sampleUrl(item.file)} alt="" loading="lazy" />
+							<span>{item.name}</span>
+						</button>
+					))}
+				</div>
+			</section>
 			{[fileInput, cameraInput].map((ref, i) => (
 				<input
 					key={i}
@@ -376,12 +406,12 @@ export function FromPhoto({ inspect, done }) {
 				{photo && server && !status && (
 					<div className="cv-empty" role="status">
 						{status === null ? (
-							"Checking MolScribe…"
+							"Getting ready…"
 						) : (
 							<>
-								<b>MolScribe is offline</b>
+								<b>Reading is not available right now</b>
 								<p>
-									Keep your crop and search the {drugs.length} library drawings on this device.
+									You can still search the {drugs.length} library drawings on this device.
 								</p>
 								<Btn kind="plain" onClick={() => switchMode(false)}>
 									Search on device
@@ -391,21 +421,35 @@ export function FromPhoto({ inspect, done }) {
 					</div>
 				)}
 				{photo && server && status && (
-					<div className="cv-send">
-						<label>
-							Structure name
-							<input
-								className="formfield"
-								placeholder="Structure from photo"
-								value={name}
-								maxLength={100}
-								onChange={(e) => setName(e.target.value)}
+					<div
+						className={found?.length ? "cv-result" : "cv-empty"}
+						ref={responseArea}
+						aria-live="polite"
+					>
+						{found ? (
+							<Reading
+								results={found}
+								name={name}
+								setName={setName}
+								open={open}
+								retry={run}
 							/>
-						</label>
-						<Btn kind="plain" onClick={run} disabled={busy}>
-							<ScanLine size={15} />
-							{busy ? "Reading…" : "Send to MolScribe"}
-						</Btn>
+						) : (
+							<>
+								<ScanLine size={32} />
+								<b>{busy ? "Reading the drawing…" : "Ready to read"}</b>
+								<p>
+									{busy
+										? "This usually takes a few seconds."
+										: "One structure should fill most of the photo. Crop it if there is anything else on the page."}
+								</p>
+								<Btn kind="plain" onClick={run} disabled={busy}>
+									<ScanLine size={15} />
+									{busy ? "Reading…" : "Read structure"}
+								</Btn>
+								{!busy && <small>The photo is sent to our server only when you press the button.</small>}
+							</>
+						)}
 					</div>
 				)}
 				{(error || (!photo && busy)) && (
@@ -414,55 +458,6 @@ export function FromPhoto({ inspect, done }) {
 					</div>
 				)}
 			</div>
-			<div className="scan-response" ref={responseArea} aria-live="polite">
-				{ours && (
-					<>
-						<div className="photo-results">
-							<Result result={ours} best={ours.valid && !raw?.valid} open={open} />
-							{raw && <Result result={raw} open={open} />}
-						</div>
-						<small className="photo-timing">
-							Preprocessing {answer.timing.prepMs} ms · MolScribe {answer.timing.modelMs} ms on{" "}
-							{answer.device.toUpperCase()}
-							{ours.valid &&
-								raw?.valid &&
-								(ours.canonicalSmiles === raw.canonicalSmiles
-									? " · both inputs agree"
-									: " · different structures detected. Check both drawings.")}
-						</small>
-					</>
-				)}
-			</div>
-			{[
-				["Simulated phone photos from the experiment", samples],
-				["Pencil drawings, AI-generated. Read with MolScribe", pencilSamples],
-			].map(([title, items]) => (
-				<section key={title} aria-label={title}>
-					<small className="photo-samples-title">{title}</small>
-					<div className="photo-samples">
-						{items.map((item) => (
-							<button
-								type="button"
-								key={item.file}
-								aria-pressed={photo?.sample === item.file}
-								className="photo-sample"
-								onClick={() => {
-									// The library search was not built for ruled paper.
-									if (item.pencil) switchMode(true);
-									setPencil(Boolean(item.pencil));
-									choose(item.file, true);
-								}}
-							>
-								<img src={sampleUrl(item.file)} alt="" loading="lazy" />
-								<span>
-									{item.name}
-									{item.note && <small>{item.note}</small>}
-								</span>
-							</button>
-						))}
-					</div>
-				</section>
-			))}
 		</div>
 	);
 }
