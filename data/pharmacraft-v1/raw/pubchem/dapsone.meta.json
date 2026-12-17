@@ -1,0 +1,5 @@
+{
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dapsone/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+  "retrievedAt": "2026-10-08T15:07:01.310473+00:00",
+  "sha256": "4f882076147023e3d412e2ed966c759ea39682c83b355c98b0070f3305fb8aad"
+}

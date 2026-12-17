@@ -9,6 +9,12 @@
 
 P05, chemical structure recognition from phone photos. Setup, data, settings and the commands that reproduce the results: [studio/research/cv](studio/research/cv/README.md). Paper, poster and demo video: [docs/cv-final](docs/cv-final). Live demo: https://procurement.shaxin.uz (Structure studio, From photo).
 
+## MultiView и Vision Lab
+
+[Запуск на CPU, финальные метрики и демо](studio/research/therapeutic/MULTIVIEW.md) · [Результаты в JSON](studio/research/therapeutic/raw/multiview-v1/final.json) · [Архитектура](studio/research/therapeutic/multiview.py)
+
+Репозиторий содержит обученную сеть для поиска структуры по рисунку и шесть экспериментов по классификации ATC. Для проверки MultiView нужны Git LFS и Python 3.11. Доступ к Modal и видеокарта не требуются. В Studio доступна отдельная компактная модель GraphNet. Полная MultiView запускается локально в Vision Lab.
+
 ## Запуск PharmaCraft Studio
 
 Рабочая система отбора кандидатов, редактор структур, модель водной растворимости и кампании находятся в [studio/](studio/README.md). Из корня репозитория запустите Docker Desktop или Docker Engine с Compose и выполните:

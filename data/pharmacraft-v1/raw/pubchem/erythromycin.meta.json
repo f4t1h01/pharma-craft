@@ -1,0 +1,5 @@
+{
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/erythromycin/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+  "retrievedAt": "2026-10-08T15:07:15.118288+00:00",
+  "sha256": "080c1c967c783bd4237cc1d374742d6c4733346641ebd7fee2a058569b38b3b2"
+}

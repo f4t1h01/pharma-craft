@@ -1,0 +1,229 @@
+[
+  {
+    "id": "01",
+    "titleRu": "Из чего состоит молекула",
+    "promptRu": "Найдите C, N, O; объясните, почему часть H не нарисована.",
+    "moleculeIds": [
+      "pubchem-1983"
+    ],
+    "metrics": [
+      "formula",
+      "heavyAtomCount"
+    ],
+    "calculatedAnswerData": {
+      "paracetamol": {
+        "formula": "C8H9NO2",
+        "heavyAtomCount": 11
+      }
+    },
+    "reviewStatus": "draft_requires_chemistry_educator_review",
+    "answerProvenance": "RDKit 2026.03.6",
+    "notes": "Comparison of structures, not a synthesis procedure. Atom mapping is not implemented."
+  },
+  {
+    "id": "02",
+    "titleRu": "Изменение функциональной группы",
+    "promptRu": "Сравните фенольную OH и её ацетилированную форму; предскажите изменение HBD, затем проверьте.",
+    "moleculeIds": [
+      "pubchem-338",
+      "pubchem-2244"
+    ],
+    "metrics": [
+      "hBondDonors",
+      "hBondAcceptors",
+      "molecularWeight",
+      "tpsa"
+    ],
+    "calculatedAnswerData": {
+      "salicylic acid": {
+        "hBondDonors": 2,
+        "hBondAcceptors": 2,
+        "molecularWeight": 138.122,
+        "tpsa": 57.53
+      },
+      "aspirin": {
+        "hBondDonors": 1,
+        "hBondAcceptors": 3,
+        "molecularWeight": 180.159,
+        "tpsa": 63.6
+      }
+    },
+    "reviewStatus": "draft_requires_chemistry_educator_review",
+    "answerProvenance": "RDKit 2026.03.6",
+    "notes": "Comparison of structures, not a synthesis procedure. Atom mapping is not implemented."
+  },
+  {
+    "id": "03",
+    "titleRu": "Похожие названия, разные свойства",
+    "promptRu": "Сравните структуры и найдите изменение числа доноров водородной связи.",
+    "moleculeIds": [
+      "pubchem-2519",
+      "pubchem-2153"
+    ],
+    "metrics": [
+      "hBondDonors",
+      "molecularWeight",
+      "logP"
+    ],
+    "calculatedAnswerData": {
+      "caffeine": {
+        "hBondDonors": 0,
+        "molecularWeight": 194.194,
+        "logP": -1.029
+      },
+      "theophylline": {
+        "hBondDonors": 1,
+        "molecularWeight": 180.167,
+        "logP": -1.04
+      }
+    },
+    "reviewStatus": "draft_requires_chemistry_educator_review",
+    "answerProvenance": "RDKit 2026.03.6",
+    "notes": "Comparison of structures, not a synthesis procedure. Atom mapping is not implemented."
+  },
+  {
+    "id": "04",
+    "titleRu": "Полярность и липофильность",
+    "promptRu": "Сравните TPSA и Crippen logP. Объясните, почему это разные характеристики.",
+    "moleculeIds": [
+      "pubchem-1983",
+      "pubchem-3672"
+    ],
+    "metrics": [
+      "tpsa",
+      "logP"
+    ],
+    "calculatedAnswerData": {
+      "paracetamol": {
+        "tpsa": 49.33,
+        "logP": 1.351
+      },
+      "ibuprofen": {
+        "tpsa": 37.3,
+        "logP": 3.073
+      }
+    },
+    "reviewStatus": "draft_requires_chemistry_educator_review",
+    "answerProvenance": "RDKit 2026.03.6",
+    "notes": "Comparison of structures, not a synthesis procedure. Atom mapping is not implemented."
+  },
+  {
+    "id": "05",
+    "titleRu": "Разные типы атомов",
+    "promptRu": "Найдите Cl, F, S; сравните формулы, не выводя клиническую эффективность.",
+    "moleculeIds": [
+      "pubchem-3033",
+      "pubchem-3365",
+      "pubchem-2955"
+    ],
+    "metrics": [
+      "formula",
+      "molecularWeight",
+      "tpsa"
+    ],
+    "calculatedAnswerData": {
+      "diclofenac": {
+        "formula": "C14H11Cl2NO2",
+        "molecularWeight": 296.153,
+        "tpsa": 49.33
+      },
+      "fluconazole": {
+        "formula": "C13H12F2N6O",
+        "molecularWeight": 306.276,
+        "tpsa": 81.65
+      },
+      "dapsone": {
+        "formula": "C12H12N2O2S",
+        "molecularWeight": 248.307,
+        "tpsa": 86.18
+      }
+    },
+    "reviewStatus": "draft_requires_chemistry_educator_review",
+    "answerProvenance": "RDKit 2026.03.6",
+    "notes": "Comparison of structures, not a synthesis procedure. Atom mapping is not implemented."
+  },
+  {
+    "id": "06",
+    "titleRu": "Заданная и незаданная стереохимия",
+    "promptRu": "Посмотрите обозначения stereo: какие центры заданы, какие не заданы в исходной записи?",
+    "moleculeIds": [
+      "pubchem-156391",
+      "pubchem-2249"
+    ],
+    "metrics": [
+      "formula",
+      "molecularWeight"
+    ],
+    "calculatedAnswerData": {
+      "naproxen": {
+        "formula": "C14H14O3",
+        "molecularWeight": 230.263
+      },
+      "atenolol": {
+        "formula": "C14H22N2O3",
+        "molecularWeight": 266.341
+      }
+    },
+    "reviewStatus": "draft_requires_chemistry_educator_review",
+    "answerProvenance": "RDKit 2026.03.6",
+    "notes": "Comparison of structures, not a synthesis procedure. Atom mapping is not implemented."
+  },
+  {
+    "id": "07",
+    "titleRu": "Похожий каркас и дополнительная OH",
+    "promptRu": "Сопоставьте структуры и изменения HBD/TPSA; проверьте сохранение stereo при экспорте.",
+    "moleculeIds": [
+      "pubchem-6249",
+      "pubchem-33613"
+    ],
+    "metrics": [
+      "hBondDonors",
+      "tpsa",
+      "molecularWeight"
+    ],
+    "calculatedAnswerData": {
+      "ampicillin": {
+        "hBondDonors": 3,
+        "tpsa": 112.73,
+        "molecularWeight": 349.412
+      },
+      "amoxicillin": {
+        "hBondDonors": 4,
+        "tpsa": 132.96,
+        "molecularWeight": 365.411
+      }
+    },
+    "reviewStatus": "draft_requires_chemistry_educator_review",
+    "answerProvenance": "RDKit 2026.03.6",
+    "notes": "Comparison of structures, not a synthesis procedure. Atom mapping is not implemented."
+  },
+  {
+    "id": "08",
+    "titleRu": "Размер и сложность",
+    "promptRu": "Сравните число тяжёлых атомов, колец и вращаемых связей; измерьте время отображения.",
+    "moleculeIds": [
+      "pubchem-2244",
+      "pubchem-12560"
+    ],
+    "metrics": [
+      "heavyAtomCount",
+      "ringCount",
+      "rotatableBonds"
+    ],
+    "calculatedAnswerData": {
+      "aspirin": {
+        "heavyAtomCount": 13,
+        "ringCount": 1,
+        "rotatableBonds": 2
+      },
+      "erythromycin": {
+        "heavyAtomCount": 51,
+        "ringCount": 3,
+        "rotatableBonds": 7
+      }
+    },
+    "reviewStatus": "draft_requires_chemistry_educator_review",
+    "answerProvenance": "RDKit 2026.03.6",
+    "notes": "Comparison of structures, not a synthesis procedure. Atom mapping is not implemented."
+  }
+]

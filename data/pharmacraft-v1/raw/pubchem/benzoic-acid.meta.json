@@ -1,0 +1,5 @@
+{
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/benzoic%20acid/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+  "retrievedAt": "2026-10-08T15:06:41.132542+00:00",
+  "sha256": "cbea6c2fc7952082cec985bd979ad9e6586314eecfb17d3c24492d271f62dd84"
+}

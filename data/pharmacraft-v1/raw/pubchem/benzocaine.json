@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 2337,
+        "MolecularFormula": "C9H11NO2",
+        "MolecularWeight": "165.19",
+        "SMILES": "CCOC(=O)C1=CC=C(C=C1)N",
+        "ConnectivitySMILES": "CCOC(=O)C1=CC=C(C=C1)N",
+        "InChIKey": "BLFLLBZGZJTVJG-UHFFFAOYSA-N",
+        "IUPACName": "ethyl 4-aminobenzoate",
+        "XLogP": 1.9,
+        "TPSA": 52.3,
+        "Charge": 0,
+        "HBondDonorCount": 1,
+        "HBondAcceptorCount": 3,
+        "RotatableBondCount": 3,
+        "HeavyAtomCount": 12
+      }
+    ]
+  }
+}

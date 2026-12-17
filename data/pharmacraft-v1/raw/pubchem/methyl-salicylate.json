@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 4133,
+        "MolecularFormula": "C8H8O3",
+        "MolecularWeight": "152.15",
+        "SMILES": "COC(=O)C1=CC=CC=C1O",
+        "ConnectivitySMILES": "COC(=O)C1=CC=CC=C1O",
+        "InChIKey": "OSWPMRLSEDHDFF-UHFFFAOYSA-N",
+        "IUPACName": "methyl 2-hydroxybenzoate",
+        "XLogP": 2.3,
+        "TPSA": 46.5,
+        "Charge": 0,
+        "HBondDonorCount": 1,
+        "HBondAcceptorCount": 3,
+        "RotatableBondCount": 2,
+        "HeavyAtomCount": 11
+      }
+    ]
+  }
+}

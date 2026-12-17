@@ -1,0 +1,1672 @@
+[
+  {
+    "id": "pubchem-1983",
+    "name": "paracetamol",
+    "teachingGroup": "intro",
+    "pubchemCid": 1983,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/1983",
+    "sourceSmiles": "CC(=O)NC1=CC=C(C=C1)O",
+    "inchiKey": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 1983,
+      "MolecularFormula": "C8H9NO2",
+      "MolecularWeight": "151.16",
+      "SMILES": "CC(=O)NC1=CC=C(C=C1)O",
+      "ConnectivitySMILES": "CC(=O)NC1=CC=C(C=C1)O",
+      "InChIKey": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+      "IUPACName": "N-(4-hydroxyphenyl)acetamide",
+      "XLogP": 0.5,
+      "TPSA": 49.3,
+      "Charge": 0,
+      "HBondDonorCount": 2,
+      "HBondAcceptorCount": 2,
+      "RotatableBondCount": 1,
+      "HeavyAtomCount": 11
+    },
+    "calculated": {
+      "canonicalSmiles": "CC(=O)Nc1ccc(O)cc1",
+      "formula": "C8H9NO2",
+      "molecularWeight": 151.165,
+      "formalCharge": 0,
+      "hBondDonors": 2,
+      "hBondAcceptors": 2,
+      "logP": 1.351,
+      "tpsa": 49.33,
+      "rotatableBonds": 1,
+      "ringCount": 1,
+      "heavyAtomCount": 11
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/paracetamol/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:31.636402+00:00",
+      "sha256": "f6c1c38d46af7c0905a1a7ed974d8fec199b27fc29a15df9c0925a4f88b5be71"
+    }
+  },
+  {
+    "id": "pubchem-2244",
+    "name": "aspirin",
+    "teachingGroup": "intro",
+    "pubchemCid": 2244,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2244",
+    "sourceSmiles": "CC(=O)OC1=CC=CC=C1C(=O)O",
+    "inchiKey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 2244,
+      "MolecularFormula": "C9H8O4",
+      "MolecularWeight": "180.16",
+      "SMILES": "CC(=O)OC1=CC=CC=C1C(=O)O",
+      "ConnectivitySMILES": "CC(=O)OC1=CC=CC=C1C(=O)O",
+      "InChIKey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+      "IUPACName": "2-acetyloxybenzoic acid",
+      "XLogP": 1.2,
+      "TPSA": 63.6,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 4,
+      "RotatableBondCount": 3,
+      "HeavyAtomCount": 13
+    },
+    "calculated": {
+      "canonicalSmiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "formula": "C9H8O4",
+      "molecularWeight": 180.159,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 3,
+      "logP": 1.31,
+      "tpsa": 63.6,
+      "rotatableBonds": 2,
+      "ringCount": 1,
+      "heavyAtomCount": 13
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:33.287478+00:00",
+      "sha256": "cf53279fb974b7ef80897f72b3e9f7865ae62eac9e42e7b678f378cfbb58a163"
+    }
+  },
+  {
+    "id": "pubchem-3672",
+    "name": "ibuprofen",
+    "teachingGroup": "intro",
+    "pubchemCid": 3672,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/3672",
+    "sourceSmiles": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O",
+    "inchiKey": "HEFNNWSXXWATRW-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 3672,
+      "MolecularFormula": "C13H18O2",
+      "MolecularWeight": "206.28",
+      "SMILES": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O",
+      "ConnectivitySMILES": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O",
+      "InChIKey": "HEFNNWSXXWATRW-UHFFFAOYSA-N",
+      "IUPACName": "2-[4-(2-methylpropyl)phenyl]propanoic acid",
+      "XLogP": 3.5,
+      "TPSA": 37.3,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 2,
+      "RotatableBondCount": 4,
+      "HeavyAtomCount": 15
+    },
+    "calculated": {
+      "canonicalSmiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+      "formula": "C13H18O2",
+      "molecularWeight": 206.285,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 1,
+      "logP": 3.073,
+      "tpsa": 37.3,
+      "rotatableBonds": 4,
+      "ringCount": 1,
+      "heavyAtomCount": 15
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 10,
+        "assignment": "?"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ibuprofen/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:34.684413+00:00",
+      "sha256": "85ed850f53bec705255287aa01b68d6f6cec3cbc8b38bf84b25fc2deb2688b65"
+    }
+  },
+  {
+    "id": "pubchem-2519",
+    "name": "caffeine",
+    "teachingGroup": "intro",
+    "pubchemCid": 2519,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+    "sourceSmiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+    "inchiKey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 2519,
+      "MolecularFormula": "C8H10N4O2",
+      "MolecularWeight": "194.19",
+      "SMILES": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+      "ConnectivitySMILES": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+      "InChIKey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+      "IUPACName": "1,3,7-trimethylpurine-2,6-dione",
+      "XLogP": -0.1,
+      "TPSA": 58.4,
+      "Charge": 0,
+      "HBondDonorCount": 0,
+      "HBondAcceptorCount": 3,
+      "RotatableBondCount": 0,
+      "HeavyAtomCount": 14
+    },
+    "calculated": {
+      "canonicalSmiles": "Cn1c(=O)c2c(ncn2C)n(C)c1=O",
+      "formula": "C8H10N4O2",
+      "molecularWeight": 194.194,
+      "formalCharge": 0,
+      "hBondDonors": 0,
+      "hBondAcceptors": 3,
+      "logP": -1.029,
+      "tpsa": 61.82,
+      "rotatableBonds": 0,
+      "ringCount": 2,
+      "heavyAtomCount": 14
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/caffeine/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:36.554830+00:00",
+      "sha256": "6a685a2e73a20ef5f7a9fecbe6555556a7d1b4b8fe5110f5fa6baf0b47d280f1"
+    }
+  },
+  {
+    "id": "pubchem-936",
+    "name": "nicotinamide",
+    "teachingGroup": "intro",
+    "pubchemCid": 936,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/936",
+    "sourceSmiles": "C1=CC(=CN=C1)C(=O)N",
+    "inchiKey": "DFPAKSUCGFBDDF-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 936,
+      "MolecularFormula": "C6H6N2O",
+      "MolecularWeight": "122.12",
+      "SMILES": "C1=CC(=CN=C1)C(=O)N",
+      "ConnectivitySMILES": "C1=CC(=CN=C1)C(=O)N",
+      "InChIKey": "DFPAKSUCGFBDDF-UHFFFAOYSA-N",
+      "IUPACName": "pyridine-3-carboxamide",
+      "XLogP": -0.4,
+      "TPSA": 56,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 2,
+      "RotatableBondCount": 1,
+      "HeavyAtomCount": 9
+    },
+    "calculated": {
+      "canonicalSmiles": "NC(=O)c1cccnc1",
+      "formula": "C6H6N2O",
+      "molecularWeight": 122.127,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 2,
+      "logP": 0.18,
+      "tpsa": 55.98,
+      "rotatableBonds": 1,
+      "ringCount": 1,
+      "heavyAtomCount": 9
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/nicotinamide/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:38.395928+00:00",
+      "sha256": "ab202430eec6096b4d2bea1f2ebce14828a9b5221d16138a640b3cacd04010d8"
+    }
+  },
+  {
+    "id": "pubchem-338",
+    "name": "salicylic acid",
+    "teachingGroup": "acids-esters",
+    "pubchemCid": 338,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/338",
+    "sourceSmiles": "C1=CC=C(C(=C1)C(=O)O)O",
+    "inchiKey": "YGSDEFSMJLZEOE-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 338,
+      "MolecularFormula": "C7H6O3",
+      "MolecularWeight": "138.12",
+      "SMILES": "C1=CC=C(C(=C1)C(=O)O)O",
+      "ConnectivitySMILES": "C1=CC=C(C(=C1)C(=O)O)O",
+      "InChIKey": "YGSDEFSMJLZEOE-UHFFFAOYSA-N",
+      "IUPACName": "2-hydroxybenzoic acid",
+      "XLogP": 2.3,
+      "TPSA": 57.5,
+      "Charge": 0,
+      "HBondDonorCount": 2,
+      "HBondAcceptorCount": 3,
+      "RotatableBondCount": 1,
+      "HeavyAtomCount": 10
+    },
+    "calculated": {
+      "canonicalSmiles": "O=C(O)c1ccccc1O",
+      "formula": "C7H6O3",
+      "molecularWeight": 138.122,
+      "formalCharge": 0,
+      "hBondDonors": 2,
+      "hBondAcceptors": 2,
+      "logP": 1.09,
+      "tpsa": 57.53,
+      "rotatableBonds": 1,
+      "ringCount": 1,
+      "heavyAtomCount": 10
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/salicylic%20acid/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:39.718772+00:00",
+      "sha256": "b86b36f1cbd56530172f18b86ab909ffc98bcc5c7e8264b107e083fbc67673b5"
+    }
+  },
+  {
+    "id": "pubchem-243",
+    "name": "benzoic acid",
+    "teachingGroup": "acids-esters",
+    "pubchemCid": 243,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/243",
+    "sourceSmiles": "C1=CC=C(C=C1)C(=O)O",
+    "inchiKey": "WPYMKLBDIGXBTP-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 243,
+      "MolecularFormula": "C7H6O2",
+      "MolecularWeight": "122.12",
+      "SMILES": "C1=CC=C(C=C1)C(=O)O",
+      "ConnectivitySMILES": "C1=CC=C(C=C1)C(=O)O",
+      "InChIKey": "WPYMKLBDIGXBTP-UHFFFAOYSA-N",
+      "IUPACName": "benzoic acid",
+      "XLogP": 1.9,
+      "TPSA": 37.3,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 2,
+      "RotatableBondCount": 1,
+      "HeavyAtomCount": 9
+    },
+    "calculated": {
+      "canonicalSmiles": "O=C(O)c1ccccc1",
+      "formula": "C7H6O2",
+      "molecularWeight": 122.123,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 1,
+      "logP": 1.385,
+      "tpsa": 37.3,
+      "rotatableBonds": 1,
+      "ringCount": 1,
+      "heavyAtomCount": 9
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/benzoic%20acid/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:41.132542+00:00",
+      "sha256": "cbea6c2fc7952082cec985bd979ad9e6586314eecfb17d3c24492d271f62dd84"
+    }
+  },
+  {
+    "id": "pubchem-156391",
+    "name": "naproxen",
+    "teachingGroup": "acids-esters",
+    "pubchemCid": 156391,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/156391",
+    "sourceSmiles": "C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O",
+    "inchiKey": "CMWTZPSULFXXJA-VIFPVBQESA-N",
+    "reference": {
+      "CID": 156391,
+      "MolecularFormula": "C14H14O3",
+      "MolecularWeight": "230.26",
+      "SMILES": "C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O",
+      "ConnectivitySMILES": "CC(C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O",
+      "InChIKey": "CMWTZPSULFXXJA-VIFPVBQESA-N",
+      "IUPACName": "(2S)-2-(6-methoxynaphthalen-2-yl)propanoic acid",
+      "XLogP": 3.3,
+      "TPSA": 46.5,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 3,
+      "RotatableBondCount": 3,
+      "HeavyAtomCount": 17
+    },
+    "calculated": {
+      "canonicalSmiles": "COc1ccc2cc([C@H](C)C(=O)O)ccc2c1",
+      "formula": "C14H14O3",
+      "molecularWeight": 230.263,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 2,
+      "logP": 3.037,
+      "tpsa": 46.53,
+      "rotatableBonds": 3,
+      "ringCount": 2,
+      "heavyAtomCount": 17
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 1,
+        "assignment": "S"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/naproxen/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:42.774734+00:00",
+      "sha256": "0ee9ed05be7bb6bc734be1869b199c99e2b39b10a130f12e7c707a8f86774164"
+    }
+  },
+  {
+    "id": "pubchem-3825",
+    "name": "ketoprofen",
+    "teachingGroup": "acids-esters",
+    "pubchemCid": 3825,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/3825",
+    "sourceSmiles": "CC(C1=CC(=CC=C1)C(=O)C2=CC=CC=C2)C(=O)O",
+    "inchiKey": "DKYWVDODHFEZIM-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 3825,
+      "MolecularFormula": "C16H14O3",
+      "MolecularWeight": "254.28",
+      "SMILES": "CC(C1=CC(=CC=C1)C(=O)C2=CC=CC=C2)C(=O)O",
+      "ConnectivitySMILES": "CC(C1=CC(=CC=C1)C(=O)C2=CC=CC=C2)C(=O)O",
+      "InChIKey": "DKYWVDODHFEZIM-UHFFFAOYSA-N",
+      "IUPACName": "2-(3-benzoylphenyl)propanoic acid",
+      "XLogP": 3.1,
+      "TPSA": 54.4,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 3,
+      "RotatableBondCount": 4,
+      "HeavyAtomCount": 19
+    },
+    "calculated": {
+      "canonicalSmiles": "CC(C(=O)O)c1cccc(C(=O)c2ccccc2)c1",
+      "formula": "C16H14O3",
+      "molecularWeight": 254.285,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 2,
+      "logP": 3.106,
+      "tpsa": 54.37,
+      "rotatableBonds": 4,
+      "ringCount": 2,
+      "heavyAtomCount": 19
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 1,
+        "assignment": "?"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ketoprofen/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:44.462709+00:00",
+      "sha256": "577dbbb6698761a623886eb60e540b293de2dc0ba0cc6d01c0d3af9a41100b25"
+    }
+  },
+  {
+    "id": "pubchem-4133",
+    "name": "methyl salicylate",
+    "teachingGroup": "acids-esters",
+    "pubchemCid": 4133,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/4133",
+    "sourceSmiles": "COC(=O)C1=CC=CC=C1O",
+    "inchiKey": "OSWPMRLSEDHDFF-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 4133,
+      "MolecularFormula": "C8H8O3",
+      "MolecularWeight": "152.15",
+      "SMILES": "COC(=O)C1=CC=CC=C1O",
+      "ConnectivitySMILES": "COC(=O)C1=CC=CC=C1O",
+      "InChIKey": "OSWPMRLSEDHDFF-UHFFFAOYSA-N",
+      "IUPACName": "methyl 2-hydroxybenzoate",
+      "XLogP": 2.3,
+      "TPSA": 46.5,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 3,
+      "RotatableBondCount": 2,
+      "HeavyAtomCount": 11
+    },
+    "calculated": {
+      "canonicalSmiles": "COC(=O)c1ccccc1O",
+      "formula": "C8H8O3",
+      "molecularWeight": 152.149,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 3,
+      "logP": 1.179,
+      "tpsa": 46.53,
+      "rotatableBonds": 1,
+      "ringCount": 1,
+      "heavyAtomCount": 11
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/methyl%20salicylate/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:46.039292+00:00",
+      "sha256": "f9d81a2d5c80892bbe728bff88c80f7f32a1a6ffa98eef0eaab541256e1d49d0"
+    }
+  },
+  {
+    "id": "pubchem-3676",
+    "name": "lidocaine",
+    "teachingGroup": "nitrogen-heterocycles",
+    "pubchemCid": 3676,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/3676",
+    "sourceSmiles": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+    "inchiKey": "NNJVILVZKWQKPM-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 3676,
+      "MolecularFormula": "C14H22N2O",
+      "MolecularWeight": "234.34",
+      "SMILES": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+      "ConnectivitySMILES": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+      "InChIKey": "NNJVILVZKWQKPM-UHFFFAOYSA-N",
+      "IUPACName": "2-(diethylamino)-N-(2,6-dimethylphenyl)acetamide",
+      "XLogP": 2.3,
+      "TPSA": 32.3,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 2,
+      "RotatableBondCount": 5,
+      "HeavyAtomCount": 17
+    },
+    "calculated": {
+      "canonicalSmiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "formula": "C14H22N2O",
+      "molecularWeight": 234.343,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 2,
+      "logP": 2.584,
+      "tpsa": 32.34,
+      "rotatableBonds": 5,
+      "ringCount": 1,
+      "heavyAtomCount": 17
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/lidocaine/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:47.371886+00:00",
+      "sha256": "bd2413d479f3e205c9c0d3cf39b669fe95702d7c1855de35387f9b62f15515fa"
+    }
+  },
+  {
+    "id": "pubchem-2337",
+    "name": "benzocaine",
+    "teachingGroup": "nitrogen-heterocycles",
+    "pubchemCid": 2337,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2337",
+    "sourceSmiles": "CCOC(=O)C1=CC=C(C=C1)N",
+    "inchiKey": "BLFLLBZGZJTVJG-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 2337,
+      "MolecularFormula": "C9H11NO2",
+      "MolecularWeight": "165.19",
+      "SMILES": "CCOC(=O)C1=CC=C(C=C1)N",
+      "ConnectivitySMILES": "CCOC(=O)C1=CC=C(C=C1)N",
+      "InChIKey": "BLFLLBZGZJTVJG-UHFFFAOYSA-N",
+      "IUPACName": "ethyl 4-aminobenzoate",
+      "XLogP": 1.9,
+      "TPSA": 52.3,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 3,
+      "RotatableBondCount": 3,
+      "HeavyAtomCount": 12
+    },
+    "calculated": {
+      "canonicalSmiles": "CCOC(=O)c1ccc(N)cc1",
+      "formula": "C9H11NO2",
+      "molecularWeight": 165.192,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 3,
+      "logP": 1.446,
+      "tpsa": 52.32,
+      "rotatableBonds": 2,
+      "ringCount": 1,
+      "heavyAtomCount": 12
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/benzocaine/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:48.929040+00:00",
+      "sha256": "b2da86f8edefe83997661ec5f40d38a3dacb9add5e7de9d6a3182d61ab2e0cd8"
+    }
+  },
+  {
+    "id": "pubchem-2153",
+    "name": "theophylline",
+    "teachingGroup": "nitrogen-heterocycles",
+    "pubchemCid": 2153,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2153",
+    "sourceSmiles": "CN1C2=C(C(=O)N(C1=O)C)NC=N2",
+    "inchiKey": "ZFXYFBGIUFBOJW-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 2153,
+      "MolecularFormula": "C7H8N4O2",
+      "MolecularWeight": "180.16",
+      "SMILES": "CN1C2=C(C(=O)N(C1=O)C)NC=N2",
+      "ConnectivitySMILES": "CN1C2=C(C(=O)N(C1=O)C)NC=N2",
+      "InChIKey": "ZFXYFBGIUFBOJW-UHFFFAOYSA-N",
+      "IUPACName": "1,3-dimethyl-7H-purine-2,6-dione",
+      "XLogP": 0,
+      "TPSA": 69.3,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 3,
+      "RotatableBondCount": 0,
+      "HeavyAtomCount": 13
+    },
+    "calculated": {
+      "canonicalSmiles": "Cn1c(=O)c2[nH]cnc2n(C)c1=O",
+      "formula": "C7H8N4O2",
+      "molecularWeight": 180.167,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 3,
+      "logP": -1.04,
+      "tpsa": 72.68,
+      "rotatableBonds": 0,
+      "ringCount": 2,
+      "heavyAtomCount": 13
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/theophylline/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:50.363081+00:00",
+      "sha256": "d2d345d742208906235a26cfe475762e46dbc15c686ec283c337c9604059a945"
+    }
+  },
+  {
+    "id": "pubchem-4173",
+    "name": "metronidazole",
+    "teachingGroup": "nitrogen-heterocycles",
+    "pubchemCid": 4173,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/4173",
+    "sourceSmiles": "CC1=NC=C(N1CCO)[N+](=O)[O-]",
+    "inchiKey": "VAOCPAMSLUNLGC-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 4173,
+      "MolecularFormula": "C6H9N3O3",
+      "MolecularWeight": "171.15",
+      "SMILES": "CC1=NC=C(N1CCO)[N+](=O)[O-]",
+      "ConnectivitySMILES": "CC1=NC=C(N1CCO)[N+](=O)[O-]",
+      "InChIKey": "VAOCPAMSLUNLGC-UHFFFAOYSA-N",
+      "IUPACName": "2-(2-methyl-5-nitroimidazol-1-yl)ethanol",
+      "XLogP": 0,
+      "TPSA": 83.9,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 4,
+      "RotatableBondCount": 2,
+      "HeavyAtomCount": 12
+    },
+    "calculated": {
+      "canonicalSmiles": "Cc1ncc([N+](=O)[O-])n1CCO",
+      "formula": "C6H9N3O3",
+      "molecularWeight": 171.156,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 4,
+      "logP": 0.092,
+      "tpsa": 81.19,
+      "rotatableBonds": 3,
+      "ringCount": 1,
+      "heavyAtomCount": 12
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/metronidazole/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:51.803750+00:00",
+      "sha256": "73e94efefe11261529fbd03fce031ec223ab5d7a58fdb3094119d717b141ebec"
+    }
+  },
+  {
+    "id": "pubchem-3767",
+    "name": "isoniazid",
+    "teachingGroup": "nitrogen-heterocycles",
+    "pubchemCid": 3767,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/3767",
+    "sourceSmiles": "C1=CN=CC=C1C(=O)NN",
+    "inchiKey": "QRXWMOHMRWLFEY-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 3767,
+      "MolecularFormula": "C6H7N3O",
+      "MolecularWeight": "137.14",
+      "SMILES": "C1=CN=CC=C1C(=O)NN",
+      "ConnectivitySMILES": "C1=CN=CC=C1C(=O)NN",
+      "InChIKey": "QRXWMOHMRWLFEY-UHFFFAOYSA-N",
+      "IUPACName": "pyridine-4-carbohydrazide",
+      "XLogP": -0.7,
+      "TPSA": 68,
+      "Charge": 0,
+      "HBondDonorCount": 2,
+      "HBondAcceptorCount": 3,
+      "RotatableBondCount": 1,
+      "HeavyAtomCount": 10
+    },
+    "calculated": {
+      "canonicalSmiles": "NNC(=O)c1ccncc1",
+      "formula": "C6H7N3O",
+      "molecularWeight": 137.142,
+      "formalCharge": 0,
+      "hBondDonors": 2,
+      "hBondAcceptors": 3,
+      "logP": -0.315,
+      "tpsa": 68.01,
+      "rotatableBonds": 1,
+      "ringCount": 1,
+      "heavyAtomCount": 10
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/isoniazid/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:53.331861+00:00",
+      "sha256": "da91b32cfb4b0569633a12b2c6f2ab673a2bcb8ad47ab3405214bb2cd46a37f1"
+    }
+  },
+  {
+    "id": "pubchem-3033",
+    "name": "diclofenac",
+    "teachingGroup": "halogens-sulfur",
+    "pubchemCid": 3033,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/3033",
+    "sourceSmiles": "C1=CC=C(C(=C1)CC(=O)O)NC2=C(C=CC=C2Cl)Cl",
+    "inchiKey": "DCOPUUMXTXDBNB-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 3033,
+      "MolecularFormula": "C14H11Cl2NO2",
+      "MolecularWeight": "296.1",
+      "SMILES": "C1=CC=C(C(=C1)CC(=O)O)NC2=C(C=CC=C2Cl)Cl",
+      "ConnectivitySMILES": "C1=CC=C(C(=C1)CC(=O)O)NC2=C(C=CC=C2Cl)Cl",
+      "InChIKey": "DCOPUUMXTXDBNB-UHFFFAOYSA-N",
+      "IUPACName": "2-[2-(2,6-dichloroanilino)phenyl]acetic acid",
+      "XLogP": 4.4,
+      "TPSA": 49.3,
+      "Charge": 0,
+      "HBondDonorCount": 2,
+      "HBondAcceptorCount": 3,
+      "RotatableBondCount": 4,
+      "HeavyAtomCount": 19
+    },
+    "calculated": {
+      "canonicalSmiles": "O=C(O)Cc1ccccc1Nc1c(Cl)cccc1Cl",
+      "formula": "C14H11Cl2NO2",
+      "molecularWeight": 296.153,
+      "formalCharge": 0,
+      "hBondDonors": 2,
+      "hBondAcceptors": 2,
+      "logP": 4.364,
+      "tpsa": 49.33,
+      "rotatableBonds": 4,
+      "ringCount": 2,
+      "heavyAtomCount": 19
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/diclofenac/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:55.005010+00:00",
+      "sha256": "ee906b4f21f291e50364f5d29a31da90a4c7538639bb6646a4ae2adb84a392ce"
+    }
+  },
+  {
+    "id": "pubchem-3365",
+    "name": "fluconazole",
+    "teachingGroup": "halogens-sulfur",
+    "pubchemCid": 3365,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/3365",
+    "sourceSmiles": "C1=CC(=C(C=C1F)F)C(CN2C=NC=N2)(CN3C=NC=N3)O",
+    "inchiKey": "RFHAOTPXVQNOHP-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 3365,
+      "MolecularFormula": "C13H12F2N6O",
+      "MolecularWeight": "306.27",
+      "SMILES": "C1=CC(=C(C=C1F)F)C(CN2C=NC=N2)(CN3C=NC=N3)O",
+      "ConnectivitySMILES": "C1=CC(=C(C=C1F)F)C(CN2C=NC=N2)(CN3C=NC=N3)O",
+      "InChIKey": "RFHAOTPXVQNOHP-UHFFFAOYSA-N",
+      "IUPACName": "2-(2,4-difluorophenyl)-1,3-bis(1,2,4-triazol-1-yl)propan-2-ol",
+      "XLogP": 0.4,
+      "TPSA": 81.7,
+      "Charge": 0,
+      "HBondDonorCount": 1,
+      "HBondAcceptorCount": 7,
+      "RotatableBondCount": 5,
+      "HeavyAtomCount": 22
+    },
+    "calculated": {
+      "canonicalSmiles": "OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F",
+      "formula": "C13H12F2N6O",
+      "molecularWeight": 306.276,
+      "formalCharge": 0,
+      "hBondDonors": 1,
+      "hBondAcceptors": 5,
+      "logP": 0.736,
+      "tpsa": 81.65,
+      "rotatableBonds": 5,
+      "ringCount": 3,
+      "heavyAtomCount": 22
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/fluconazole/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:56.569269+00:00",
+      "sha256": "bfc6deb4dc780fcf631f9de996f5539f68157397a424134dfa85be0f7a5638c8"
+    }
+  },
+  {
+    "id": "pubchem-5959",
+    "name": "chloramphenicol",
+    "teachingGroup": "halogens-sulfur",
+    "pubchemCid": 5959,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/5959",
+    "sourceSmiles": "C1=CC(=CC=C1[C@H]([C@@H](CO)NC(=O)C(Cl)Cl)O)[N+](=O)[O-]",
+    "inchiKey": "WIIZWVCIJKGZOK-RKDXNWHRSA-N",
+    "reference": {
+      "CID": 5959,
+      "MolecularFormula": "C11H12Cl2N2O5",
+      "MolecularWeight": "323.13",
+      "SMILES": "C1=CC(=CC=C1[C@H]([C@@H](CO)NC(=O)C(Cl)Cl)O)[N+](=O)[O-]",
+      "ConnectivitySMILES": "C1=CC(=CC=C1C(C(CO)NC(=O)C(Cl)Cl)O)[N+](=O)[O-]",
+      "InChIKey": "WIIZWVCIJKGZOK-RKDXNWHRSA-N",
+      "IUPACName": "2,2-dichloro-N-[(1R,2R)-1,3-dihydroxy-1-(4-nitrophenyl)propan-2-yl]acetamide",
+      "XLogP": 1.1,
+      "TPSA": 115,
+      "Charge": 0,
+      "HBondDonorCount": 3,
+      "HBondAcceptorCount": 5,
+      "RotatableBondCount": 5,
+      "HeavyAtomCount": 20
+    },
+    "calculated": {
+      "canonicalSmiles": "O=C(N[C@H](CO)[C@H](O)c1ccc([N+](=O)[O-])cc1)C(Cl)Cl",
+      "formula": "C11H12Cl2N2O5",
+      "molecularWeight": 323.132,
+      "formalCharge": 0,
+      "hBondDonors": 3,
+      "hBondAcceptors": 5,
+      "logP": 0.909,
+      "tpsa": 112.7,
+      "rotatableBonds": 6,
+      "ringCount": 1,
+      "heavyAtomCount": 20
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 6,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 7,
+        "assignment": "R"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/chloramphenicol/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:58.173254+00:00",
+      "sha256": "530260969de0698df975ae9b9ab39405945eb51826d511ec48e84a1b624862e4"
+    }
+  },
+  {
+    "id": "pubchem-5329",
+    "name": "sulfamethoxazole",
+    "teachingGroup": "halogens-sulfur",
+    "pubchemCid": 5329,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/5329",
+    "sourceSmiles": "CC1=CC(=NO1)NS(=O)(=O)C2=CC=C(C=C2)N",
+    "inchiKey": "JLKIGFTWXXRPMT-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 5329,
+      "MolecularFormula": "C10H11N3O3S",
+      "MolecularWeight": "253.28",
+      "SMILES": "CC1=CC(=NO1)NS(=O)(=O)C2=CC=C(C=C2)N",
+      "ConnectivitySMILES": "CC1=CC(=NO1)NS(=O)(=O)C2=CC=C(C=C2)N",
+      "InChIKey": "JLKIGFTWXXRPMT-UHFFFAOYSA-N",
+      "IUPACName": "4-amino-N-(5-methyl-1,2-oxazol-3-yl)benzenesulfonamide",
+      "XLogP": 0.9,
+      "TPSA": 107,
+      "Charge": 0,
+      "HBondDonorCount": 2,
+      "HBondAcceptorCount": 6,
+      "RotatableBondCount": 3,
+      "HeavyAtomCount": 17
+    },
+    "calculated": {
+      "canonicalSmiles": "Cc1cc(NS(=O)(=O)c2ccc(N)cc2)no1",
+      "formula": "C10H11N3O3S",
+      "molecularWeight": 253.283,
+      "formalCharge": 0,
+      "hBondDonors": 2,
+      "hBondAcceptors": 5,
+      "logP": 1.366,
+      "tpsa": 98.22,
+      "rotatableBonds": 3,
+      "ringCount": 2,
+      "heavyAtomCount": 17
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/sulfamethoxazole/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:06:59.756179+00:00",
+      "sha256": "32ae0a152436a129c860f75b8afc6632285892f05b80cda4deec2c9ca0af4b68"
+    }
+  },
+  {
+    "id": "pubchem-2955",
+    "name": "dapsone",
+    "teachingGroup": "halogens-sulfur",
+    "pubchemCid": 2955,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2955",
+    "sourceSmiles": "C1=CC(=CC=C1N)S(=O)(=O)C2=CC=C(C=C2)N",
+    "inchiKey": "MQJKPEGWNLWLTK-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 2955,
+      "MolecularFormula": "C12H12N2O2S",
+      "MolecularWeight": "248.30",
+      "SMILES": "C1=CC(=CC=C1N)S(=O)(=O)C2=CC=C(C=C2)N",
+      "ConnectivitySMILES": "C1=CC(=CC=C1N)S(=O)(=O)C2=CC=C(C=C2)N",
+      "InChIKey": "MQJKPEGWNLWLTK-UHFFFAOYSA-N",
+      "IUPACName": "4-(4-aminophenyl)sulfonylaniline",
+      "XLogP": 1,
+      "TPSA": 94.6,
+      "Charge": 0,
+      "HBondDonorCount": 2,
+      "HBondAcceptorCount": 4,
+      "RotatableBondCount": 2,
+      "HeavyAtomCount": 17
+    },
+    "calculated": {
+      "canonicalSmiles": "Nc1ccc(S(=O)(=O)c2ccc(N)cc2)cc1",
+      "formula": "C12H12N2O2S",
+      "molecularWeight": 248.307,
+      "formalCharge": 0,
+      "hBondDonors": 2,
+      "hBondAcceptors": 4,
+      "logP": 1.684,
+      "tpsa": 86.18,
+      "rotatableBonds": 2,
+      "ringCount": 2,
+      "heavyAtomCount": 17
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dapsone/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:01.310473+00:00",
+      "sha256": "4f882076147023e3d412e2ed966c759ea39682c83b355c98b0070f3305fb8aad"
+    }
+  },
+  {
+    "id": "pubchem-6047",
+    "name": "levodopa",
+    "teachingGroup": "stereochemistry",
+    "pubchemCid": 6047,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/6047",
+    "sourceSmiles": "C1=CC(=C(C=C1C[C@@H](C(=O)O)N)O)O",
+    "inchiKey": "WTDRDQBEARUVNC-LURJTMIESA-N",
+    "reference": {
+      "CID": 6047,
+      "MolecularFormula": "C9H11NO4",
+      "MolecularWeight": "197.19",
+      "SMILES": "C1=CC(=C(C=C1C[C@@H](C(=O)O)N)O)O",
+      "ConnectivitySMILES": "C1=CC(=C(C=C1CC(C(=O)O)N)O)O",
+      "InChIKey": "WTDRDQBEARUVNC-LURJTMIESA-N",
+      "IUPACName": "(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid",
+      "XLogP": -2.7,
+      "TPSA": 104,
+      "Charge": 0,
+      "HBondDonorCount": 4,
+      "HBondAcceptorCount": 5,
+      "RotatableBondCount": 3,
+      "HeavyAtomCount": 14
+    },
+    "calculated": {
+      "canonicalSmiles": "N[C@@H](Cc1ccc(O)c(O)c1)C(=O)O",
+      "formula": "C9H11NO4",
+      "molecularWeight": 197.19,
+      "formalCharge": 0,
+      "hBondDonors": 4,
+      "hBondAcceptors": 4,
+      "logP": 0.052,
+      "tpsa": 103.78,
+      "rotatableBonds": 3,
+      "ringCount": 1,
+      "heavyAtomCount": 14
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 7,
+        "assignment": "S"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/levodopa/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:02.749767+00:00",
+      "sha256": "3c9f17734c3654a6ebf2dd8895a937114b307fec58b5de669f147c9f41b4c7eb"
+    }
+  },
+  {
+    "id": "pubchem-54670067",
+    "name": "ascorbic acid",
+    "teachingGroup": "stereochemistry",
+    "pubchemCid": 54670067,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/54670067",
+    "sourceSmiles": "C([C@@H]([C@@H]1C(=C(C(=O)O1)O)O)O)O",
+    "inchiKey": "CIWBSHSKHKDKBQ-JLAZNSOCSA-N",
+    "reference": {
+      "CID": 54670067,
+      "MolecularFormula": "C6H8O6",
+      "MolecularWeight": "176.12",
+      "SMILES": "C([C@@H]([C@@H]1C(=C(C(=O)O1)O)O)O)O",
+      "ConnectivitySMILES": "C(C(C1C(=C(C(=O)O1)O)O)O)O",
+      "InChIKey": "CIWBSHSKHKDKBQ-JLAZNSOCSA-N",
+      "IUPACName": "(2R)-2-[(1S)-1,2-dihydroxyethyl]-3,4-dihydroxy-2H-furan-5-one",
+      "XLogP": -1.6,
+      "TPSA": 107,
+      "Charge": 0,
+      "HBondDonorCount": 4,
+      "HBondAcceptorCount": 6,
+      "RotatableBondCount": 2,
+      "HeavyAtomCount": 12
+    },
+    "calculated": {
+      "canonicalSmiles": "O=C1O[C@H]([C@@H](O)CO)C(O)=C1O",
+      "formula": "C6H8O6",
+      "molecularWeight": 176.124,
+      "formalCharge": 0,
+      "hBondDonors": 4,
+      "hBondAcceptors": 6,
+      "logP": -1.407,
+      "tpsa": 107.22,
+      "rotatableBonds": 2,
+      "ringCount": 1,
+      "heavyAtomCount": 12
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 1,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 2,
+        "assignment": "R"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ascorbic%20acid/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:04.116994+00:00",
+      "sha256": "9bd1e55a024c78a6926f783cc774cc3699ddb1951dbfb7309b4b57ff0f931d2f"
+    }
+  },
+  {
+    "id": "pubchem-33613",
+    "name": "amoxicillin",
+    "teachingGroup": "stereochemistry",
+    "pubchemCid": 33613,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/33613",
+    "sourceSmiles": "CC1([C@@H](N2[C@H](S1)[C@@H](C2=O)NC(=O)[C@@H](C3=CC=C(C=C3)O)N)C(=O)O)C",
+    "inchiKey": "LSQZJLSUYDQPKJ-NJBDSQKTSA-N",
+    "reference": {
+      "CID": 33613,
+      "MolecularFormula": "C16H19N3O5S",
+      "MolecularWeight": "365.4",
+      "SMILES": "CC1([C@@H](N2[C@H](S1)[C@@H](C2=O)NC(=O)[C@@H](C3=CC=C(C=C3)O)N)C(=O)O)C",
+      "ConnectivitySMILES": "CC1(C(N2C(S1)C(C2=O)NC(=O)C(C3=CC=C(C=C3)O)N)C(=O)O)C",
+      "InChIKey": "LSQZJLSUYDQPKJ-NJBDSQKTSA-N",
+      "IUPACName": "(2S,5R,6R)-6-[[(2R)-2-amino-2-(4-hydroxyphenyl)acetyl]amino]-3,3-dimethyl-7-oxo-4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid",
+      "XLogP": -2,
+      "TPSA": 158,
+      "Charge": 0,
+      "HBondDonorCount": 4,
+      "HBondAcceptorCount": 7,
+      "RotatableBondCount": 4,
+      "HeavyAtomCount": 25
+    },
+    "calculated": {
+      "canonicalSmiles": "CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccc(O)cc3)C(=O)N2[C@H]1C(=O)O",
+      "formula": "C16H19N3O5S",
+      "molecularWeight": 365.411,
+      "formalCharge": 0,
+      "hBondDonors": 4,
+      "hBondAcceptors": 6,
+      "logP": 0.024,
+      "tpsa": 132.96,
+      "rotatableBonds": 4,
+      "ringCount": 3,
+      "heavyAtomCount": 25
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 2,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 4,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 6,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 12,
+        "assignment": "R"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/amoxicillin/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:05.857712+00:00",
+      "sha256": "f4d57f20bbf95c1879448a57087827f7e8d3ae1b94b793f2fb49ba4094d57b52"
+    }
+  },
+  {
+    "id": "pubchem-6249",
+    "name": "ampicillin",
+    "teachingGroup": "stereochemistry",
+    "pubchemCid": 6249,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/6249",
+    "sourceSmiles": "CC1([C@@H](N2[C@H](S1)[C@@H](C2=O)NC(=O)[C@@H](C3=CC=CC=C3)N)C(=O)O)C",
+    "inchiKey": "AVKUERGKIZMTKX-NJBDSQKTSA-N",
+    "reference": {
+      "CID": 6249,
+      "MolecularFormula": "C16H19N3O4S",
+      "MolecularWeight": "349.4",
+      "SMILES": "CC1([C@@H](N2[C@H](S1)[C@@H](C2=O)NC(=O)[C@@H](C3=CC=CC=C3)N)C(=O)O)C",
+      "ConnectivitySMILES": "CC1(C(N2C(S1)C(C2=O)NC(=O)C(C3=CC=CC=C3)N)C(=O)O)C",
+      "InChIKey": "AVKUERGKIZMTKX-NJBDSQKTSA-N",
+      "IUPACName": "(2S,5R,6R)-6-[[(2R)-2-amino-2-phenylacetyl]amino]-3,3-dimethyl-7-oxo-4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid",
+      "XLogP": -1.1,
+      "TPSA": 138,
+      "Charge": 0,
+      "HBondDonorCount": 3,
+      "HBondAcceptorCount": 6,
+      "RotatableBondCount": 4,
+      "HeavyAtomCount": 24
+    },
+    "calculated": {
+      "canonicalSmiles": "CC1(C)S[C@@H]2[C@H](NC(=O)[C@H](N)c3ccccc3)C(=O)N2[C@H]1C(=O)O",
+      "formula": "C16H19N3O4S",
+      "molecularWeight": 349.412,
+      "formalCharge": 0,
+      "hBondDonors": 3,
+      "hBondAcceptors": 5,
+      "logP": 0.318,
+      "tpsa": 112.73,
+      "rotatableBonds": 4,
+      "ringCount": 3,
+      "heavyAtomCount": 24
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 2,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 4,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 6,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 12,
+        "assignment": "R"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ampicillin/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:07.567183+00:00",
+      "sha256": "7e6e58ebb9af36d9df128b26614dd6c04ade4d1fcfea496e1d6f0f0324a46049"
+    }
+  },
+  {
+    "id": "pubchem-2249",
+    "name": "atenolol",
+    "teachingGroup": "stereochemistry",
+    "pubchemCid": 2249,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/2249",
+    "sourceSmiles": "CC(C)NCC(COC1=CC=C(C=C1)CC(=O)N)O",
+    "inchiKey": "METKIMKYRPQLGS-UHFFFAOYSA-N",
+    "reference": {
+      "CID": 2249,
+      "MolecularFormula": "C14H22N2O3",
+      "MolecularWeight": "266.34",
+      "SMILES": "CC(C)NCC(COC1=CC=C(C=C1)CC(=O)N)O",
+      "ConnectivitySMILES": "CC(C)NCC(COC1=CC=C(C=C1)CC(=O)N)O",
+      "InChIKey": "METKIMKYRPQLGS-UHFFFAOYSA-N",
+      "IUPACName": "2-[4-[2-hydroxy-3-(propan-2-ylamino)propoxy]phenyl]acetamide",
+      "XLogP": 0.2,
+      "TPSA": 84.6,
+      "Charge": 0,
+      "HBondDonorCount": 3,
+      "HBondAcceptorCount": 4,
+      "RotatableBondCount": 8,
+      "HeavyAtomCount": 19
+    },
+    "calculated": {
+      "canonicalSmiles": "CC(C)NCC(O)COc1ccc(CC(N)=O)cc1",
+      "formula": "C14H22N2O3",
+      "molecularWeight": 266.341,
+      "formalCharge": 0,
+      "hBondDonors": 3,
+      "hBondAcceptors": 4,
+      "logP": 0.452,
+      "tpsa": 84.58,
+      "rotatableBonds": 8,
+      "ringCount": 1,
+      "heavyAtomCount": 19
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 5,
+        "assignment": "?"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/atenolol/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:10.772321+00:00",
+      "sha256": "5a80d0069e673d11d89cd531380dce81f2c9d5d2974c93fd5740ba7275b0936f"
+    }
+  },
+  {
+    "id": "pubchem-5754",
+    "name": "hydrocortisone",
+    "teachingGroup": "complexity",
+    "pubchemCid": 5754,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/5754",
+    "sourceSmiles": "C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2[C@H](C[C@]4([C@H]3CC[C@@]4(C(=O)CO)O)C)O",
+    "inchiKey": "JYGXADMDTFJGBT-VWUMJDOOSA-N",
+    "reference": {
+      "CID": 5754,
+      "MolecularFormula": "C21H30O5",
+      "MolecularWeight": "362.5",
+      "SMILES": "C[C@]12CCC(=O)C=C1CC[C@@H]3[C@@H]2[C@H](C[C@]4([C@H]3CC[C@@]4(C(=O)CO)O)C)O",
+      "ConnectivitySMILES": "CC12CCC(=O)C=C1CCC3C2C(CC4(C3CCC4(C(=O)CO)O)C)O",
+      "InChIKey": "JYGXADMDTFJGBT-VWUMJDOOSA-N",
+      "IUPACName": "(8S,9S,10R,11S,13S,14S,17R)-11,17-dihydroxy-17-(2-hydroxyacetyl)-10,13-dimethyl-2,6,7,8,9,11,12,14,15,16-decahydro-1H-cyclopenta[a]phenanthren-3-one",
+      "XLogP": 1.6,
+      "TPSA": 94.8,
+      "Charge": 0,
+      "HBondDonorCount": 3,
+      "HBondAcceptorCount": 5,
+      "RotatableBondCount": 2,
+      "HeavyAtomCount": 26
+    },
+    "calculated": {
+      "canonicalSmiles": "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO",
+      "formula": "C21H30O5",
+      "molecularWeight": 362.466,
+      "formalCharge": 0,
+      "hBondDonors": 3,
+      "hBondAcceptors": 5,
+      "logP": 1.782,
+      "tpsa": 94.83,
+      "rotatableBonds": 2,
+      "ringCount": 4,
+      "heavyAtomCount": 26
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 1,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 10,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 11,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 12,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 14,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 15,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 18,
+        "assignment": "R"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/hydrocortisone/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:12.233918+00:00",
+      "sha256": "efc6b6637a76135d1cf59eb3aac54cb850d84d2369396d4d06cf552ade574acc"
+    }
+  },
+  {
+    "id": "pubchem-5743",
+    "name": "dexamethasone",
+    "teachingGroup": "complexity",
+    "pubchemCid": 5743,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/5743",
+    "sourceSmiles": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C",
+    "inchiKey": "UREBDLICKHMUKA-CXSFZGCWSA-N",
+    "reference": {
+      "CID": 5743,
+      "MolecularFormula": "C22H29FO5",
+      "MolecularWeight": "392.5",
+      "SMILES": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C",
+      "ConnectivitySMILES": "CC1CC2C3CCC4=CC(=O)C=CC4(C3(C(CC2(C1(C(=O)CO)O)C)O)F)C",
+      "InChIKey": "UREBDLICKHMUKA-CXSFZGCWSA-N",
+      "IUPACName": "(8S,9R,10S,11S,13S,14S,16R,17R)-9-fluoro-11,17-dihydroxy-17-(2-hydroxyacetyl)-10,13,16-trimethyl-6,7,8,11,12,14,15,16-octahydrocyclopenta[a]phenanthren-3-one",
+      "XLogP": 1.9,
+      "TPSA": 94.8,
+      "Charge": 0,
+      "HBondDonorCount": 3,
+      "HBondAcceptorCount": 6,
+      "RotatableBondCount": 2,
+      "HeavyAtomCount": 28
+    },
+    "calculated": {
+      "canonicalSmiles": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@]4(C)[C@@]3(F)[C@@H](O)C[C@]2(C)[C@@]1(O)C(=O)CO",
+      "formula": "C22H29FO5",
+      "molecularWeight": 392.467,
+      "formalCharge": 0,
+      "hBondDonors": 3,
+      "hBondAcceptors": 5,
+      "logP": 1.896,
+      "tpsa": 94.83,
+      "rotatableBonds": 2,
+      "ringCount": 4,
+      "heavyAtomCount": 28
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 1,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 3,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 4,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 13,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 14,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 15,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 17,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 18,
+        "assignment": "R"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dexamethasone/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:13.786953+00:00",
+      "sha256": "d718d6500ce4c9900a740628b687aa27ca572263b2b14ccdb02d14fffa9c8671"
+    }
+  },
+  {
+    "id": "pubchem-12560",
+    "name": "erythromycin",
+    "teachingGroup": "complexity",
+    "pubchemCid": 12560,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/12560",
+    "sourceSmiles": "CC[C@@H]1[C@@]([C@@H]([C@H](C(=O)[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)O)(C)O",
+    "inchiKey": "ULGZDMOVFRHVEP-RWJQBGPGSA-N",
+    "reference": {
+      "CID": 12560,
+      "MolecularFormula": "C37H67NO13",
+      "MolecularWeight": "733.9",
+      "SMILES": "CC[C@@H]1[C@@]([C@@H]([C@H](C(=O)[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)O)(C)O",
+      "ConnectivitySMILES": "CCC1C(C(C(C(=O)C(CC(C(C(C(C(C(=O)O1)C)OC2CC(C(C(O2)C)O)(C)OC)C)OC3C(C(CC(O3)C)N(C)C)O)(C)O)C)C)O)(C)O",
+      "InChIKey": "ULGZDMOVFRHVEP-RWJQBGPGSA-N",
+      "IUPACName": "(3R,4S,5S,6R,7R,9R,11R,12R,13S,14R)-6-[(2S,3R,4S,6R)-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy-14-ethyl-7,12,13-trihydroxy-4-[(2R,4R,5S,6S)-5-hydroxy-4-methoxy-4,6-dimethyloxan-2-yl]oxy-3,5,7,9,11,13-hexamethyl-oxacyclotetradecane-2,10-dione",
+      "XLogP": 2.7,
+      "TPSA": 194,
+      "Charge": 0,
+      "HBondDonorCount": 5,
+      "HBondAcceptorCount": 14,
+      "RotatableBondCount": 7,
+      "HeavyAtomCount": 51
+    },
+    "calculated": {
+      "canonicalSmiles": "CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@@H](O[C@@H]2O[C@H](C)C[C@H](N(C)C)[C@H]2O)[C@](C)(O)C[C@@H](C)C(=O)[C@H](C)[C@@H](O)[C@]1(C)O",
+      "formula": "C37H67NO13",
+      "molecularWeight": 733.937,
+      "formalCharge": 0,
+      "hBondDonors": 5,
+      "hBondAcceptors": 14,
+      "logP": 1.786,
+      "tpsa": 193.91,
+      "rotatableBonds": 7,
+      "ringCount": 3,
+      "heavyAtomCount": 51
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 2,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 3,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 4,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 5,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 8,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 10,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 11,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 12,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 13,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 14,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 20,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 22,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 23,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 24,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 33,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 34,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 35,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 37,
+        "assignment": "R"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/erythromycin/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:15.118288+00:00",
+      "sha256": "080c1c967c783bd4237cc1d374742d6c4733346641ebd7fee2a058569b38b3b2"
+    }
+  },
+  {
+    "id": "pubchem-447043",
+    "name": "azithromycin",
+    "teachingGroup": "complexity",
+    "pubchemCid": 447043,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/447043",
+    "sourceSmiles": "CC[C@@H]1[C@@]([C@@H]([C@H](N(C[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)C)O)(C)O",
+    "inchiKey": "MQTOSJVFKKJCRP-BICOPXKESA-N",
+    "reference": {
+      "CID": 447043,
+      "MolecularFormula": "C38H72N2O12",
+      "MolecularWeight": "749.0",
+      "SMILES": "CC[C@@H]1[C@@]([C@@H]([C@H](N(C[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)C)O)(C)O",
+      "ConnectivitySMILES": "CCC1C(C(C(N(CC(CC(C(C(C(C(C(=O)O1)C)OC2CC(C(C(O2)C)O)(C)OC)C)OC3C(C(CC(O3)C)N(C)C)O)(C)O)C)C)C)O)(C)O",
+      "InChIKey": "MQTOSJVFKKJCRP-BICOPXKESA-N",
+      "IUPACName": "(2R,3S,4R,5R,8R,10R,11R,12S,13S,14R)-11-[(2S,3R,4S,6R)-4-(dimethylamino)-3-hydroxy-6-methyloxan-2-yl]oxy-2-ethyl-3,4,10-trihydroxy-13-[(2R,4R,5S,6S)-5-hydroxy-4-methoxy-4,6-dimethyloxan-2-yl]oxy-3,5,6,8,10,12,14-heptamethyl-1-oxa-6-azacyclopentadecan-15-one",
+      "XLogP": 4,
+      "TPSA": 180,
+      "Charge": 0,
+      "HBondDonorCount": 5,
+      "HBondAcceptorCount": 14,
+      "RotatableBondCount": 7,
+      "HeavyAtomCount": 52
+    },
+    "calculated": {
+      "canonicalSmiles": "CC[C@H]1OC(=O)[C@H](C)[C@@H](O[C@H]2C[C@@](C)(OC)[C@@H](O)[C@H](C)O2)[C@H](C)[C@@H](O[C@@H]2O[C@H](C)C[C@H](N(C)C)[C@H]2O)[C@](C)(O)C[C@@H](C)CN(C)[C@H](C)[C@@H](O)[C@]1(C)O",
+      "formula": "C38H72N2O12",
+      "molecularWeight": 748.996,
+      "formalCharge": 0,
+      "hBondDonors": 5,
+      "hBondAcceptors": 14,
+      "logP": 1.901,
+      "tpsa": 180.08,
+      "rotatableBonds": 7,
+      "ringCount": 3,
+      "heavyAtomCount": 52
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 2,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 3,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 4,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 5,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 8,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 10,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 11,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 12,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 13,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 14,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 20,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 22,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 23,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 24,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 33,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 34,
+        "assignment": "R"
+      },
+      {
+        "atomIndex": 35,
+        "assignment": "S"
+      },
+      {
+        "atomIndex": 37,
+        "assignment": "R"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/azithromycin/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:16.651437+00:00",
+      "sha256": "9ddd67d3641949a7fc3fbbc2fefc64a877e759197933835ddc6be8962ba23596"
+    }
+  },
+  {
+    "id": "pubchem-135398658",
+    "name": "folic acid",
+    "teachingGroup": "complexity",
+    "pubchemCid": 135398658,
+    "sourceUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/135398658",
+    "sourceSmiles": "C1=CC(=CC=C1C(=O)N[C@@H](CCC(=O)O)C(=O)O)NCC2=CN=C3C(=N2)C(=O)NC(=N3)N",
+    "inchiKey": "OVBPIULPVIDEAO-LBPRGKRZSA-N",
+    "reference": {
+      "CID": 135398658,
+      "MolecularFormula": "C19H19N7O6",
+      "MolecularWeight": "441.4",
+      "SMILES": "C1=CC(=CC=C1C(=O)N[C@@H](CCC(=O)O)C(=O)O)NCC2=CN=C3C(=N2)C(=O)NC(=N3)N",
+      "ConnectivitySMILES": "C1=CC(=CC=C1C(=O)NC(CCC(=O)O)C(=O)O)NCC2=CN=C3C(=N2)C(=O)NC(=N3)N",
+      "InChIKey": "OVBPIULPVIDEAO-LBPRGKRZSA-N",
+      "IUPACName": "(2S)-2-[[4-[(2-amino-4-oxo-3H-pteridin-6-yl)methylamino]benzoyl]amino]pentanedioic acid",
+      "XLogP": -1.1,
+      "TPSA": 209,
+      "Charge": 0,
+      "HBondDonorCount": 6,
+      "HBondAcceptorCount": 10,
+      "RotatableBondCount": 9,
+      "HeavyAtomCount": 32
+    },
+    "calculated": {
+      "canonicalSmiles": "Nc1nc2ncc(CNc3ccc(C(=O)N[C@@H](CCC(=O)O)C(=O)O)cc3)nc2c(=O)[nH]1",
+      "formula": "C19H19N7O6",
+      "molecularWeight": 441.404,
+      "formalCharge": 0,
+      "hBondDonors": 6,
+      "hBondAcceptors": 9,
+      "logP": -0.045,
+      "tpsa": 213.28,
+      "rotatableBonds": 9,
+      "ringCount": 3,
+      "heavyAtomCount": 32
+    },
+    "rdkitVersion": "2026.03.6",
+    "fragmentCount": 1,
+    "stereocenters": [
+      {
+        "atomIndex": 9,
+        "assignment": "S"
+      }
+    ],
+    "provenance": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/folic%20acid/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+      "retrievedAt": "2026-10-08T15:07:19.082582+00:00",
+      "sha256": "f9a1a81a4779219847b4f6e907b59754c3a7dc037a1e0880e3807fef7b2e9e88"
+    }
+  }
+]

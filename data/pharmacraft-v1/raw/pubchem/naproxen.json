@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 156391,
+        "MolecularFormula": "C14H14O3",
+        "MolecularWeight": "230.26",
+        "SMILES": "C[C@@H](C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O",
+        "ConnectivitySMILES": "CC(C1=CC2=C(C=C1)C=C(C=C2)OC)C(=O)O",
+        "InChIKey": "CMWTZPSULFXXJA-VIFPVBQESA-N",
+        "IUPACName": "(2S)-2-(6-methoxynaphthalen-2-yl)propanoic acid",
+        "XLogP": 3.3,
+        "TPSA": 46.5,
+        "Charge": 0,
+        "HBondDonorCount": 1,
+        "HBondAcceptorCount": 3,
+        "RotatableBondCount": 3,
+        "HeavyAtomCount": 17
+      }
+    ]
+  }
+}

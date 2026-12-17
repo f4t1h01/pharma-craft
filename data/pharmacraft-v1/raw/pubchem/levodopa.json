@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 6047,
+        "MolecularFormula": "C9H11NO4",
+        "MolecularWeight": "197.19",
+        "SMILES": "C1=CC(=C(C=C1C[C@@H](C(=O)O)N)O)O",
+        "ConnectivitySMILES": "C1=CC(=C(C=C1CC(C(=O)O)N)O)O",
+        "InChIKey": "WTDRDQBEARUVNC-LURJTMIESA-N",
+        "IUPACName": "(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid",
+        "XLogP": -2.7,
+        "TPSA": 104,
+        "Charge": 0,
+        "HBondDonorCount": 4,
+        "HBondAcceptorCount": 5,
+        "RotatableBondCount": 3,
+        "HeavyAtomCount": 14
+      }
+    ]
+  }
+}

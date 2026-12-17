@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ChartNoAxesCombined, ChevronRight, Download, Eye, EyeOff, FlaskConical } from "lucide-react";
 import measurements from "../../../research/solubility/holdout.json";
 import { solubilityModel as model } from "./solubility-model";
+import { TherapeuticValidation } from "./therapeutic-validation";
 import { Btn } from "./visual";
 import styles from "./validation.css?inline";
 
@@ -80,6 +81,24 @@ function AgreementPlot({ revealed, selected, queue }) {
 }
 
 export function ModelValidation() {
+ const [atc,setAtc]=useState(location.hash==="#validation-atc");
+ React.useEffect(()=>{
+  const update=()=>setAtc(location.hash==="#validation-atc");
+  window.addEventListener("hashchange",update);
+  return ()=>window.removeEventListener("hashchange",update);
+ },[]);
+ return <div className="validation-desk">
+  <style>{styles}</style>
+  <nav className="val-switch" aria-label="Validation study">
+   <a href="#validation" aria-current={!atc?"page":undefined}>Solubility</a>
+   <a href="#validation-atc" aria-current={atc?"page":undefined}>Therapeutic groups</a>
+  </nav>
+  <div hidden={atc}><SolubilityValidation/></div>
+  {atc&&<TherapeuticValidation/>}
+ </div>;
+}
+
+function SolubilityValidation() {
 	const [revealed, setRevealed] = useState(false);
 	const [slots, setSlots] = useState(6);
 	const [selectedId, setSelectedId] = useState(ranked[0]?.id);
@@ -90,7 +109,7 @@ export function ModelValidation() {
 	const expected = supported.length ? lowCount * picks.length / supported.length : 0;
 	return (
 		<div className="validation-desk">
-			<style>{styles}</style>
+
 			<div className="workhead"><div><h1>Model validation</h1></div>
 				<Btn kind="plain" onClick={() => setRevealed(!revealed)}>{revealed ? <EyeOff/> : <Eye/>}{revealed ? "Hide measurements" : "Reveal measurements"}</Btn>
 			</div>

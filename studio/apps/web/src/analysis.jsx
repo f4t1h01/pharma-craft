@@ -19,6 +19,7 @@ import {
 	Weight,
 } from "lucide-react";
 import { Btn, Formula, Marker } from "./visual";
+import { TherapeuticPanel } from "./therapeutic.jsx";
 import { AnalyzeStructure } from "./structure-report";
 import {
 	categories,
@@ -139,6 +140,7 @@ export function Profile({ record, choose }) {
 				})}
 			</div>
 			<Guide key={record.id} base={record} choose={choose} />
+			<TherapeuticPanel record={record} />
 			<div className="detailsgrid">
 				<section className="paper">
 					<h3>Structural descriptors</h3>
@@ -236,7 +238,7 @@ export function Compare({
 				title="Property comparison"
 				aside={
 					<div className="buttonrow">
-						<AnalyzeStructure structure={result} />
+						<AnalyzeStructure structure={result} parent={base} />
 						<Btn onClick={save}>
 							<BookmarkPlus />
 							Save experiment
@@ -280,6 +282,7 @@ export function Compare({
 					{live ? "Python RDKit" : "Local comparison"}
 				</small>
 			</div>
+			<TherapeuticPanel record={result} parent={base} />
 			<section className="paper tablewrap">
 				<table className="resulttable">
 					<thead>

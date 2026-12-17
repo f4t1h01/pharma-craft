@@ -1,0 +1,1 @@
+{"train": 239581, "checked": 661, "removed": 28, "val": {"prepared": 4096, "source": 4096, "excluded": 0, "rdkit": "2025.03.6"}, "test": {"prepared": 4096, "source": 4096, "excluded": 0, "rdkit": "2025.03.6"}}

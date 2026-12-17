@@ -1,0 +1,235 @@
+{
+  "source": "ChEMBL 37",
+  "rdkit": "2025.03.6",
+  "train": 1928,
+  "validation": 328,
+  "test": 358,
+  "scaffolds": 1499,
+  "groups": 85,
+  "trials": [
+    {
+      "k": 3,
+      "power": 2,
+      "n": 328,
+      "issued": 328,
+      "hits": 155,
+      "top1": 0.4726,
+      "coverage": 1.0
+    },
+    {
+      "k": 3,
+      "power": 4,
+      "n": 328,
+      "issued": 328,
+      "hits": 157,
+      "top1": 0.4787,
+      "coverage": 1.0
+    },
+    {
+      "k": 3,
+      "power": 6,
+      "n": 328,
+      "issued": 328,
+      "hits": 157,
+      "top1": 0.4787,
+      "coverage": 1.0
+    },
+    {
+      "k": 3,
+      "power": 8,
+      "n": 328,
+      "issued": 328,
+      "hits": 155,
+      "top1": 0.4726,
+      "coverage": 1.0
+    },
+    {
+      "k": 5,
+      "power": 2,
+      "n": 328,
+      "issued": 328,
+      "hits": 159,
+      "top1": 0.4848,
+      "coverage": 1.0
+    },
+    {
+      "k": 5,
+      "power": 4,
+      "n": 328,
+      "issued": 328,
+      "hits": 160,
+      "top1": 0.4878,
+      "coverage": 1.0
+    },
+    {
+      "k": 5,
+      "power": 6,
+      "n": 328,
+      "issued": 328,
+      "hits": 160,
+      "top1": 0.4878,
+      "coverage": 1.0
+    },
+    {
+      "k": 5,
+      "power": 8,
+      "n": 328,
+      "issued": 328,
+      "hits": 157,
+      "top1": 0.4787,
+      "coverage": 1.0
+    },
+    {
+      "k": 9,
+      "power": 2,
+      "n": 328,
+      "issued": 328,
+      "hits": 158,
+      "top1": 0.4817,
+      "coverage": 1.0
+    },
+    {
+      "k": 9,
+      "power": 4,
+      "n": 328,
+      "issued": 328,
+      "hits": 160,
+      "top1": 0.4878,
+      "coverage": 1.0
+    },
+    {
+      "k": 9,
+      "power": 6,
+      "n": 328,
+      "issued": 328,
+      "hits": 161,
+      "top1": 0.4909,
+      "coverage": 1.0
+    },
+    {
+      "k": 9,
+      "power": 8,
+      "n": 328,
+      "issued": 328,
+      "hits": 160,
+      "top1": 0.4878,
+      "coverage": 1.0
+    },
+    {
+      "k": 15,
+      "power": 2,
+      "n": 328,
+      "issued": 328,
+      "hits": 149,
+      "top1": 0.4543,
+      "coverage": 1.0
+    },
+    {
+      "k": 15,
+      "power": 4,
+      "n": 328,
+      "issued": 328,
+      "hits": 157,
+      "top1": 0.4787,
+      "coverage": 1.0
+    },
+    {
+      "k": 15,
+      "power": 6,
+      "n": 328,
+      "issued": 328,
+      "hits": 159,
+      "top1": 0.4848,
+      "coverage": 1.0
+    },
+    {
+      "k": 15,
+      "power": 8,
+      "n": 328,
+      "issued": 328,
+      "hits": 158,
+      "top1": 0.4817,
+      "coverage": 1.0
+    },
+    {
+      "k": 25,
+      "power": 2,
+      "n": 328,
+      "issued": 328,
+      "hits": 148,
+      "top1": 0.4512,
+      "coverage": 1.0
+    },
+    {
+      "k": 25,
+      "power": 4,
+      "n": 328,
+      "issued": 328,
+      "hits": 159,
+      "top1": 0.4848,
+      "coverage": 1.0
+    },
+    {
+      "k": 25,
+      "power": 6,
+      "n": 328,
+      "issued": 328,
+      "hits": 160,
+      "top1": 0.4878,
+      "coverage": 1.0
+    },
+    {
+      "k": 25,
+      "power": 8,
+      "n": 328,
+      "issued": 328,
+      "hits": 159,
+      "top1": 0.4848,
+      "coverage": 1.0
+    }
+  ],
+  "winner": {
+    "k": 9,
+    "power": 6,
+    "n": 328,
+    "issued": 328,
+    "hits": 161,
+    "top1": 0.4909,
+    "coverage": 1.0
+  },
+  "gate": {
+    "minSimilarity": 0.3,
+    "minVote": 0.45,
+    "minSupport": 2,
+    "n": 328,
+    "issued": 134,
+    "hits": 102,
+    "top1": 0.7612,
+    "coverage": 0.4085
+  },
+  "mostFrequent": {
+    "code": "L01",
+    "hits": 36
+  },
+  "nearest": {
+    "n": 358,
+    "issued": 358,
+    "hits": 168,
+    "top1": 0.4693,
+    "coverage": 1.0
+  },
+  "unfiltered": {
+    "n": 358,
+    "issued": 358,
+    "hits": 176,
+    "top1": 0.4916,
+    "coverage": 1.0
+  },
+  "filtered": {
+    "n": 358,
+    "issued": 151,
+    "hits": 118,
+    "top1": 0.7815,
+    "coverage": 0.4218
+  }
+}

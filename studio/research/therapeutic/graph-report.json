@@ -1,0 +1,238 @@
+{
+  "pretraining": {
+    "prepared": 239581,
+    "source": 239609,
+    "excluded": 28,
+    "rdkit": "2025.03.6"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "seconds": 4.74,
+      "loss": 1.2594456805406853
+    },
+    {
+      "epoch": 2,
+      "seconds": 4.09,
+      "loss": 0.845838330287239
+    },
+    {
+      "epoch": 3,
+      "seconds": 4.09,
+      "loss": 0.7615149945212125
+    },
+    {
+      "epoch": 4,
+      "seconds": 4.09,
+      "loss": 0.7167319843039013
+    },
+    {
+      "epoch": 5,
+      "seconds": 4.09,
+      "loss": 0.6915877217654243
+    },
+    {
+      "epoch": 6,
+      "seconds": 4.09,
+      "loss": 0.6769664690887647
+    }
+  ],
+  "train": 1928,
+  "parameters": 426325,
+  "winner": "transfer41",
+  "runs": {
+    "scratch41": {
+      "epoch": 35,
+      "gpuValidationHits": 126,
+      "validation": {
+        "n": 328,
+        "hits": 126,
+        "top3": 179
+      },
+      "test": {
+        "n": 358,
+        "hits": 135,
+        "top3": 199
+      },
+      "external": {
+        "n": 260,
+        "hits": 174,
+        "top3": 217
+      },
+      "novel": {
+        "n": 74,
+        "hits": 44,
+        "top3": 60
+      }
+    },
+    "transfer41": {
+      "epoch": 19,
+      "gpuValidationHits": 150,
+      "validation": {
+        "n": 328,
+        "hits": 150,
+        "top3": 195
+      },
+      "test": {
+        "n": 358,
+        "hits": 154,
+        "top3": 204
+      },
+      "external": {
+        "n": 260,
+        "hits": 184,
+        "top3": 223
+      },
+      "novel": {
+        "n": 74,
+        "hits": 48,
+        "top3": 59
+      }
+    },
+    "scratch83": {
+      "epoch": 38,
+      "gpuValidationHits": 126,
+      "validation": {
+        "n": 328,
+        "hits": 126,
+        "top3": 186
+      },
+      "test": {
+        "n": 358,
+        "hits": 143,
+        "top3": 195
+      },
+      "external": {
+        "n": 260,
+        "hits": 179,
+        "top3": 218
+      },
+      "novel": {
+        "n": 74,
+        "hits": 45,
+        "top3": 60
+      }
+    },
+    "transfer83": {
+      "epoch": 40,
+      "gpuValidationHits": 144,
+      "validation": {
+        "n": 328,
+        "hits": 144,
+        "top3": 182
+      },
+      "test": {
+        "n": 358,
+        "hits": 160,
+        "top3": 199
+      },
+      "external": {
+        "n": 260,
+        "hits": 191,
+        "top3": 224
+      },
+      "novel": {
+        "n": 74,
+        "hits": 50,
+        "top3": 58
+      }
+    },
+    "scratch127": {
+      "epoch": 34,
+      "gpuValidationHits": 132,
+      "validation": {
+        "n": 328,
+        "hits": 132,
+        "top3": 186
+      },
+      "test": {
+        "n": 358,
+        "hits": 142,
+        "top3": 185
+      },
+      "external": {
+        "n": 260,
+        "hits": 166,
+        "top3": 208
+      },
+      "novel": {
+        "n": 74,
+        "hits": 42,
+        "top3": 56
+      }
+    },
+    "transfer127": {
+      "epoch": 36,
+      "gpuValidationHits": 137,
+      "validation": {
+        "n": 328,
+        "hits": 137,
+        "top3": 195
+      },
+      "test": {
+        "n": 358,
+        "hits": 159,
+        "top3": 209
+      },
+      "external": {
+        "n": 260,
+        "hits": 192,
+        "top3": 225
+      },
+      "novel": {
+        "n": 74,
+        "hits": 53,
+        "top3": 59
+      }
+    }
+  },
+  "scratch": {
+    "hits": 0.39106,
+    "top3": 0.53911
+  },
+  "transfer": {
+    "hits": 0.44041,
+    "top3": 0.56983
+  },
+  "agreement": {
+    "agree": {
+      "n": 113,
+      "neighbors": 95,
+      "graph": 95
+    },
+    "differ": {
+      "n": 38,
+      "neighbors": 23,
+      "graph": 9
+    },
+    "withheld": {
+      "n": 207,
+      "neighbors": 58,
+      "graph": 50
+    }
+  },
+  "export": {
+    "validation": {
+      "n": 328,
+      "hits": 150,
+      "top3": 195
+    },
+    "test": {
+      "n": 358,
+      "hits": 154,
+      "top3": 204
+    },
+    "external": {
+      "n": 260,
+      "hits": 184,
+      "top3": 223
+    },
+    "novel": {
+      "n": 74,
+      "hits": 48,
+      "top3": 59
+    },
+    "changedFirst": 0
+  },
+  "sha256": "cf54873fec1dd3946993e01073602ab94bd1c78b3f6f7c56fb30a5243588b5f5"
+}

@@ -1,0 +1,288 @@
+{
+  "winner": "ridge",
+  "validation": {
+    "n": 328,
+    "models": {
+      "neighbors": {
+        "issued": 328,
+        "hits": 161,
+        "top3": 202
+      },
+      "ridge": {
+        "issued": 328,
+        "hits": 163,
+        "top3": 210
+      },
+      "trees": {
+        "issued": 328,
+        "hits": 147,
+        "top3": 196
+      },
+      "mlp": {
+        "issued": 328,
+        "hits": 135,
+        "top3": 198
+      }
+    },
+    "deployed": {
+      "issued": 134,
+      "hits": 102,
+      "top3": 116
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "n": 90,
+        "issued": 0,
+        "hits": 0,
+        "top3": 0
+      },
+      {
+        "lo": 0.3,
+        "n": 100,
+        "issued": 37,
+        "hits": 21,
+        "top3": 27
+      },
+      {
+        "lo": 0.45,
+        "n": 80,
+        "issued": 51,
+        "hits": 40,
+        "top3": 47
+      },
+      {
+        "lo": 0.6,
+        "n": 58,
+        "issued": 46,
+        "hits": 41,
+        "top3": 42
+      }
+    ]
+  },
+  "test": {
+    "n": 358,
+    "models": {
+      "neighbors": {
+        "issued": 358,
+        "hits": 176,
+        "top3": 214
+      },
+      "ridge": {
+        "issued": 358,
+        "hits": 174,
+        "top3": 221
+      },
+      "trees": {
+        "issued": 358,
+        "hits": 171,
+        "top3": 221
+      },
+      "mlp": {
+        "issued": 358,
+        "hits": 156,
+        "top3": 211
+      }
+    },
+    "deployed": {
+      "issued": 151,
+      "hits": 118,
+      "top3": 134
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "n": 64,
+        "issued": 0,
+        "hits": 0,
+        "top3": 0
+      },
+      {
+        "lo": 0.3,
+        "n": 152,
+        "issued": 40,
+        "hits": 28,
+        "top3": 33
+      },
+      {
+        "lo": 0.45,
+        "n": 85,
+        "issued": 61,
+        "hits": 48,
+        "top3": 56
+      },
+      {
+        "lo": 0.6,
+        "n": 57,
+        "issued": 50,
+        "hits": 42,
+        "top3": 45
+      }
+    ]
+  },
+  "exclusions": {
+    "source": 4545,
+    "unmapped": 97,
+    "invalidOrSize": 70,
+    "multiComponent": 1868,
+    "overlap": 2238,
+    "elements": 8,
+    "duplicate": 4,
+    "retained": 260
+  },
+  "unknownLabelRows": 0,
+  "external": {
+    "n": 260,
+    "models": {
+      "neighbors": {
+        "issued": 260,
+        "hits": 227,
+        "top3": 241
+      },
+      "ridge": {
+        "issued": 260,
+        "hits": 226,
+        "top3": 238
+      },
+      "trees": {
+        "issued": 260,
+        "hits": 217,
+        "top3": 236
+      },
+      "mlp": {
+        "issued": 260,
+        "hits": 220,
+        "top3": 236
+      }
+    },
+    "deployed": {
+      "issued": 197,
+      "hits": 190,
+      "top3": 196
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "n": 9,
+        "issued": 0,
+        "hits": 0,
+        "top3": 0
+      },
+      {
+        "lo": 0.3,
+        "n": 21,
+        "issued": 3,
+        "hits": 3,
+        "top3": 3
+      },
+      {
+        "lo": 0.45,
+        "n": 48,
+        "issued": 35,
+        "hits": 33,
+        "top3": 35
+      },
+      {
+        "lo": 0.6,
+        "n": 182,
+        "issued": 159,
+        "hits": 154,
+        "top3": 158
+      }
+    ]
+  },
+  "novel": {
+    "n": 74,
+    "models": {
+      "neighbors": {
+        "issued": 74,
+        "hits": 62,
+        "top3": 66
+      },
+      "ridge": {
+        "issued": 74,
+        "hits": 59,
+        "top3": 62
+      },
+      "trees": {
+        "issued": 74,
+        "hits": 59,
+        "top3": 63
+      },
+      "mlp": {
+        "issued": 74,
+        "hits": 56,
+        "top3": 61
+      }
+    },
+    "deployed": {
+      "issued": 44,
+      "hits": 43,
+      "top3": 44
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "n": 5,
+        "issued": 0,
+        "hits": 0,
+        "top3": 0
+      },
+      {
+        "lo": 0.3,
+        "n": 12,
+        "issued": 1,
+        "hits": 1,
+        "top3": 1
+      },
+      {
+        "lo": 0.45,
+        "n": 17,
+        "issued": 13,
+        "hits": 12,
+        "top3": 13
+      },
+      {
+        "lo": 0.6,
+        "n": 40,
+        "issued": 30,
+        "hits": 30,
+        "top3": 30
+      }
+    ]
+  },
+  "stress": [
+    {
+      "boundary": 1.01,
+      "affected": 0,
+      "allHits": 227,
+      "issued": 197,
+      "hits": 190,
+      "top3": 196
+    },
+    {
+      "boundary": 0.8,
+      "affected": 20,
+      "allHits": 221,
+      "issued": 196,
+      "hits": 186,
+      "top3": 194
+    },
+    {
+      "boundary": 0.6,
+      "affected": 182,
+      "allHits": 190,
+      "issued": 178,
+      "hits": 155,
+      "top3": 173
+    },
+    {
+      "boundary": 0.45,
+      "affected": 230,
+      "allHits": 162,
+      "issued": 145,
+      "hits": 122,
+      "top3": 141
+    }
+  ]
+}

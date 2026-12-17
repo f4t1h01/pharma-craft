@@ -8,6 +8,7 @@ import { Btn, Formula } from "./visual";
 import { display, imageUrl } from "./data";
 import { identifyCompound, lookupPubChem } from "./compound-identity";
 import { predictSolubility, solubilityModel } from "./solubility-model";
+import { TherapeuticPanel } from "./therapeutic.jsx";
 import reportStyles from "./structure-report.css?inline";
 
 const percent = (value) => Number.isFinite(value) ? Math.round(100 * value) + "%" : "—";
@@ -193,22 +194,25 @@ async function fromStructure(smiles, signal) {
 	}
 }
 
-function Report({ structure, measurements, onClose }) {
+function Report({ structure, measurements, onClose, parent }) {
 	const [data, setData] = useState(null);
 	const smiles = structure.smiles;
+	const parentSmiles = parent?.smiles || structure.parentSmiles;
 	useEffect(() => {
 		const controller = new AbortController();
 		Promise.allSettled([
 			identifyCompound(smiles),
 			fromStructure(smiles, controller.signal),
-		]).then(([identity, model]) => {
+			parentSmiles ? fromStructure(parentSmiles, controller.signal) : null,
+		]).then(([identity, model, original]) => {
 			if (!controller.signal.aborted) setData({
+				original: original.status === "fulfilled" ? original.value?.record : null,
 				identity: identity.status === "fulfilled" ? identity.value : null,
 				model: model.status === "fulfilled" ? model.value : null,
 			});
 		});
 		return () => controller.abort();
-	}, [smiles]);
+	}, [smiles, parentSmiles]);
 	const record = data?.model?.record || structure;
 	return (
 		<>
@@ -224,6 +228,7 @@ function Report({ structure, measurements, onClose }) {
 				<div><span>Crippen logP</span><strong>{display(record.logp)}</strong></div>
 			</div>
 			{data ? <>
+				<TherapeuticPanel record={record} identity={data.identity} parent={data.original} onNavigate={onClose}/>
 				<div className="srpt-grid">
 					<Registry local={data.identity}/>
 					<Solubility prediction={data.model?.prediction}/>
@@ -236,7 +241,7 @@ function Report({ structure, measurements, onClose }) {
 	);
 }
 
-export function AnalyzeStructure({ structure, measurements }) {
+export function AnalyzeStructure({ structure, measurements, parent }) {
 	const [open, setOpen] = useState(false);
 	const content = useRef(null);
 	return (
@@ -246,7 +251,7 @@ export function AnalyzeStructure({ structure, measurements }) {
 				event.preventDefault();
 				content.current?.focus({ preventScroll: true });
 			}}>
-				{open && <Report key={structure.smiles} structure={structure} measurements={measurements} onClose={()=>setOpen(false)}/>}
+				{open && <Report parent={parent} key={structure.smiles} structure={structure} measurements={measurements} onClose={()=>setOpen(false)}/>}
 			</DialogContent>
 		</Dialog>
 	);

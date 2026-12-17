@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 3767,
+        "MolecularFormula": "C6H7N3O",
+        "MolecularWeight": "137.14",
+        "SMILES": "C1=CN=CC=C1C(=O)NN",
+        "ConnectivitySMILES": "C1=CN=CC=C1C(=O)NN",
+        "InChIKey": "QRXWMOHMRWLFEY-UHFFFAOYSA-N",
+        "IUPACName": "pyridine-4-carbohydrazide",
+        "XLogP": -0.7,
+        "TPSA": 68,
+        "Charge": 0,
+        "HBondDonorCount": 2,
+        "HBondAcceptorCount": 3,
+        "RotatableBondCount": 1,
+        "HeavyAtomCount": 10
+      }
+    ]
+  }
+}

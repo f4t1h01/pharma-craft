@@ -93,6 +93,7 @@ const methods = (
 );
 function route() {
 	const key = location.hash.slice(1).replace(/^\//, "");
+	if (key === "validation-atc") return "validation";
 	return Object.hasOwn(names, key) ? key : "screening";
 }
 function App() {

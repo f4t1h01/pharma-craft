@@ -1,0 +1,698 @@
+{
+  "ordered": {
+    "esol": {
+      "images": 260,
+      "predicted_edges": 4772,
+      "edges": 4768,
+      "matched_edges": 4734,
+      "correct_orders": 4619,
+      "matched_order_accuracy": 0.9757,
+      "single_baseline_correct": 2200,
+      "single_baseline_accuracy": 0.4647,
+      "order_micro_f1": 0.9683,
+      "full_ordered_graph": 184,
+      "per_class": {
+        "single": {
+          "tp": 2175,
+          "predicted": 2277,
+          "reference": 2228,
+          "f1": 0.9656
+        },
+        "double": {
+          "tp": 290,
+          "predicted": 308,
+          "reference": 304,
+          "f1": 0.9477
+        },
+        "triple": {
+          "tp": 13,
+          "predicted": 13,
+          "reference": 16,
+          "f1": 0.8966
+        },
+        "aromatic": {
+          "tp": 2141,
+          "predicted": 2174,
+          "reference": 2220,
+          "f1": 0.9745
+        }
+      }
+    },
+    "tilt": {
+      "images": 65,
+      "predicted_edges": 1181,
+      "edges": 1192,
+      "matched_edges": 1169,
+      "correct_orders": 1125,
+      "matched_order_accuracy": 0.9624,
+      "single_baseline_correct": 537,
+      "single_baseline_accuracy": 0.4594,
+      "order_micro_f1": 0.9482,
+      "full_ordered_graph": 32,
+      "per_class": {
+        "single": {
+          "tp": 524,
+          "predicted": 557,
+          "reference": 557,
+          "f1": 0.9408
+        },
+        "double": {
+          "tp": 73,
+          "predicted": 82,
+          "reference": 76,
+          "f1": 0.9241
+        },
+        "triple": {
+          "tp": 2,
+          "predicted": 2,
+          "reference": 4,
+          "f1": 0.6667
+        },
+        "aromatic": {
+          "tp": 526,
+          "predicted": 540,
+          "reference": 555,
+          "f1": 0.9607
+        }
+      }
+    },
+    "external": {
+      "images": 165,
+      "predicted_edges": 1969,
+      "edges": 1976,
+      "matched_edges": 1941,
+      "correct_orders": 1855,
+      "matched_order_accuracy": 0.9557,
+      "single_baseline_correct": 950,
+      "single_baseline_accuracy": 0.4894,
+      "order_micro_f1": 0.9404,
+      "full_ordered_graph": 97,
+      "per_class": {
+        "single": {
+          "tp": 915,
+          "predicted": 963,
+          "reference": 979,
+          "f1": 0.9423
+        },
+        "double": {
+          "tp": 113,
+          "predicted": 127,
+          "reference": 130,
+          "f1": 0.8794
+        },
+        "triple": {
+          "tp": 0,
+          "predicted": 0,
+          "reference": 6,
+          "f1": 0.0
+        },
+        "aromatic": {
+          "tp": 827,
+          "predicted": 879,
+          "reference": 861,
+          "f1": 0.9506
+        }
+      }
+    }
+  },
+  "balanced": {
+    "esol": {
+      "images": 260,
+      "predicted_edges": 4764,
+      "edges": 4768,
+      "matched_edges": 4726,
+      "correct_orders": 4589,
+      "matched_order_accuracy": 0.971,
+      "single_baseline_correct": 2191,
+      "single_baseline_accuracy": 0.4636,
+      "order_micro_f1": 0.9629,
+      "full_ordered_graph": 163,
+      "per_class": {
+        "single": {
+          "tp": 2146,
+          "predicted": 2258,
+          "reference": 2228,
+          "f1": 0.9568
+        },
+        "double": {
+          "tp": 287,
+          "predicted": 295,
+          "reference": 304,
+          "f1": 0.9583
+        },
+        "triple": {
+          "tp": 14,
+          "predicted": 14,
+          "reference": 16,
+          "f1": 0.9333
+        },
+        "aromatic": {
+          "tp": 2142,
+          "predicted": 2197,
+          "reference": 2220,
+          "f1": 0.9699
+        }
+      }
+    },
+    "tilt": {
+      "images": 65,
+      "predicted_edges": 1187,
+      "edges": 1192,
+      "matched_edges": 1178,
+      "correct_orders": 1132,
+      "matched_order_accuracy": 0.961,
+      "single_baseline_correct": 544,
+      "single_baseline_accuracy": 0.4618,
+      "order_micro_f1": 0.9517,
+      "full_ordered_graph": 31,
+      "per_class": {
+        "single": {
+          "tp": 529,
+          "predicted": 563,
+          "reference": 557,
+          "f1": 0.9446
+        },
+        "double": {
+          "tp": 72,
+          "predicted": 76,
+          "reference": 76,
+          "f1": 0.9474
+        },
+        "triple": {
+          "tp": 4,
+          "predicted": 4,
+          "reference": 4,
+          "f1": 1.0
+        },
+        "aromatic": {
+          "tp": 527,
+          "predicted": 544,
+          "reference": 555,
+          "f1": 0.9591
+        }
+      }
+    },
+    "external": {
+      "images": 165,
+      "predicted_edges": 1963,
+      "edges": 1976,
+      "matched_edges": 1932,
+      "correct_orders": 1854,
+      "matched_order_accuracy": 0.9596,
+      "single_baseline_correct": 941,
+      "single_baseline_accuracy": 0.4871,
+      "order_micro_f1": 0.9414,
+      "full_ordered_graph": 97,
+      "per_class": {
+        "single": {
+          "tp": 911,
+          "predicted": 966,
+          "reference": 979,
+          "f1": 0.9368
+        },
+        "double": {
+          "tp": 113,
+          "predicted": 123,
+          "reference": 130,
+          "f1": 0.8933
+        },
+        "triple": {
+          "tp": 0,
+          "predicted": 0,
+          "reference": 6,
+          "f1": 0.0
+        },
+        "aromatic": {
+          "tp": 830,
+          "predicted": 874,
+          "reference": 861,
+          "f1": 0.9568
+        }
+      }
+    }
+  },
+  "ordered-2281": {
+    "esol": {
+      "images": 260,
+      "predicted_edges": 4771,
+      "edges": 4768,
+      "matched_edges": 4734,
+      "correct_orders": 4585,
+      "matched_order_accuracy": 0.9685,
+      "single_baseline_correct": 2206,
+      "single_baseline_accuracy": 0.466,
+      "order_micro_f1": 0.9613,
+      "full_ordered_graph": 158,
+      "per_class": {
+        "single": {
+          "tp": 2178,
+          "predicted": 2303,
+          "reference": 2228,
+          "f1": 0.9614
+        },
+        "double": {
+          "tp": 291,
+          "predicted": 319,
+          "reference": 304,
+          "f1": 0.9342
+        },
+        "triple": {
+          "tp": 9,
+          "predicted": 10,
+          "reference": 16,
+          "f1": 0.6923
+        },
+        "aromatic": {
+          "tp": 2107,
+          "predicted": 2139,
+          "reference": 2220,
+          "f1": 0.9667
+        }
+      }
+    },
+    "tilt": {
+      "images": 65,
+      "predicted_edges": 1183,
+      "edges": 1192,
+      "matched_edges": 1174,
+      "correct_orders": 1120,
+      "matched_order_accuracy": 0.954,
+      "single_baseline_correct": 541,
+      "single_baseline_accuracy": 0.4608,
+      "order_micro_f1": 0.9432,
+      "full_ordered_graph": 29,
+      "per_class": {
+        "single": {
+          "tp": 532,
+          "predicted": 573,
+          "reference": 557,
+          "f1": 0.9416
+        },
+        "double": {
+          "tp": 73,
+          "predicted": 84,
+          "reference": 76,
+          "f1": 0.9125
+        },
+        "triple": {
+          "tp": 3,
+          "predicted": 3,
+          "reference": 4,
+          "f1": 0.8571
+        },
+        "aromatic": {
+          "tp": 512,
+          "predicted": 523,
+          "reference": 555,
+          "f1": 0.9499
+        }
+      }
+    },
+    "external": {
+      "images": 165,
+      "predicted_edges": 1976,
+      "edges": 1976,
+      "matched_edges": 1946,
+      "correct_orders": 1869,
+      "matched_order_accuracy": 0.9604,
+      "single_baseline_correct": 955,
+      "single_baseline_accuracy": 0.4908,
+      "order_micro_f1": 0.9459,
+      "full_ordered_graph": 103,
+      "per_class": {
+        "single": {
+          "tp": 937,
+          "predicted": 989,
+          "reference": 979,
+          "f1": 0.9522
+        },
+        "double": {
+          "tp": 114,
+          "predicted": 140,
+          "reference": 130,
+          "f1": 0.8444
+        },
+        "triple": {
+          "tp": 0,
+          "predicted": 0,
+          "reference": 6,
+          "f1": 0.0
+        },
+        "aromatic": {
+          "tp": 818,
+          "predicted": 847,
+          "reference": 861,
+          "f1": 0.9578
+        }
+      }
+    }
+  },
+  "balanced-2281": {
+    "esol": {
+      "images": 260,
+      "predicted_edges": 4763,
+      "edges": 4768,
+      "matched_edges": 4717,
+      "correct_orders": 4570,
+      "matched_order_accuracy": 0.9688,
+      "single_baseline_correct": 2196,
+      "single_baseline_accuracy": 0.4656,
+      "order_micro_f1": 0.959,
+      "full_ordered_graph": 151,
+      "per_class": {
+        "single": {
+          "tp": 2162,
+          "predicted": 2273,
+          "reference": 2228,
+          "f1": 0.9607
+        },
+        "double": {
+          "tp": 281,
+          "predicted": 319,
+          "reference": 304,
+          "f1": 0.9021
+        },
+        "triple": {
+          "tp": 8,
+          "predicted": 8,
+          "reference": 16,
+          "f1": 0.6667
+        },
+        "aromatic": {
+          "tp": 2119,
+          "predicted": 2163,
+          "reference": 2220,
+          "f1": 0.9669
+        }
+      }
+    },
+    "tilt": {
+      "images": 65,
+      "predicted_edges": 1196,
+      "edges": 1192,
+      "matched_edges": 1182,
+      "correct_orders": 1126,
+      "matched_order_accuracy": 0.9526,
+      "single_baseline_correct": 549,
+      "single_baseline_accuracy": 0.4645,
+      "order_micro_f1": 0.943,
+      "full_ordered_graph": 22,
+      "per_class": {
+        "single": {
+          "tp": 537,
+          "predicted": 583,
+          "reference": 557,
+          "f1": 0.9421
+        },
+        "double": {
+          "tp": 72,
+          "predicted": 81,
+          "reference": 76,
+          "f1": 0.9172
+        },
+        "triple": {
+          "tp": 3,
+          "predicted": 4,
+          "reference": 4,
+          "f1": 0.75
+        },
+        "aromatic": {
+          "tp": 514,
+          "predicted": 528,
+          "reference": 555,
+          "f1": 0.9492
+        }
+      }
+    },
+    "external": {
+      "images": 165,
+      "predicted_edges": 1965,
+      "edges": 1976,
+      "matched_edges": 1919,
+      "correct_orders": 1834,
+      "matched_order_accuracy": 0.9557,
+      "single_baseline_correct": 936,
+      "single_baseline_accuracy": 0.4878,
+      "order_micro_f1": 0.9307,
+      "full_ordered_graph": 91,
+      "per_class": {
+        "single": {
+          "tp": 907,
+          "predicted": 973,
+          "reference": 979,
+          "f1": 0.9293
+        },
+        "double": {
+          "tp": 114,
+          "predicted": 135,
+          "reference": 130,
+          "f1": 0.8604
+        },
+        "triple": {
+          "tp": 0,
+          "predicted": 0,
+          "reference": 6,
+          "f1": 0.0
+        },
+        "aromatic": {
+          "tp": 813,
+          "predicted": 857,
+          "reference": 861,
+          "f1": 0.9464
+        }
+      }
+    }
+  },
+  "ordered-3797": {
+    "esol": {
+      "images": 260,
+      "predicted_edges": 4753,
+      "edges": 4768,
+      "matched_edges": 4709,
+      "correct_orders": 4546,
+      "matched_order_accuracy": 0.9654,
+      "single_baseline_correct": 2192,
+      "single_baseline_accuracy": 0.4655,
+      "order_micro_f1": 0.9549,
+      "full_ordered_graph": 148,
+      "per_class": {
+        "single": {
+          "tp": 2172,
+          "predicted": 2316,
+          "reference": 2228,
+          "f1": 0.956
+        },
+        "double": {
+          "tp": 283,
+          "predicted": 314,
+          "reference": 304,
+          "f1": 0.9159
+        },
+        "triple": {
+          "tp": 2,
+          "predicted": 2,
+          "reference": 16,
+          "f1": 0.2222
+        },
+        "aromatic": {
+          "tp": 2089,
+          "predicted": 2121,
+          "reference": 2220,
+          "f1": 0.9625
+        }
+      }
+    },
+    "tilt": {
+      "images": 65,
+      "predicted_edges": 1178,
+      "edges": 1192,
+      "matched_edges": 1170,
+      "correct_orders": 1117,
+      "matched_order_accuracy": 0.9547,
+      "single_baseline_correct": 540,
+      "single_baseline_accuracy": 0.4615,
+      "order_micro_f1": 0.9426,
+      "full_ordered_graph": 28,
+      "per_class": {
+        "single": {
+          "tp": 534,
+          "predicted": 577,
+          "reference": 557,
+          "f1": 0.9418
+        },
+        "double": {
+          "tp": 71,
+          "predicted": 79,
+          "reference": 76,
+          "f1": 0.9161
+        },
+        "triple": {
+          "tp": 0,
+          "predicted": 0,
+          "reference": 4,
+          "f1": 0.0
+        },
+        "aromatic": {
+          "tp": 512,
+          "predicted": 522,
+          "reference": 555,
+          "f1": 0.9508
+        }
+      }
+    },
+    "external": {
+      "images": 165,
+      "predicted_edges": 1968,
+      "edges": 1976,
+      "matched_edges": 1927,
+      "correct_orders": 1849,
+      "matched_order_accuracy": 0.9595,
+      "single_baseline_correct": 940,
+      "single_baseline_accuracy": 0.4878,
+      "order_micro_f1": 0.9376,
+      "full_ordered_graph": 96,
+      "per_class": {
+        "single": {
+          "tp": 918,
+          "predicted": 986,
+          "reference": 979,
+          "f1": 0.9344
+        },
+        "double": {
+          "tp": 113,
+          "predicted": 127,
+          "reference": 130,
+          "f1": 0.8794
+        },
+        "triple": {
+          "tp": 0,
+          "predicted": 0,
+          "reference": 6,
+          "f1": 0.0
+        },
+        "aromatic": {
+          "tp": 818,
+          "predicted": 855,
+          "reference": 861,
+          "f1": 0.9534
+        }
+      }
+    }
+  },
+  "balanced-3797": {
+    "esol": {
+      "images": 260,
+      "predicted_edges": 4774,
+      "edges": 4768,
+      "matched_edges": 4738,
+      "correct_orders": 4608,
+      "matched_order_accuracy": 0.9726,
+      "single_baseline_correct": 2201,
+      "single_baseline_accuracy": 0.4645,
+      "order_micro_f1": 0.9658,
+      "full_ordered_graph": 166,
+      "per_class": {
+        "single": {
+          "tp": 2155,
+          "predicted": 2251,
+          "reference": 2228,
+          "f1": 0.9623
+        },
+        "double": {
+          "tp": 290,
+          "predicted": 301,
+          "reference": 304,
+          "f1": 0.9587
+        },
+        "triple": {
+          "tp": 14,
+          "predicted": 15,
+          "reference": 16,
+          "f1": 0.9032
+        },
+        "aromatic": {
+          "tp": 2149,
+          "predicted": 2207,
+          "reference": 2220,
+          "f1": 0.9709
+        }
+      }
+    },
+    "tilt": {
+      "images": 65,
+      "predicted_edges": 1195,
+      "edges": 1192,
+      "matched_edges": 1180,
+      "correct_orders": 1128,
+      "matched_order_accuracy": 0.9559,
+      "single_baseline_correct": 549,
+      "single_baseline_accuracy": 0.4653,
+      "order_micro_f1": 0.9451,
+      "full_ordered_graph": 26,
+      "per_class": {
+        "single": {
+          "tp": 533,
+          "predicted": 570,
+          "reference": 557,
+          "f1": 0.9459
+        },
+        "double": {
+          "tp": 70,
+          "predicted": 81,
+          "reference": 76,
+          "f1": 0.8917
+        },
+        "triple": {
+          "tp": 3,
+          "predicted": 3,
+          "reference": 4,
+          "f1": 0.8571
+        },
+        "aromatic": {
+          "tp": 522,
+          "predicted": 541,
+          "reference": 555,
+          "f1": 0.9526
+        }
+      }
+    },
+    "external": {
+      "images": 165,
+      "predicted_edges": 1975,
+      "edges": 1976,
+      "matched_edges": 1921,
+      "correct_orders": 1844,
+      "matched_order_accuracy": 0.9599,
+      "single_baseline_correct": 933,
+      "single_baseline_accuracy": 0.4857,
+      "order_micro_f1": 0.9334,
+      "full_ordered_graph": 89,
+      "per_class": {
+        "single": {
+          "tp": 893,
+          "predicted": 961,
+          "reference": 979,
+          "f1": 0.9206
+        },
+        "double": {
+          "tp": 115,
+          "predicted": 123,
+          "reference": 130,
+          "f1": 0.9091
+        },
+        "triple": {
+          "tp": 1,
+          "predicted": 1,
+          "reference": 6,
+          "f1": 0.2857
+        },
+        "aromatic": {
+          "tp": 835,
+          "predicted": 890,
+          "reference": 861,
+          "f1": 0.9537
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "recordCount": 30,
+  "uniqueInchiKeys": 30,
+  "identityMatches": 30,
+  "sdfRoundtripMatches": 30,
+  "formulaMatches": 30,
+  "chargeMatches": 30,
+  "massWithin0_02": 26,
+  "tpsaWithin0_1": 19,
+  "donorMatches": 30,
+  "acceptorMatches": 16,
+  "rotatableBondMatches": 25,
+  "groups": {
+    "intro": 5,
+    "acids-esters": 5,
+    "nitrogen-heterocycles": 5,
+    "halogens-sulfur": 5,
+    "stereochemistry": 5,
+    "complexity": 5
+  },
+  "limitations": [
+    "PubChem fields are computed references, not experimental ground truth.",
+    "Crippen logP and PubChem XLogP use different methods.",
+    "Teaching groups are editorial; chemistry instructor review is pending."
+  ]
+}

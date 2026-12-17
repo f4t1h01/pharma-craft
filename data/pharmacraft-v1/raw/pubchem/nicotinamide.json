@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 936,
+        "MolecularFormula": "C6H6N2O",
+        "MolecularWeight": "122.12",
+        "SMILES": "C1=CC(=CN=C1)C(=O)N",
+        "ConnectivitySMILES": "C1=CC(=CN=C1)C(=O)N",
+        "InChIKey": "DFPAKSUCGFBDDF-UHFFFAOYSA-N",
+        "IUPACName": "pyridine-3-carboxamide",
+        "XLogP": -0.4,
+        "TPSA": 56,
+        "Charge": 0,
+        "HBondDonorCount": 1,
+        "HBondAcceptorCount": 2,
+        "RotatableBondCount": 1,
+        "HeavyAtomCount": 9
+      }
+    ]
+  }
+}

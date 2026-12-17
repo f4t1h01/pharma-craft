@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 4173,
+        "MolecularFormula": "C6H9N3O3",
+        "MolecularWeight": "171.15",
+        "SMILES": "CC1=NC=C(N1CCO)[N+](=O)[O-]",
+        "ConnectivitySMILES": "CC1=NC=C(N1CCO)[N+](=O)[O-]",
+        "InChIKey": "VAOCPAMSLUNLGC-UHFFFAOYSA-N",
+        "IUPACName": "2-(2-methyl-5-nitroimidazol-1-yl)ethanol",
+        "XLogP": 0,
+        "TPSA": 83.9,
+        "Charge": 0,
+        "HBondDonorCount": 1,
+        "HBondAcceptorCount": 4,
+        "RotatableBondCount": 2,
+        "HeavyAtomCount": 12
+      }
+    ]
+  }
+}

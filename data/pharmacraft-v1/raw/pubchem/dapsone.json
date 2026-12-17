@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 2955,
+        "MolecularFormula": "C12H12N2O2S",
+        "MolecularWeight": "248.30",
+        "SMILES": "C1=CC(=CC=C1N)S(=O)(=O)C2=CC=C(C=C2)N",
+        "ConnectivitySMILES": "C1=CC(=CC=C1N)S(=O)(=O)C2=CC=C(C=C2)N",
+        "InChIKey": "MQJKPEGWNLWLTK-UHFFFAOYSA-N",
+        "IUPACName": "4-(4-aminophenyl)sulfonylaniline",
+        "XLogP": 1,
+        "TPSA": 94.6,
+        "Charge": 0,
+        "HBondDonorCount": 2,
+        "HBondAcceptorCount": 4,
+        "RotatableBondCount": 2,
+        "HeavyAtomCount": 17
+      }
+    ]
+  }
+}
