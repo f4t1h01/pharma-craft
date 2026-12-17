@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 2249,
+        "MolecularFormula": "C14H22N2O3",
+        "MolecularWeight": "266.34",
+        "SMILES": "CC(C)NCC(COC1=CC=C(C=C1)CC(=O)N)O",
+        "ConnectivitySMILES": "CC(C)NCC(COC1=CC=C(C=C1)CC(=O)N)O",
+        "InChIKey": "METKIMKYRPQLGS-UHFFFAOYSA-N",
+        "IUPACName": "2-[4-[2-hydroxy-3-(propan-2-ylamino)propoxy]phenyl]acetamide",
+        "XLogP": 0.2,
+        "TPSA": 84.6,
+        "Charge": 0,
+        "HBondDonorCount": 3,
+        "HBondAcceptorCount": 4,
+        "RotatableBondCount": 8,
+        "HeavyAtomCount": 19
+      }
+    ]
+  }
+}

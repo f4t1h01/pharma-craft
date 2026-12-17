@@ -1,0 +1,24 @@
+{
+  "epoch": 4,
+  "candidates": 512,
+  "trials": {
+    "training_style": {
+      "top1": 500,
+      "top5": 512,
+      "accepted": 273,
+      "accepted_correct": 270
+    },
+    "colour_thick": {
+      "top1": 367,
+      "top5": 449,
+      "accepted": 130,
+      "accepted_correct": 126
+    },
+    "colour_thick_rotated": {
+      "top1": 335,
+      "top5": 428,
+      "accepted": 90,
+      "accepted_correct": 87
+    }
+  }
+}

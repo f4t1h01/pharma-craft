@@ -1,0 +1,5 @@
+{
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/diclofenac/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+  "retrievedAt": "2026-10-08T15:06:55.005010+00:00",
+  "sha256": "ee906b4f21f291e50364f5d29a31da90a4c7538639bb6646a4ae2adb84a392ce"
+}

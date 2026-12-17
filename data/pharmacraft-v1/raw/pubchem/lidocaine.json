@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 3676,
+        "MolecularFormula": "C14H22N2O",
+        "MolecularWeight": "234.34",
+        "SMILES": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+        "ConnectivitySMILES": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+        "InChIKey": "NNJVILVZKWQKPM-UHFFFAOYSA-N",
+        "IUPACName": "2-(diethylamino)-N-(2,6-dimethylphenyl)acetamide",
+        "XLogP": 2.3,
+        "TPSA": 32.3,
+        "Charge": 0,
+        "HBondDonorCount": 1,
+        "HBondAcceptorCount": 2,
+        "RotatableBondCount": 5,
+        "HeavyAtomCount": 17
+      }
+    ]
+  }
+}

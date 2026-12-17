@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 243,
+        "MolecularFormula": "C7H6O2",
+        "MolecularWeight": "122.12",
+        "SMILES": "C1=CC=C(C=C1)C(=O)O",
+        "ConnectivitySMILES": "C1=CC=C(C=C1)C(=O)O",
+        "InChIKey": "WPYMKLBDIGXBTP-UHFFFAOYSA-N",
+        "IUPACName": "benzoic acid",
+        "XLogP": 1.9,
+        "TPSA": 37.3,
+        "Charge": 0,
+        "HBondDonorCount": 1,
+        "HBondAcceptorCount": 2,
+        "RotatableBondCount": 1,
+        "HeavyAtomCount": 9
+      }
+    ]
+  }
+}

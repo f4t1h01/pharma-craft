@@ -1,0 +1,342 @@
+{
+  "datasetVersion": "0.1.0",
+  "createdForDate": "2026-10-08",
+  "rdkitVersion": "2026.03.6",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "89af3f70ced7ba80f6b01bfb6c19068ee29c18969807e37bc47eaffdd23a3b88",
+      "bytes": 6861
+    },
+    {
+      "path": "processed/catalog.json",
+      "sha256": "913d092bbf1d670b7be0138055564f356b96571afaff1f014fc036e96c2250c2",
+      "bytes": 57408
+    },
+    {
+      "path": "processed/comparisons.json",
+      "sha256": "dcdc5aa3071a7bd0fe61bb50bc76027cad0f4991f4bdfd8616684de54d7c9d6e",
+      "bytes": 9008
+    },
+    {
+      "path": "processed/lessons.json",
+      "sha256": "8e4b61d3bc865dc82afeb8383fa20279c94d6a3ae2ffa37a0d6b8c81be582e88",
+      "bytes": 6942
+    },
+    {
+      "path": "processed/quality-report.json",
+      "sha256": "dc01369390620fb1047213c198b5e925ba93c074878bf9b4faecc8c3647f2aa7",
+      "bytes": 676
+    },
+    {
+      "path": "processed/structures-2d.sdf",
+      "sha256": "b219461706019f7f8236c0f01dd2895bbe9b123b990573af33572503e06633c1",
+      "bytes": 55395
+    },
+    {
+      "path": "processed/validation-cases.json",
+      "sha256": "32cbbba72b9be3d7a8088573d522ec9be4da7519c41ea3a2d758335ff2c79ea6",
+      "bytes": 6053
+    },
+    {
+      "path": "raw/pubchem/amoxicillin.json",
+      "sha256": "f4d57f20bbf95c1879448a57087827f7e8d3ae1b94b793f2fb49ba4094d57b52",
+      "bytes": 748
+    },
+    {
+      "path": "raw/pubchem/amoxicillin.meta.json",
+      "sha256": "a30851df1e39d0b21ffb1f221ff7e16044aef90541596711e67d7d6c4b782e61",
+      "bytes": 400
+    },
+    {
+      "path": "raw/pubchem/ampicillin.json",
+      "sha256": "7e6e58ebb9af36d9df128b26614dd6c04ade4d1fcfea496e1d6f0f0324a46049",
+      "bytes": 732
+    },
+    {
+      "path": "raw/pubchem/ampicillin.meta.json",
+      "sha256": "d1604d812ee8dfc746eb2785920fcd01b5fe33353d1374204809ba37a1dbc8fb",
+      "bytes": 399
+    },
+    {
+      "path": "raw/pubchem/ascorbic-acid.json",
+      "sha256": "9bd1e55a024c78a6926f783cc774cc3699ddb1951dbfb7309b4b57ff0f931d2f",
+      "bytes": 616
+    },
+    {
+      "path": "raw/pubchem/ascorbic-acid.meta.json",
+      "sha256": "3aea4a0cc4b1212ad4f169a7f7027c30a63a297393cc4b9321ed50a20466a3c8",
+      "bytes": 404
+    },
+    {
+      "path": "raw/pubchem/aspirin.json",
+      "sha256": "cf53279fb974b7ef80897f72b3e9f7865ae62eac9e42e7b678f378cfbb58a163",
+      "bytes": 560
+    },
+    {
+      "path": "raw/pubchem/aspirin.meta.json",
+      "sha256": "99a689024efb74b70a8fbd5574ec8b724bff16889cb6f906cf7b7d895e5f996c",
+      "bytes": 396
+    },
+    {
+      "path": "raw/pubchem/atenolol.json",
+      "sha256": "5a80d0069e673d11d89cd531380dce81f2c9d5d2974c93fd5740ba7275b0936f",
+      "bytes": 619
+    },
+    {
+      "path": "raw/pubchem/atenolol.meta.json",
+      "sha256": "c4f35eba5be5ed9425bab4c2febf064000fd8618259a6b2f49ae0f027b229aef",
+      "bytes": 397
+    },
+    {
+      "path": "raw/pubchem/azithromycin.json",
+      "sha256": "9ddd67d3641949a7fc3fbbc2fefc64a877e759197933835ddc6be8962ba23596",
+      "bytes": 1031
+    },
+    {
+      "path": "raw/pubchem/azithromycin.meta.json",
+      "sha256": "a34e44d271c74ae2a7d34725a76362872ccfcabe83edf11ace8f85c184aa1257",
+      "bytes": 401
+    },
+    {
+      "path": "raw/pubchem/benzocaine.json",
+      "sha256": "b2da86f8edefe83997661ec5f40d38a3dacb9add5e7de9d6a3182d61ab2e0cd8",
+      "bytes": 556
+    },
+    {
+      "path": "raw/pubchem/benzocaine.meta.json",
+      "sha256": "8697180eca719e8170657602f7cee16a95cd08ee0793d160f3ece9c3013d4e1d",
+      "bytes": 399
+    },
+    {
+      "path": "raw/pubchem/benzoic-acid.json",
+      "sha256": "cbea6c2fc7952082cec985bd979ad9e6586314eecfb17d3c24492d271f62dd84",
+      "bytes": 537
+    },
+    {
+      "path": "raw/pubchem/benzoic-acid.meta.json",
+      "sha256": "a89c62e09b81d249919e4185dfeb4edea39a684c36d3c6a98c1eb5763c86d32b",
+      "bytes": 403
+    },
+    {
+      "path": "raw/pubchem/caffeine.json",
+      "sha256": "6a685a2e73a20ef5f7a9fecbe6555556a7d1b4b8fe5110f5fa6baf0b47d280f1",
+      "bytes": 580
+    },
+    {
+      "path": "raw/pubchem/caffeine.meta.json",
+      "sha256": "1a18946c418ceef7eca156631f3ed5f6ce023d1aa23ea749e7d2b23f642675ed",
+      "bytes": 397
+    },
+    {
+      "path": "raw/pubchem/chloramphenicol.json",
+      "sha256": "530260969de0698df975ae9b9ab39405945eb51826d511ec48e84a1b624862e4",
+      "bytes": 674
+    },
+    {
+      "path": "raw/pubchem/chloramphenicol.meta.json",
+      "sha256": "6223e32dc2d39c095a38c3e8849c6be3211d4ab6b274b3667f63cf20e9837853",
+      "bytes": 404
+    },
+    {
+      "path": "raw/pubchem/dapsone.json",
+      "sha256": "4f882076147023e3d412e2ed966c759ea39682c83b355c98b0070f3305fb8aad",
+      "bytes": 598
+    },
+    {
+      "path": "raw/pubchem/dapsone.meta.json",
+      "sha256": "8fe1230d58591745aacc0ae1dcd210e37a382b91f1c4641d13efbec7525ad5eb",
+      "bytes": 396
+    },
+    {
+      "path": "raw/pubchem/dexamethasone.json",
+      "sha256": "d718d6500ce4c9900a740628b687aa27ca572263b2b14ccdb02d14fffa9c8671",
+      "bytes": 788
+    },
+    {
+      "path": "raw/pubchem/dexamethasone.meta.json",
+      "sha256": "23acd82d344a49097034c4e46b4ad65cd659f7b211b4905cf9eb72773a69683a",
+      "bytes": 402
+    },
+    {
+      "path": "raw/pubchem/diclofenac.json",
+      "sha256": "ee906b4f21f291e50364f5d29a31da90a4c7538639bb6646a4ae2adb84a392ce",
+      "bytes": 618
+    },
+    {
+      "path": "raw/pubchem/diclofenac.meta.json",
+      "sha256": "44d5c07bbb17d082faf6e6eb1373de9631623c3b70558e23c64c0f96662adb66",
+      "bytes": 399
+    },
+    {
+      "path": "raw/pubchem/erythromycin.json",
+      "sha256": "080c1c967c783bd4237cc1d374742d6c4733346641ebd7fee2a058569b38b3b2",
+      "bytes": 1023
+    },
+    {
+      "path": "raw/pubchem/erythromycin.meta.json",
+      "sha256": "589abcc10cdbcfba66141536c40c0341214106f95ee99e6ad67bb985f6e2daf2",
+      "bytes": 401
+    },
+    {
+      "path": "raw/pubchem/fluconazole.json",
+      "sha256": "bfc6deb4dc780fcf631f9de996f5539f68157397a424134dfa85be0f7a5638c8",
+      "bytes": 641
+    },
+    {
+      "path": "raw/pubchem/fluconazole.meta.json",
+      "sha256": "e80cf46fb1c9eff8a765c85cfedb411256598d6a0d4d3223717d44630e57bc3f",
+      "bytes": 400
+    },
+    {
+      "path": "raw/pubchem/folic-acid.json",
+      "sha256": "f9a1a81a4779219847b4f6e907b59754c3a7dc037a1e0880e3807fef7b2e9e88",
+      "bytes": 720
+    },
+    {
+      "path": "raw/pubchem/folic-acid.meta.json",
+      "sha256": "6c1ef7cf8f3b6d49099cb9ca2ddd0ed708714d984acf8d92d91384214e6f37ae",
+      "bytes": 401
+    },
+    {
+      "path": "raw/pubchem/hydrocortisone.json",
+      "sha256": "efc6b6637a76135d1cf59eb3aac54cb850d84d2369396d4d06cf552ade574acc",
+      "bytes": 760
+    },
+    {
+      "path": "raw/pubchem/hydrocortisone.meta.json",
+      "sha256": "03cdff8830fa356d4dc6781bfe7671370b005977c631ed2e3efd6a1bf6436d03",
+      "bytes": 403
+    },
+    {
+      "path": "raw/pubchem/ibuprofen.json",
+      "sha256": "85ed850f53bec705255287aa01b68d6f6cec3cbc8b38bf84b25fc2deb2688b65",
+      "bytes": 591
+    },
+    {
+      "path": "raw/pubchem/ibuprofen.meta.json",
+      "sha256": "d3d61cbea17d2ac6cb9d20a4792aa5de59536425c007f25e80b857b2ce105a72",
+      "bytes": 398
+    },
+    {
+      "path": "raw/pubchem/isoniazid.json",
+      "sha256": "da91b32cfb4b0569633a12b2c6f2ab673a2bcb8ad47ab3405214bb2cd46a37f1",
+      "bytes": 550
+    },
+    {
+      "path": "raw/pubchem/isoniazid.meta.json",
+      "sha256": "19b68d801e1397d2b56a843298064ba95bb18b30fee25bef5ea5a85fcac72222",
+      "bytes": 398
+    },
+    {
+      "path": "raw/pubchem/ketoprofen.json",
+      "sha256": "577dbbb6698761a623886eb60e540b293de2dc0ba0cc6d01c0d3af9a41100b25",
+      "bytes": 602
+    },
+    {
+      "path": "raw/pubchem/ketoprofen.meta.json",
+      "sha256": "972e778ad171ceb67a0c97d138c1bb1e2359d561aa67ab87ac5c2d336481bc53",
+      "bytes": 399
+    },
+    {
+      "path": "raw/pubchem/levodopa.json",
+      "sha256": "3c9f17734c3654a6ebf2dd8895a937114b307fec58b5de669f147c9f41b4c7eb",
+      "bytes": 602
+    },
+    {
+      "path": "raw/pubchem/levodopa.meta.json",
+      "sha256": "24aa53fe6618733de86017f805580dd6b53dbb5ba41a564ce022a5ac07313901",
+      "bytes": 397
+    },
+    {
+      "path": "raw/pubchem/lidocaine.json",
+      "sha256": "bd2413d479f3e205c9c0d3cf39b669fe95702d7c1855de35387f9b62f15515fa",
+      "bytes": 598
+    },
+    {
+      "path": "raw/pubchem/lidocaine.meta.json",
+      "sha256": "70351eb75e595d72c86754e91e8c5bb4dd8585561ef07185880a337ccedb820f",
+      "bytes": 398
+    },
+    {
+      "path": "raw/pubchem/methyl-salicylate.json",
+      "sha256": "f9d81a2d5c80892bbe728bff88c80f7f32a1a6ffa98eef0eaab541256e1d49d0",
+      "bytes": 551
+    },
+    {
+      "path": "raw/pubchem/methyl-salicylate.meta.json",
+      "sha256": "ac92f9c5c78a395cda21f02eb14d3e8057a706d549ded569d3fbe5d0ccb6d58c",
+      "bytes": 408
+    },
+    {
+      "path": "raw/pubchem/metronidazole.json",
+      "sha256": "73e94efefe11261529fbd03fce031ec223ab5d7a58fdb3094119d717b141ebec",
+      "bytes": 583
+    },
+    {
+      "path": "raw/pubchem/metronidazole.meta.json",
+      "sha256": "8cbfdf6203ea25483d0f83f54b81a1268b52db848f9d9467d4e43184d18b3ddc",
+      "bytes": 402
+    },
+    {
+      "path": "raw/pubchem/naproxen.json",
+      "sha256": "0ee9ed05be7bb6bc734be1869b199c99e2b39b10a130f12e7c707a8f86774164",
+      "bytes": 615
+    },
+    {
+      "path": "raw/pubchem/naproxen.meta.json",
+      "sha256": "879b6a8b0fe812a3447dc686e324265be07936d47a3dd619bf525282262e55a4",
+      "bytes": 397
+    },
+    {
+      "path": "raw/pubchem/nicotinamide.json",
+      "sha256": "ab202430eec6096b4d2bea1f2ebce14828a9b5221d16138a640b3cacd04010d8",
+      "bytes": 547
+    },
+    {
+      "path": "raw/pubchem/nicotinamide.meta.json",
+      "sha256": "06d336b729cb5473762e619a8b00843f6095ce7955beb198d17935ced23682ed",
+      "bytes": 401
+    },
+    {
+      "path": "raw/pubchem/paracetamol.json",
+      "sha256": "f6c1c38d46af7c0905a1a7ed974d8fec199b27fc29a15df9c0925a4f88b5be71",
+      "bytes": 560
+    },
+    {
+      "path": "raw/pubchem/paracetamol.meta.json",
+      "sha256": "174343c0cd05851351249294eb5ceff0d4465a81166073dae7eeeeaeffc9d475",
+      "bytes": 400
+    },
+    {
+      "path": "raw/pubchem/salicylic-acid.json",
+      "sha256": "b86b36f1cbd56530172f18b86ab909ffc98bcc5c7e8264b107e083fbc67673b5",
+      "bytes": 553
+    },
+    {
+      "path": "raw/pubchem/salicylic-acid.meta.json",
+      "sha256": "cd0961854dbc00b5f9fbdb71c5479396d9b431b05d12c2b0c8ad3af277b0fbcc",
+      "bytes": 405
+    },
+    {
+      "path": "raw/pubchem/sulfamethoxazole.json",
+      "sha256": "32ae0a152436a129c860f75b8afc6632285892f05b80cda4deec2c9ca0af4b68",
+      "bytes": 619
+    },
+    {
+      "path": "raw/pubchem/sulfamethoxazole.meta.json",
+      "sha256": "b76a7c357ea707c8c7085fc03d54535e9554b502f97d8f0cf9fef90cd831c504",
+      "bytes": 405
+    },
+    {
+      "path": "raw/pubchem/theophylline.json",
+      "sha256": "d2d345d742208906235a26cfe475762e46dbc15c686ec283c337c9604059a945",
+      "bytes": 575
+    },
+    {
+      "path": "raw/pubchem/theophylline.meta.json",
+      "sha256": "25e1b2e0e24bd4414b0db42598450297421f27e8965240444b3edaee390b8549",
+      "bytes": 401
+    }
+  ]
+}

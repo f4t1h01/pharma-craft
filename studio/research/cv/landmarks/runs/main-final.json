@@ -1,0 +1,186 @@
+{
+  "selected_epoch": 24,
+  "epochs_run": 31,
+  "validation": {
+    "epoch": 24,
+    "seconds": 35.26,
+    "loss": 0.00517496272204394,
+    "n": 4096,
+    "elements": {
+      "N": {
+        "threshold": 0.15,
+        "support": 3988,
+        "predicted": 3988,
+        "tp": 3988,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "O": {
+        "threshold": 0.66,
+        "support": 3802,
+        "predicted": 3802,
+        "tp": 3802,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "S": {
+        "threshold": 0.64,
+        "support": 1443,
+        "predicted": 1442,
+        "tp": 1440,
+        "precision": 0.9986130374479889,
+        "recall": 0.997920997920998,
+        "f1": 0.9982668977469671
+      },
+      "F": {
+        "threshold": 0.09,
+        "support": 735,
+        "predicted": 735,
+        "tp": 735,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Cl": {
+        "threshold": 0.05,
+        "support": 622,
+        "predicted": 624,
+        "tp": 622,
+        "precision": 0.9967948717948718,
+        "recall": 1.0,
+        "f1": 0.9983948635634029
+      },
+      "Br": {
+        "threshold": 0.11,
+        "support": 189,
+        "predicted": 189,
+        "tp": 189,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "I": {
+        "threshold": 0.61,
+        "support": 22,
+        "predicted": 22,
+        "tp": 22,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "P": {
+        "threshold": 0.15,
+        "support": 2,
+        "predicted": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      }
+    },
+    "top1": 0.995849609375,
+    "top5": 1.0,
+    "threshold": 0.7506999969482422,
+    "coverage": 0.97216796875,
+    "retained_correct": 3969,
+    "retained": 3982,
+    "accuracy_among_accepted": 0.9967353343963623,
+    "false_accept_if_missing": 0.0498046875,
+    "same_formula_queries": 920,
+    "same_formula_hits": 919,
+    "same_formula_top1": 0.9989130434782608,
+    "same_formula_random": 0.4358695652173913
+  },
+  "test": {
+    "n": 4096,
+    "elements": {
+      "N": {
+        "threshold": 0.15,
+        "support": 3999,
+        "predicted": 3999,
+        "tp": 3999,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "O": {
+        "threshold": 0.66,
+        "support": 3797,
+        "predicted": 3797,
+        "tp": 3796,
+        "precision": 0.9997366341848828,
+        "recall": 0.9997366341848828,
+        "f1": 0.9997366341848828
+      },
+      "S": {
+        "threshold": 0.64,
+        "support": 1420,
+        "predicted": 1420,
+        "tp": 1419,
+        "precision": 0.9992957746478873,
+        "recall": 0.9992957746478873,
+        "f1": 0.9992957746478873
+      },
+      "F": {
+        "threshold": 0.09,
+        "support": 746,
+        "predicted": 751,
+        "tp": 746,
+        "precision": 0.9933422103861518,
+        "recall": 1.0,
+        "f1": 0.9966599866399466
+      },
+      "Cl": {
+        "threshold": 0.05,
+        "support": 596,
+        "predicted": 603,
+        "tp": 595,
+        "precision": 0.9867330016583747,
+        "recall": 0.9983221476510067,
+        "f1": 0.9924937447873228
+      },
+      "Br": {
+        "threshold": 0.11,
+        "support": 202,
+        "predicted": 202,
+        "tp": 202,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "I": {
+        "threshold": 0.61,
+        "support": 7,
+        "predicted": 7,
+        "tp": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "P": {
+        "threshold": 0.15,
+        "support": 1,
+        "predicted": 1,
+        "tp": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "top1": 0.99365234375,
+    "top5": 0.99951171875,
+    "threshold": 0.7506999969482422,
+    "coverage": 0.974365234375,
+    "retained_correct": 3969,
+    "retained": 3991,
+    "accuracy_among_accepted": 0.9944876432418823,
+    "false_accept_if_missing": 0.050048828125,
+    "same_formula_queries": 840,
+    "same_formula_hits": 840,
+    "same_formula_top1": 1.0,
+    "same_formula_random": 0.44047619047619047
+  },
+  "training_count": 239609
+}

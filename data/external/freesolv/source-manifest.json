@@ -1,0 +1,25 @@
+{
+  "source": "MobleyLab/FreeSolv",
+  "commit": "6c7d19b4b565537365ffd22006aa2cd4643200c6",
+  "retrievedAt": "2026-10-08T15:07:13.564365+00:00",
+  "files": [
+    {
+      "file": "database.json",
+      "url": "https://raw.githubusercontent.com/MobleyLab/FreeSolv/6c7d19b4b565537365ffd22006aa2cd4643200c6/database.json",
+      "sha256": "9133b2438af6081d4cf6ac040cb201c2e3ec953988a45248586f20f2f159c78a",
+      "bytes": 620456
+    },
+    {
+      "file": "README.md",
+      "url": "https://raw.githubusercontent.com/MobleyLab/FreeSolv/6c7d19b4b565537365ffd22006aa2cd4643200c6/README.md",
+      "sha256": "ec5c1cb5f47391ac9ddfc81f0e981d526992ed2e20937e9cfdab7394b80bc1b2",
+      "bytes": 26421
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/MobleyLab/FreeSolv/6c7d19b4b565537365ffd22006aa2cd4643200c6/LICENSE",
+      "sha256": "cce5d01fa4a83b794271bd2c28cffdf99afd43c803e6ddefddae39b591ea7448",
+      "bytes": 18652
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 3825,
+        "MolecularFormula": "C16H14O3",
+        "MolecularWeight": "254.28",
+        "SMILES": "CC(C1=CC(=CC=C1)C(=O)C2=CC=CC=C2)C(=O)O",
+        "ConnectivitySMILES": "CC(C1=CC(=CC=C1)C(=O)C2=CC=CC=C2)C(=O)O",
+        "InChIKey": "DKYWVDODHFEZIM-UHFFFAOYSA-N",
+        "IUPACName": "2-(3-benzoylphenyl)propanoic acid",
+        "XLogP": 3.1,
+        "TPSA": 54.4,
+        "Charge": 0,
+        "HBondDonorCount": 1,
+        "HBondAcceptorCount": 3,
+        "RotatableBondCount": 4,
+        "HeavyAtomCount": 19
+      }
+    ]
+  }
+}

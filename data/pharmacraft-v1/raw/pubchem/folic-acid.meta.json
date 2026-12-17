@@ -1,0 +1,5 @@
+{
+  "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/folic%20acid/property/MolecularFormula,MolecularWeight,CanonicalSMILES,IsomericSMILES,InChIKey,IUPACName,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,HeavyAtomCount,Charge/JSON",
+  "retrievedAt": "2026-10-08T15:07:19.082582+00:00",
+  "sha256": "f9a1a81a4779219847b4f6e907b59754c3a7dc037a1e0880e3807fef7b2e9e88"
+}

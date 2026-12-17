@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 135398658,
+        "MolecularFormula": "C19H19N7O6",
+        "MolecularWeight": "441.4",
+        "SMILES": "C1=CC(=CC=C1C(=O)N[C@@H](CCC(=O)O)C(=O)O)NCC2=CN=C3C(=N2)C(=O)NC(=N3)N",
+        "ConnectivitySMILES": "C1=CC(=CC=C1C(=O)NC(CCC(=O)O)C(=O)O)NCC2=CN=C3C(=N2)C(=O)NC(=N3)N",
+        "InChIKey": "OVBPIULPVIDEAO-LBPRGKRZSA-N",
+        "IUPACName": "(2S)-2-[[4-[(2-amino-4-oxo-3H-pteridin-6-yl)methylamino]benzoyl]amino]pentanedioic acid",
+        "XLogP": -1.1,
+        "TPSA": 209,
+        "Charge": 0,
+        "HBondDonorCount": 6,
+        "HBondAcceptorCount": 10,
+        "RotatableBondCount": 9,
+        "HeavyAtomCount": 32
+      }
+    ]
+  }
+}

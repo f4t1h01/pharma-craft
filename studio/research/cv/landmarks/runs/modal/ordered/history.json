@@ -1,0 +1,122 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.18948,
+    "val_loss": 0.081369,
+    "seconds": 4.79
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.062393,
+    "val_loss": 0.048412,
+    "seconds": 3.57
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.035248,
+    "val_loss": 0.02686,
+    "seconds": 3.46
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.025569,
+    "val_loss": 0.018231,
+    "seconds": 3.33
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.021163,
+    "val_loss": 0.015151,
+    "seconds": 3.4
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.017992,
+    "val_loss": 0.013138,
+    "seconds": 3.22
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.016041,
+    "val_loss": 0.013841,
+    "seconds": 3.18
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.014428,
+    "val_loss": 0.010527,
+    "seconds": 3.37
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.013248,
+    "val_loss": 0.011086,
+    "seconds": 3.35
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.012412,
+    "val_loss": 0.011378,
+    "seconds": 3.27
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.011114,
+    "val_loss": 0.012005,
+    "seconds": 3.18
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.010444,
+    "val_loss": 0.009503,
+    "seconds": 3.37
+  },
+  {
+    "epoch": 13,
+    "train_loss": 0.009657,
+    "val_loss": 0.010066,
+    "seconds": 3.41
+  },
+  {
+    "epoch": 14,
+    "train_loss": 0.009098,
+    "val_loss": 0.009429,
+    "seconds": 3.35
+  },
+  {
+    "epoch": 15,
+    "train_loss": 0.008437,
+    "val_loss": 0.008909,
+    "seconds": 3.23
+  },
+  {
+    "epoch": 16,
+    "train_loss": 0.0081,
+    "val_loss": 0.010476,
+    "seconds": 3.33
+  },
+  {
+    "epoch": 17,
+    "train_loss": 0.007571,
+    "val_loss": 0.009027,
+    "seconds": 3.25
+  },
+  {
+    "epoch": 18,
+    "train_loss": 0.007241,
+    "val_loss": 0.008751,
+    "seconds": 3.26
+  },
+  {
+    "epoch": 19,
+    "train_loss": 0.007188,
+    "val_loss": 0.008743,
+    "seconds": 3.37
+  },
+  {
+    "epoch": 20,
+    "train_loss": 0.006978,
+    "val_loss": 0.008612,
+    "seconds": 3.44
+  }
+]

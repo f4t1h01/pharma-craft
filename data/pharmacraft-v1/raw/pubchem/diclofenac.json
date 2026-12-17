@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 3033,
+        "MolecularFormula": "C14H11Cl2NO2",
+        "MolecularWeight": "296.1",
+        "SMILES": "C1=CC=C(C(=C1)CC(=O)O)NC2=C(C=CC=C2Cl)Cl",
+        "ConnectivitySMILES": "C1=CC=C(C(=C1)CC(=O)O)NC2=C(C=CC=C2Cl)Cl",
+        "InChIKey": "DCOPUUMXTXDBNB-UHFFFAOYSA-N",
+        "IUPACName": "2-[2-(2,6-dichloroanilino)phenyl]acetic acid",
+        "XLogP": 4.4,
+        "TPSA": 49.3,
+        "Charge": 0,
+        "HBondDonorCount": 2,
+        "HBondAcceptorCount": 3,
+        "RotatableBondCount": 4,
+        "HeavyAtomCount": 19
+      }
+    ]
+  }
+}

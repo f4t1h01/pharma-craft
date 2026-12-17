@@ -1,0 +1,31 @@
+{
+  "atom_min": 0.52,
+  "bond_min": 0.3,
+  "strength": 1.1,
+  "validation": {
+    "images": 260,
+    "atoms": 4312,
+    "predicted_atoms": 4319,
+    "correct_atoms": 4301,
+    "edges": 4556,
+    "predicted_edges": 4559,
+    "correct_edges": 4541,
+    "atom_f1": 0.9966,
+    "typed_atom_f1": 0.995,
+    "edge_f1": 0.9964,
+    "full_connectivity": 248,
+    "full_coarse_graph": 242
+  },
+  "baseline": {
+    "images": 260,
+    "atoms": 4312,
+    "predicted_atoms": 4331,
+    "correct_atoms": 3989,
+    "edges": 4556,
+    "predicted_edges": 4585,
+    "correct_edges": 4139,
+    "atom_f1": 0.9231,
+    "edge_f1": 0.9056,
+    "full_connectivity": 83
+  }
+}

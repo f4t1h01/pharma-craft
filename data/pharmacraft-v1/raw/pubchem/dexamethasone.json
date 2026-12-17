@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 5743,
+        "MolecularFormula": "C22H29FO5",
+        "MolecularWeight": "392.5",
+        "SMILES": "C[C@@H]1C[C@H]2[C@@H]3CCC4=CC(=O)C=C[C@@]4([C@]3([C@H](C[C@@]2([C@]1(C(=O)CO)O)C)O)F)C",
+        "ConnectivitySMILES": "CC1CC2C3CCC4=CC(=O)C=CC4(C3(C(CC2(C1(C(=O)CO)O)C)O)F)C",
+        "InChIKey": "UREBDLICKHMUKA-CXSFZGCWSA-N",
+        "IUPACName": "(8S,9R,10S,11S,13S,14S,16R,17R)-9-fluoro-11,17-dihydroxy-17-(2-hydroxyacetyl)-10,13,16-trimethyl-6,7,8,11,12,14,15,16-octahydrocyclopenta[a]phenanthren-3-one",
+        "XLogP": 1.9,
+        "TPSA": 94.8,
+        "Charge": 0,
+        "HBondDonorCount": 3,
+        "HBondAcceptorCount": 6,
+        "RotatableBondCount": 2,
+        "HeavyAtomCount": 28
+      }
+    ]
+  }
+}

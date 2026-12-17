@@ -1,0 +1,158 @@
+{
+  "esol": {
+    "images": 260,
+    "predicted_edges": 4772,
+    "edges": 4768,
+    "matched_edges": 4734,
+    "correct_orders": 4619,
+    "matched_order_accuracy": 0.9757,
+    "single_baseline_correct": 2200,
+    "single_baseline_accuracy": 0.4647,
+    "order_micro_f1": 0.9683,
+    "full_ordered_graph": 184,
+    "per_class": {
+      "single": {
+        "tp": 2175,
+        "predicted": 2277,
+        "reference": 2228,
+        "f1": 0.9656
+      },
+      "double": {
+        "tp": 290,
+        "predicted": 308,
+        "reference": 304,
+        "f1": 0.9477
+      },
+      "triple": {
+        "tp": 13,
+        "predicted": 13,
+        "reference": 16,
+        "f1": 0.8966
+      },
+      "aromatic": {
+        "tp": 2141,
+        "predicted": 2174,
+        "reference": 2220,
+        "f1": 0.9745
+      }
+    },
+    "localization": {
+      "images": 260,
+      "atoms": 4436,
+      "predicted_atoms": 4440,
+      "correct_atoms": 4423,
+      "edges": 4768,
+      "predicted_edges": 4772,
+      "correct_edges": 4734,
+      "atom_f1": 0.9966,
+      "typed_atom_f1": 0.9939,
+      "edge_f1": 0.9925,
+      "full_connectivity": 240,
+      "full_coarse_graph": 231
+    }
+  },
+  "tilt": {
+    "images": 65,
+    "predicted_edges": 1181,
+    "edges": 1192,
+    "matched_edges": 1169,
+    "correct_orders": 1125,
+    "matched_order_accuracy": 0.9624,
+    "single_baseline_correct": 537,
+    "single_baseline_accuracy": 0.4594,
+    "order_micro_f1": 0.9482,
+    "full_ordered_graph": 32,
+    "per_class": {
+      "single": {
+        "tp": 524,
+        "predicted": 557,
+        "reference": 557,
+        "f1": 0.9408
+      },
+      "double": {
+        "tp": 73,
+        "predicted": 82,
+        "reference": 76,
+        "f1": 0.9241
+      },
+      "triple": {
+        "tp": 2,
+        "predicted": 2,
+        "reference": 4,
+        "f1": 0.6667
+      },
+      "aromatic": {
+        "tp": 526,
+        "predicted": 540,
+        "reference": 555,
+        "f1": 0.9607
+      }
+    },
+    "localization": {
+      "images": 65,
+      "atoms": 1109,
+      "predicted_atoms": 1110,
+      "correct_atoms": 1101,
+      "edges": 1192,
+      "predicted_edges": 1181,
+      "correct_edges": 1169,
+      "atom_f1": 0.9923,
+      "typed_atom_f1": 0.9779,
+      "edge_f1": 0.9853,
+      "full_connectivity": 53,
+      "full_coarse_graph": 47
+    }
+  },
+  "freesolv": {
+    "images": 165,
+    "predicted_edges": 1969,
+    "edges": 1976,
+    "matched_edges": 1941,
+    "correct_orders": 1855,
+    "matched_order_accuracy": 0.9557,
+    "single_baseline_correct": 950,
+    "single_baseline_accuracy": 0.4894,
+    "order_micro_f1": 0.9404,
+    "full_ordered_graph": 97,
+    "per_class": {
+      "single": {
+        "tp": 915,
+        "predicted": 963,
+        "reference": 979,
+        "f1": 0.9423
+      },
+      "double": {
+        "tp": 113,
+        "predicted": 127,
+        "reference": 130,
+        "f1": 0.8794
+      },
+      "triple": {
+        "tp": 0,
+        "predicted": 0,
+        "reference": 6,
+        "f1": 0.0
+      },
+      "aromatic": {
+        "tp": 827,
+        "predicted": 879,
+        "reference": 861,
+        "f1": 0.9506
+      }
+    },
+    "localization": {
+      "images": 165,
+      "atoms": 1959,
+      "predicted_atoms": 1983,
+      "correct_atoms": 1941,
+      "edges": 1976,
+      "predicted_edges": 1969,
+      "correct_edges": 1941,
+      "atom_f1": 0.9848,
+      "typed_atom_f1": 0.9721,
+      "edge_f1": 0.984,
+      "full_connectivity": 143,
+      "full_coarse_graph": 129
+    }
+  }
+}

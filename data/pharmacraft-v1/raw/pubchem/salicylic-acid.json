@@ -1,0 +1,22 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 338,
+        "MolecularFormula": "C7H6O3",
+        "MolecularWeight": "138.12",
+        "SMILES": "C1=CC=C(C(=C1)C(=O)O)O",
+        "ConnectivitySMILES": "C1=CC=C(C(=C1)C(=O)O)O",
+        "InChIKey": "YGSDEFSMJLZEOE-UHFFFAOYSA-N",
+        "IUPACName": "2-hydroxybenzoic acid",
+        "XLogP": 2.3,
+        "TPSA": 57.5,
+        "Charge": 0,
+        "HBondDonorCount": 2,
+        "HBondAcceptorCount": 3,
+        "RotatableBondCount": 1,
+        "HeavyAtomCount": 10
+      }
+    ]
+  }
+}

@@ -4,3 +4,6 @@
 *.jpg binary
 *.ico binary
 *.sdf binary
+studio/research/therapeutic/raw/multiview-v1/*.pt filter=lfs diff=lfs merge=lfs -text
+studio/research/cv/landmarks/runs/*.pt filter=lfs diff=lfs merge=lfs -text
+studio/research/therapeutic/raw/graph/*.pt filter=lfs diff=lfs merge=lfs -text

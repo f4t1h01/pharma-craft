@@ -7,3 +7,6 @@
 apps/api/build
 .openai
 ocsr/models
+research/cv/landmarks/data
+research/cv/landmarks/runs
+research/therapeutic/raw

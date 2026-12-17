@@ -1,0 +1,194 @@
+{
+  "retrieval": {
+    "selected": 46,
+    "test": {
+      "multiview": {
+        "clean_text": {
+          "n": 4096,
+          "hits": 4086,
+          "top5": 4095,
+          "threshold": 0.5793329477310181,
+          "accepted": 3911,
+          "correct": 3905,
+          "false_if_absent": 236
+        },
+        "scan_text": {
+          "n": 4096,
+          "hits": 4056,
+          "top5": 4095,
+          "threshold": 0.5815861225128174,
+          "accepted": 3825,
+          "correct": 3808,
+          "false_if_absent": 250
+        },
+        "rotated_text": {
+          "n": 1024,
+          "hits": 1017,
+          "top5": 1024,
+          "threshold": 0.5821183323860168,
+          "accepted": 947,
+          "correct": 944,
+          "false_if_absent": 48
+        },
+        "clean_graph": {
+          "n": 4096,
+          "hits": 4070,
+          "top5": 4094,
+          "threshold": 0.3673589527606964,
+          "accepted": 3779,
+          "correct": 3764,
+          "false_if_absent": 196
+        },
+        "scan_graph": {
+          "n": 4096,
+          "hits": 4059,
+          "top5": 4093,
+          "threshold": 0.37029337882995605,
+          "accepted": 3725,
+          "correct": 3706,
+          "false_if_absent": 196
+        },
+        "rotated_graph": {
+          "n": 1024,
+          "hits": 1017,
+          "top5": 1023,
+          "threshold": 0.3648797869682312,
+          "accepted": 969,
+          "correct": 966,
+          "false_if_absent": 60
+        },
+        "clean_joint": {
+          "n": 4096,
+          "hits": 4094,
+          "top5": 4095,
+          "threshold": 0.5302866101264954,
+          "accepted": 4072,
+          "correct": 4071,
+          "false_if_absent": 206
+        },
+        "scan_joint": {
+          "n": 4096,
+          "hits": 4088,
+          "top5": 4096,
+          "threshold": 0.5333541035652161,
+          "accepted": 4053,
+          "correct": 4048,
+          "false_if_absent": 221
+        },
+        "rotated_joint": {
+          "n": 1024,
+          "hits": 1023,
+          "top5": 1024,
+          "threshold": 0.5317880511283875,
+          "accepted": 1016,
+          "correct": 1016,
+          "false_if_absent": 52
+        }
+      },
+      "pairnet": {
+        "clean_text": {
+          "n": 4096,
+          "hits": 4069,
+          "top5": 4094,
+          "threshold": 0.7506282329559326,
+          "accepted": 3993,
+          "correct": 3971,
+          "false_if_absent": 205
+        },
+        "scan_text": {
+          "n": 4096,
+          "hits": 552,
+          "top5": 706,
+          "threshold": 0.7492884993553162,
+          "accepted": 427,
+          "correct": 363,
+          "false_if_absent": 92
+        },
+        "rotated_text": {
+          "n": 1024,
+          "hits": 838,
+          "top5": 963,
+          "threshold": 0.7554373145103455,
+          "accepted": 581,
+          "correct": 562,
+          "false_if_absent": 52
+        }
+      },
+      "mixed": {
+        "clean_text": {
+          "n": 4096,
+          "hits": 3998,
+          "top5": 4092,
+          "threshold": 0.8185611367225647,
+          "accepted": 3352,
+          "correct": 3302,
+          "false_if_absent": 199
+        },
+        "scan_text": {
+          "n": 4096,
+          "hits": 335,
+          "top5": 466,
+          "threshold": 0.7553796768188477,
+          "accepted": 407,
+          "correct": 258,
+          "false_if_absent": 213
+        },
+        "rotated_text": {
+          "n": 1024,
+          "hits": 978,
+          "top5": 1024,
+          "threshold": 0.8320720791816711,
+          "accepted": 726,
+          "correct": 712,
+          "false_if_absent": 38
+        }
+      }
+    }
+  },
+  "atc": {
+    "complete": true,
+    "selected": "transfer83",
+    "test": {
+      "transfer41": {
+        "n": 358,
+        "hits": 160,
+        "top3": 203,
+        "loss": 2.7509572505950928
+      },
+      "scratch41": {
+        "n": 358,
+        "hits": 152,
+        "top3": 209,
+        "loss": 2.8597171306610107
+      },
+      "transfer83": {
+        "n": 358,
+        "hits": 166,
+        "top3": 208,
+        "loss": 2.74613618850708
+      },
+      "scratch83": {
+        "n": 358,
+        "hits": 154,
+        "top3": 212,
+        "loss": 2.876274585723877
+      },
+      "transfer127": {
+        "n": 358,
+        "hits": 165,
+        "top3": 206,
+        "loss": 2.733273983001709
+      },
+      "scratch127": {
+        "n": 358,
+        "hits": 153,
+        "top3": 211,
+        "loss": 2.818868637084961
+      }
+    }
+  },
+  "training": {
+    "stop": "plateau",
+    "epochs": 60
+  }
+}

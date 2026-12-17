@@ -1,0 +1,180 @@
+[
+  {
+    "id": "empty",
+    "smiles": "",
+    "proposedPolicy": "reject",
+    "reason": "empty input",
+    "observedHttpStatus": 422,
+    "observedErrorShape": [
+      "detail"
+    ],
+    "policyImplemented": true
+  },
+  {
+    "id": "whitespace",
+    "smiles": " ",
+    "proposedPolicy": "reject",
+    "reason": "blank input",
+    "observedHttpStatus": 422,
+    "observedErrorShape": [
+      "detail"
+    ],
+    "policyImplemented": true
+  },
+  {
+    "id": "text",
+    "smiles": "not-a-molecule(",
+    "proposedPolicy": "reject",
+    "reason": "syntax",
+    "observedHttpStatus": 422,
+    "observedErrorShape": [
+      "detail"
+    ],
+    "policyImplemented": true
+  },
+  {
+    "id": "open-ring",
+    "smiles": "C1CC",
+    "proposedPolicy": "reject",
+    "reason": "unclosed ring",
+    "observedHttpStatus": 422,
+    "observedErrorShape": [
+      "detail"
+    ],
+    "policyImplemented": true
+  },
+  {
+    "id": "open-branch",
+    "smiles": "CC(",
+    "proposedPolicy": "reject",
+    "reason": "unclosed branch",
+    "observedHttpStatus": 422,
+    "observedErrorShape": [
+      "detail"
+    ],
+    "policyImplemented": true
+  },
+  {
+    "id": "carbon-five",
+    "smiles": "C(C)(C)(C)(C)C",
+    "proposedPolicy": "reject",
+    "reason": "valence",
+    "observedHttpStatus": 422,
+    "observedErrorShape": [
+      "detail"
+    ],
+    "policyImplemented": true
+  },
+  {
+    "id": "oxygen-three",
+    "smiles": "CO(C)C",
+    "proposedPolicy": "reject",
+    "reason": "neutral oxygen valence",
+    "observedHttpStatus": 422,
+    "observedErrorShape": [
+      "detail"
+    ],
+    "policyImplemented": true
+  },
+  {
+    "id": "wildcard",
+    "smiles": "*",
+    "proposedPolicy": "unsupported",
+    "reason": "undefined atom",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": false
+  },
+  {
+    "id": "embedded-wildcard",
+    "smiles": "CC*",
+    "proposedPolicy": "unsupported",
+    "reason": "undefined atom",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": false
+  },
+  {
+    "id": "salt",
+    "smiles": "CC(=O)[O-].[Na+]",
+    "proposedPolicy": "explicit_policy",
+    "reason": "multiple fragments",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": null
+  },
+  {
+    "id": "isotope",
+    "smiles": "[13CH4]",
+    "proposedPolicy": "explicit_policy",
+    "reason": "isotope",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": null
+  },
+  {
+    "id": "radical",
+    "smiles": "[CH3]",
+    "proposedPolicy": "explicit_policy",
+    "reason": "radical",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": null
+  },
+  {
+    "id": "trailing-name",
+    "smiles": "CC arbitrary-name",
+    "proposedPolicy": "explicit_policy",
+    "reason": "parser accepts name suffix",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": null
+  },
+  {
+    "id": "charged",
+    "smiles": "C[NH3+]",
+    "proposedPolicy": "accept",
+    "reason": "valid formal charge",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": true
+  },
+  {
+    "id": "aromatic",
+    "smiles": "c1ccccc1",
+    "proposedPolicy": "accept",
+    "reason": "aromatic ring",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": true
+  },
+  {
+    "id": "stereo-r",
+    "smiles": "C[C@H](O)C(=O)O",
+    "proposedPolicy": "accept",
+    "reason": "specified stereo",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": true
+  },
+  {
+    "id": "stereo-s",
+    "smiles": "C[C@@H](O)C(=O)O",
+    "proposedPolicy": "accept",
+    "reason": "opposite stereo",
+    "observedHttpStatus": 200,
+    "observedErrorShape": null,
+    "policyImplemented": true
+  },
+  {
+    "id": "too-long",
+    "smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+    "proposedPolicy": "reject",
+    "reason": "API length limit",
+    "observedHttpStatus": 422,
+    "observedErrorShape": [
+      "detail"
+    ],
+    "policyImplemented": true
+  }
+]

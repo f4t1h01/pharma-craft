@@ -292,6 +292,15 @@ export function FromPhoto({ inspect, done }) {
 					</>
 				)}
 			</div>
+			{!window.PHARMA_PHOTOS && (
+				<div className="cv-note">
+					<ScanLine size={16} />
+					<a href="vision-lab.html" target="_blank" rel="noopener noreferrer">
+						Open Vision lab
+					</a>
+					<span>Inspect atom and bond predictions from our local CNN.</span>
+				</div>
+			)}
 			{server && status && (
 				<label className="scan-option">
 					<input

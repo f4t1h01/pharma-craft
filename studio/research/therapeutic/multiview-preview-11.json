@@ -1,0 +1,267 @@
+{
+  "epoch": 11,
+  "preview": true,
+  "candidates": 40,
+  "in_exclusion_list": 35,
+  "seed": 662,
+  "clean": {
+    "PairNet_mixed": {
+      "top1": 36,
+      "top5": 40,
+      "errors": [
+        {
+          "target": "Caffeine",
+          "first": "Theophylline"
+        },
+        {
+          "target": "Salicylic acid",
+          "first": "Paracetamol"
+        },
+        {
+          "target": "Methyl salicylate",
+          "first": "Salicylic acid"
+        },
+        {
+          "target": "Erythromycin",
+          "first": "Azithromycin"
+        }
+      ]
+    },
+    "text": {
+      "top1": 33,
+      "top5": 40,
+      "errors": [
+        {
+          "target": "Caffeine",
+          "first": "Theophylline"
+        },
+        {
+          "target": "Salicylic acid",
+          "first": "Benzoic acid"
+        },
+        {
+          "target": "Methyl salicylate",
+          "first": "Benzoic acid"
+        },
+        {
+          "target": "Ampicillin",
+          "first": "Amoxicillin"
+        },
+        {
+          "target": "Dexamethasone",
+          "first": "Hydrocortisone"
+        },
+        {
+          "target": "Erythromycin",
+          "first": "Azithromycin"
+        },
+        {
+          "target": "Simvastatin",
+          "first": "Hydrocortisone"
+        }
+      ]
+    },
+    "graph": {
+      "top1": 34,
+      "top5": 40,
+      "errors": [
+        {
+          "target": "Caffeine",
+          "first": "Theophylline"
+        },
+        {
+          "target": "Nicotinamide",
+          "first": "Metformin"
+        },
+        {
+          "target": "Salicylic acid",
+          "first": "Aspirin"
+        },
+        {
+          "target": "Benzoic acid",
+          "first": "Aspirin"
+        },
+        {
+          "target": "Erythromycin",
+          "first": "Azithromycin"
+        },
+        {
+          "target": "Simvastatin",
+          "first": "Hydrocortisone"
+        }
+      ]
+    },
+    "joint": {
+      "top1": 35,
+      "top5": 40,
+      "errors": [
+        {
+          "target": "Caffeine",
+          "first": "Theophylline"
+        },
+        {
+          "target": "Salicylic acid",
+          "first": "Benzoic acid"
+        },
+        {
+          "target": "Dexamethasone",
+          "first": "Hydrocortisone"
+        },
+        {
+          "target": "Erythromycin",
+          "first": "Azithromycin"
+        },
+        {
+          "target": "Simvastatin",
+          "first": "Hydrocortisone"
+        }
+      ]
+    }
+  },
+  "rotated_grid": {
+    "PairNet_mixed": {
+      "top1": 31,
+      "top5": 40,
+      "errors": [
+        {
+          "target": "Caffeine",
+          "first": "Theophylline"
+        },
+        {
+          "target": "Nicotinamide",
+          "first": "5-Fluorouracil"
+        },
+        {
+          "target": "Salicylic acid",
+          "first": "Ascorbic acid"
+        },
+        {
+          "target": "Benzoic acid",
+          "first": "Paracetamol"
+        },
+        {
+          "target": "Methyl salicylate",
+          "first": "Salicylic acid"
+        },
+        {
+          "target": "Benzocaine",
+          "first": "Aspirin"
+        },
+        {
+          "target": "Theophylline",
+          "first": "Metformin"
+        },
+        {
+          "target": "Dexamethasone",
+          "first": "Hydrocortisone"
+        },
+        {
+          "target": "Erythromycin",
+          "first": "Azithromycin"
+        }
+      ]
+    },
+    "text": {
+      "top1": 32,
+      "top5": 40,
+      "errors": [
+        {
+          "target": "Caffeine",
+          "first": "Theophylline"
+        },
+        {
+          "target": "Salicylic acid",
+          "first": "Benzoic acid"
+        },
+        {
+          "target": "Methyl salicylate",
+          "first": "Benzoic acid"
+        },
+        {
+          "target": "Isoniazid",
+          "first": "Metformin"
+        },
+        {
+          "target": "Ampicillin",
+          "first": "Amoxicillin"
+        },
+        {
+          "target": "Dexamethasone",
+          "first": "Hydrocortisone"
+        },
+        {
+          "target": "Chlorpromazine",
+          "first": "Diclofenac"
+        },
+        {
+          "target": "Simvastatin",
+          "first": "Hydrocortisone"
+        }
+      ]
+    },
+    "graph": {
+      "top1": 33,
+      "top5": 40,
+      "errors": [
+        {
+          "target": "Caffeine",
+          "first": "Theophylline"
+        },
+        {
+          "target": "Nicotinamide",
+          "first": "Metformin"
+        },
+        {
+          "target": "Salicylic acid",
+          "first": "Hydrocortisone"
+        },
+        {
+          "target": "Benzoic acid",
+          "first": "Aspirin"
+        },
+        {
+          "target": "Methyl salicylate",
+          "first": "Aspirin"
+        },
+        {
+          "target": "Chlorpromazine",
+          "first": "Diclofenac"
+        },
+        {
+          "target": "Simvastatin",
+          "first": "Hydrocortisone"
+        }
+      ]
+    },
+    "joint": {
+      "top1": 34,
+      "top5": 40,
+      "errors": [
+        {
+          "target": "Caffeine",
+          "first": "Theophylline"
+        },
+        {
+          "target": "Isoniazid",
+          "first": "Metformin"
+        },
+        {
+          "target": "Dexamethasone",
+          "first": "Hydrocortisone"
+        },
+        {
+          "target": "Erythromycin",
+          "first": "Azithromycin"
+        },
+        {
+          "target": "Chlorpromazine",
+          "first": "Diclofenac"
+        },
+        {
+          "target": "Simvastatin",
+          "first": "Hydrocortisone"
+        }
+      ]
+    }
+  }
+}

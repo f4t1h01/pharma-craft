@@ -1,0 +1,28 @@
+{
+  "model": {
+    "images": 65,
+    "atoms": 1109,
+    "predicted_atoms": 1108,
+    "correct_atoms": 1102,
+    "edges": 1192,
+    "predicted_edges": 1186,
+    "correct_edges": 1178,
+    "atom_f1": 0.9941,
+    "typed_atom_f1": 0.9752,
+    "edge_f1": 0.9907,
+    "full_connectivity": 57,
+    "full_coarse_graph": 44
+  },
+  "baseline": {
+    "images": 65,
+    "atoms": 1109,
+    "predicted_atoms": 1103,
+    "correct_atoms": 986,
+    "edges": 1192,
+    "predicted_edges": 1191,
+    "correct_edges": 1040,
+    "atom_f1": 0.8915,
+    "edge_f1": 0.8728,
+    "full_connectivity": 19
+  }
+}

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PharmaCraft / Vision lab</title>
+<style>
+:root{--ink:#132f29;--muted:#546862;--paper:#f4f5ef;--line:#dce2db;--green:#08644d;--lime:#d9f592;--amber:#b85113;--mono:ui-monospace,'SF Mono',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
+button,select,label,summary{cursor:pointer}
+button,select{border:1px solid var(--line);border-radius:8px;background:white}
+button{padding:9px 13px;font-size:14px;font-weight:550;transition:background .15s}
+button:hover,select:hover{background:#edf3ec}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #68bcb4;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+svg{flex:none;vertical-align:middle}
+header{background:#102f27;color:white}
+.wrap{width:min(1200px,94%);margin:auto}
+.row,.brand,.group,.tools,.check,.legend,.load{display:flex;align-items:center}
+.row,.tools{justify-content:space-between;gap:12px}
+header .row{height:64px}
+.brand{gap:13px;font-size:19px;letter-spacing:-.5px;font-weight:650}
+.brand span{font-weight:400;color:#c4d7ca;border-left:1px solid #527068;padding-left:15px;font-size:16px;letter-spacing:0}
+.small,.eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:1.1px;text-transform:uppercase}
+.load{gap:9px;color:var(--lime)}
+.load::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.load.busy::before{animation:pulse .75s infinite alternate}
+@keyframes pulse{to{opacity:.25}}
+.load.error{color:#ffc3a9}
+.intro{margin:26px 0 22px}
+h1,h2,p{margin:0}
+h1{font:400 clamp(36px,4vw,50px)/1.12 Georgia,serif;letter-spacing:-1.75px}
+.intro p{margin-top:7px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 5px #1f322205}
+.viewer{display:flex;flex-direction:column;min-width:0}
+.tools{padding:13px 17px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.group{background:#eef1eb;padding:4px;gap:3px;border-radius:10px}
+.group button{border:none;background:transparent;color:var(--muted);padding:7px 12px}
+.group button:hover{background:#dce5dc}
+.group button[aria-pressed=true]{color:white;background:var(--ink)}
+.check{font-size:13px;gap:7px;white-space:nowrap}
+input[type=checkbox]{margin:0;width:16px;height:16px}
+.check:has(input:disabled){color:#88948f;cursor:default}
+.stage{position:relative;flex:1;min-height:clamp(365px,51vh,575px);background:#fafbf7;color:#63766d;background-image:radial-gradient(#c9d8cc 0.7px,transparent 0.8px);background-size:17px 17px}
+.stage.dark{background-color:#112622;background-image:radial-gradient(#36534d 0.7px,transparent 0.8px);color:#acc6b5}
+.stage canvas{position:absolute;inset:0;display:block;margin:auto;width:100%;height:100%;object-fit:contain;touch-action:manipulation}
+.stage .small{position:absolute;left:16px;top:15px;writing-mode:vertical-rl;pointer-events:none}
+.overlay{position:absolute;inset:0;background:#fbfcf9ee;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-size:15px;text-align:center;color:var(--ink);padding:22px}
+#hint{font:12px var(--mono);color:var(--muted)}
+.inspect{min-height:54px;border-top:1px solid var(--line);padding:13px 18px;flex-wrap:wrap}
+.legend{flex-wrap:wrap;gap:17px}
+.dash{width:20px;display:inline-block;border-bottom:2px dashed #cf6a21;margin-right:6px;vertical-align:middle}
+.truth{font-size:13px;color:var(--amber)}
+.controls{display:flex;flex-direction:column;gap:16px}
+.panel{padding:21px 22px}
+h2{font-weight:650;font-size:17px;letter-spacing:-.35px}
+.field{font-size:13px;color:var(--muted);display:block;margin:16px 0 6px;font-weight:500}
+select{font-weight:600;width:100%;padding:9px 10px}
+#conditions{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#conditions button{padding:8px 2px;font-size:13px}
+#conditions button[aria-pressed=true]{border-color:#49917b;background:#e1f3e6;color:#035840}
+#upload{width:100%;border-style:dashed;border-color:#99b7a9;padding:11px 8px;background:#f9fbf7;color:var(--green);margin-top:19px}
+#upload:hover,#upload.drag{background:#ddf2e5}
+#upload svg{margin-right:7px}
+.fine{color:var(--muted);font-size:13px;line-height:1.45}
+#note{margin-top:9px;overflow-wrap:anywhere}
+#warning{color:#9f411d;margin-top:7px}
+.result{background:#123b32;color:white;border:none;flex:1}
+.result .eyebrow{color:#c7ddd3}
+#runtime{font:13px var(--mono);color:var(--lime)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 19px}
+.metrics div+div{border-left:1px solid #487064;padding-left:22px}
+.metrics strong{display:block;font:normal 47px/1.1 Georgia,serif;color:var(--lime);font-variant-numeric:lining-nums}
+.metrics span{font-size:14px;color:#e1eee7}
+.elements{display:grid;grid-template-columns:1fr 1fr;gap:10px 23px;border-top:1px solid #426259;padding-top:16px}
+.element{display:flex;gap:8px;align-items:center;color:#d7e7e0;font-size:13px}
+.element b{margin-left:auto;color:white;font:14px var(--mono)}
+.dot{display:inline-block;width:10px;height:10px;border:1px solid #ffffff80;border-radius:50%;background:var(--c)}
+footer{padding:19px 0 35px;line-height:1.55}
+summary{color:var(--green);font-weight:600;font-size:14px}
+details p{max-width:860px;margin:8px 0}
+footer>p{margin-top:7px}
+@media(max-width:1030px){.workspace{grid-template-columns:minmax(0,1fr) 290px;gap:14px}.panel{padding:18px 16px}.group button{padding:7px 8px;font-size:13px}.tools{padding:10px}.check{font-size:12px}.stage .small{display:none}.elements{gap:10px}.inspect{padding:12px}.metrics div+div{padding-left:16px}}
+@media(max-width:820px){.workspace{display:flex;flex-direction:column}.controls{display:contents}.panel:first-child{order:-1;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.panel:first-child h2{display:none}.field{margin:0;grid-row:1}.panel:first-child #upload{margin-top:5px}.panel:first-child #note{margin:5px 0;align-self:center}#warning{grid-column:1/-1}.metrics{margin:10px 0}.elements{grid-template-columns:repeat(4,1fr)}.stage{min-height:min(79vw,500px)}.intro{margin:16px 0}.intro p{font-size:14px}.brand{font-size:17px}.brand span{font-size:14px}.load{font-size:10px}.wrap{width:95%}header .row{height:54px}}
+@media(max-width:560px){.brand{gap:8px}.brand span{padding-left:8px}.brand svg{width:24px}.wrap{width:94%}.group{width:100%}.group button{flex:1;padding:7px 2px;white-space:nowrap;font-size:12px}.tools{gap:9px}.tools .check{margin-left:4px}.panel:first-child{display:flex;flex-direction:column;gap:8px}.field{display:none}.panel:first-child #upload{margin:0;padding:7px}.panel:first-child #note{margin:0;font-size:12px;align-self:start}.panel{padding:13px}.elements{grid-template-columns:1fr 1fr;gap:10px 28px}.load{letter-spacing:.2px}.stage{min-height:90vw}h1{font-size:32px}.intro{margin:14px 0}.intro p{margin-top:5px}.inspect{gap:6px}.metrics strong{font-size:36px}.legend{gap:12px}.truth{font-size:12px}}
+
+#versions{display:flex;gap:4px;margin:0 0 13px}
+#versions button{flex:1;padding:8px 4px;font-size:13px}
+#versions button[aria-pressed=true]{background:var(--ink);color:white}
+#goal{font-size:13px;margin:8px 0;color:var(--green)}
+#report{padding:22px 0 16px;border-top:1px solid var(--line);margin-top:26px}
+#report h2{font:normal 30px Georgia,serif}
+#report p{max-width:950px;font-size:14px;line-height:1.5;margin-top:10px}
+#report table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:15px}
+#report th,#report td{border-bottom:1px solid #ccd9ce;padding:10px 6px;text-align:right;font-variant-numeric:tabular-nums}
+#report th:first-child,#report td:first-child{text-align:left}
+#report th{font-size:13px;color:var(--muted)}
+#report tr.highlight{background:#e2eddd;color:#064937}
+#report details{padding-top:16px}
+#report summary{font-size:16px}
+#report .fine{margin-bottom:10px}
+#report li{margin:6px 0}
+#orderLegend{display:flex;align-items:center;flex-wrap:wrap;padding:0 18px 14px;gap:8px 17px;font-size:13px}
+#orderLegend span{display:inline-flex;align-items:center;gap:6px}
+#orderLegend i{width:17px;border-top:3px solid var(--color);border-radius:2px}
+#orderLegend b{font:12px var(--mono);color:var(--muted)}
+#orderLegend.muted span{opacity:.55}
+#report #connectivityTitle{margin-top:26px;font-size:25px}
+#versions button{white-space:nowrap}
+@media(max-width:560px){#report .results{overflow-x:auto}#report table{min-width:450px}#orderLegend{padding:0 12px 12px;gap:5px 12px}}
+#challenge{padding:14px 18px 15px;border-top:1px solid var(--line);background:#fbfcf9}
+#challenge summary{font-size:15px;font-weight:650}
+#adjusted{float:right;color:var(--muted);font-size:12px;font-weight:400;line-height:22px}
+#challenge .sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:20px;align-items:center;margin:15px 0 3px}
+.sliders label{min-width:0;font-size:13px;color:var(--muted)}
+.sliders output{color:var(--ink);font:13px var(--mono);float:right}
+.sliders input{display:block;cursor:ew-resize;width:100%;margin:6px 0 2px;padding:0}
+#reset{font-size:13px;padding:8px 12px}
+#comparison{font-size:13px;display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+#comparison b{font:600 14px var(--mono);color:var(--green)}
+#comparison small{font:12px var(--mono);color:#a84713}
+#comparison .fine{font-size:12px}
+@media(max-width:1030px){#challenge .sliders{gap:13px}#challenge{padding:12px}}
+@media(max-width:560px){#challenge .sliders{grid-template-columns:1fr 1fr;gap:10px 18px}#reset{justify-self:end}#comparison{gap:5px 12px}#comparison .fine{width:100%}#adjusted{font-size:11px}}
+@media(max-width:820px){#versions{margin:0;grid-column:1/-1}#goal{grid-column:1/-1}#report table{font-size:13px}#report th{font-size:12px}#report th,#report td{padding:8px 3px}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg width="31" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20L15 6L26 13L22 26Z" stroke="#d9f592" stroke-width="2" fill="none"/><g fill="#d9f592" stroke="#102f27" stroke-width="1.4"><circle cx="5" cy="20" r="4.5"/><circle cx="15" cy="6" r="5"/><circle cx="26" cy="13" r="4"/><circle cx="22" cy="26" r="4.5"/></g></svg>PharmaCraft <span>Vision lab</span></div>
+<div class="load small busy" id="status" role="status">Loading</div>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<h1>Molecular landmarks</h1>
+<p>Three neural networks trained from scratch on 400 molecules. Try the Ordered model to see predicted bond types.</p>
+</section>
+<div class="workspace">
+<section class="card viewer" aria-label="Interactive prediction">
+<div class="tools">
+<div class="group" id="modes" role="group" aria-label="View">
+<button data-view="image" aria-pressed="false">Drawing</button>
+<button data-view="pred" aria-pressed="true">Landmarks</button>
+<button data-view="atom_map" aria-pressed="false">Atom map</button>
+<button data-view="bond_map" aria-pressed="false">Bond map</button>
+</div>
+<label class="check" title="Compare against known coordinates on generated samples"><input type="checkbox" id="ref" disabled>Show reference</label>
+</div>
+<div class="stage" id="stage">
+<canvas id="drawing" width="960" height="960" role="img" aria-label="Molecular landmarks"></canvas>
+<span class="small">192 × 192 px</span>
+<div class="overlay" id="waiting"><span id="progress">Loading samples…</span><button id="retry" hidden>Try again</button></div>
+</div>
+<div class="inspect row">
+<div class="legend">
+<label class="check"><input type="checkbox" id="atoms" checked>Atoms</label>
+<label class="check"><input type="checkbox" id="bonds" checked>Links</label>
+<span class="truth" id="truth" hidden><i class="dash"></i>Reference</span>
+</div>
+<span id="hint" aria-live="polite">Select a sample to begin</span>
+</div>
+<div id="orderLegend" hidden><label class="check"><input type="checkbox" id="showOrders" checked>Bond types</label></div>
+<details id="challenge" open>
+<summary><span id="adjusted">Original input</span>Live challenge</summary>
+<div class="sliders">
+<label for="rotation"><output id="angleValue" for="rotation">0°</output>Rotation
+<input type="range" id="rotation" min="-180" max="180" value="0" step="1"></label>
+<label for="defocus"><output id="blurValue" for="defocus">0.0 px</output>Blur
+<input type="range" id="defocus" min="0" max="3.5" step="0.1" value="0"></label>
+<label for="tilt"><output id="tiltValue" for="tilt">0%</output>Tilt
+<input type="range" id="tilt" min="-40" max="40" step="1" value="0"></label>
+<button type="button" id="reset" disabled>Reset</button>
+</div>
+<div id="comparison" aria-live="polite" hidden>
+<span>Centers <b id="centerHits"></b> <small id="centerExtras"></small></span>
+<span>Links <b id="linkHits"></b> <small id="linkExtras"></small></span>
+<span id="orderScore" hidden>Bond types <b id="orderHits"></b></span>
+<span class="fine">Matched / reference</span>
+</div>
+</details>
+</section>
+<aside class="controls">
+<section class="card panel">
+<h2>Compare models</h2>
+<div id="versions" role="group" aria-label="Training variant"><button data-net="standard" aria-pressed="false">Standard</button><button data-net="perspective" aria-pressed="false">Perspective</button><button data-net="ordered" aria-pressed="true">Ordered</button></div>
+<label class="field" for="sample">Molecule</label>
+<select id="sample" aria-label="Sample molecule"></select>
+<span class="field">Image condition</span>
+<div id="conditions" role="group" aria-label="Image condition"></div>
+<p id="goal" hidden></p>
+<button id="upload"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V2M5 7L10 2L15 7M2 12V17H18V12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Upload a drawing</button>
+<input id="uploadFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<p class="fine" id="note">Crop tightly around one structure. The model runs entirely in this browser.</p>
+<p id="warning" class="fine" role="alert" hidden></p>
+</section>
+<section class="card panel result" aria-live="polite">
+<div class="row"><h2 class="eyebrow">Model output</h2><span id="runtime" title="Inference time">—</span></div>
+<div class="metrics">
+<div><strong id="ac">—</strong><span>Atom centers</span></div>
+<div><strong id="bc">—</strong><span>Inferred links</span></div>
+</div>
+<div id="elements" class="elements"></div>
+</section>
+</aside>
+</div>
+<!-- TEXTMODE -->
+<section id="report">
+<h2>Can the model read bond types?</h2>
+<p>The Ordered model predicts single, double, triple and aromatic bonds. A full match requires every center, atom class, connection and bond type to match the reference, with no extras. Classes are carbon, nitrogen, oxygen and other.</p>
+<div class="results"><table><thead><tr><th>Ordered model</th><th>Correct types / reference bonds</th><th>Bond type F1</th><th>Full matches / images</th></tr></thead><tbody id="orderScores"></tbody></table></div>
+<p class="fine">Bond type F1 penalizes missing, extra and incorrectly typed links. The model missed all six triple bonds on FreeSolv. These synthetic tests do not measure performance on real photographs. The model does not infer stereochemistry or charges.</p>
+<details><summary>How did we train the Ordered model?</summary>
+<p>We trained 64,190 parameters for 20 epochs with 2,400 views per epoch. The network predicts four bond type scores at each bond midpoint. It keeps the type from the strongest midpoint peak assigned to a pair of atoms. The two earlier models below use a different training schedule and only estimate connectivity and atom classes.</p>
+</details>
+<h2 id="connectivityTitle">How often did every connection match?</h2>
+<p>Each score counts drawings where the method found every atom within four pixels and recovered all links with no extras. We ignore element labels and bond order in this comparison.</p>
+<div class="results"><table><thead><tr><th>Evaluation set</th><th>OpenCV</th><th>Standard</th><th>Perspective</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="fine">All images are synthetic. The first two rows use the same 65 held-out ESOL molecules. The last row uses 165 different FreeSolv molecules. The three tilt examples illustrate a gain, a regression and a shared failure.</p>
+<details><summary>What changed between the two training runs?</summary>
+<p>Both models started from random weights on a single NVIDIA L4. Each used 64,122 parameters, 400 training structures, 1,600 images per epoch and 14 epochs. The Perspective model replaced half of the training views with tilted monochrome drawings in varied line widths and font sizes. Peak thresholds were selected independently on 65 validation molecules.</p>
+<p>The neural network predicts two heatmaps and four atom classes. A geometric decoder connects pairs whose midpoint matches a peak. OpenCV clusters the endpoints of detected line segments. Neither approach identifies bond order or stereochemistry.</p>
+<p>Source structures from ESOL (Delaney) and FreeSolv (MobleyLab, CC BY 4.0). We generated drawings and coordinate labels using RDKit. The browser only passes image pixels into the network.</p>
+</details></section>
+<footer class="fine">
+<details><summary>How to read the prediction</summary>
+<p>The model predicts heatmaps for atom centers and bond midpoints. Bright spots mark stronger model responses. The decoder uses those points and their geometry to connect atoms. Each link represents one inferred connection, regardless of bond order.</p>
+<p>Use the dashed orange reference to compare positions on synthetic samples. User uploads have no reference. The drawing may omit carbon labels, so look for predicted carbon points at corners and line ends.</p>
+<p>The live challenge fits the rotated drawing inside the frame, applies perspective tilt and then adds Gaussian blur. The network reads the changed pixels each time. On synthetic examples, we count the closest pairs of predicted and reference centers within four pixels, using each center once. A link matches when both endpoints match an actual connection. Orange counts show extra predictions. Element labels and bond order do not affect these two counts.</p>
+</details>
+<p>Only the Ordered model predicts bond types. The live count credits a bond type only when both endpoints and the bond type match. Check the prediction against the drawing before using it.</p>
+</footer>
+</main>
+<script>
+'use strict';
+/* RUNTIME */
+const $=id=>document.getElementById(id);
+const canvas=$('drawing'),ctx=canvas.getContext('2d');
+const colors={C:'#09936c',N:'#3979ed',O:'#f25143',X:'#a967cc'};
+const names={C:'Carbon',N:'Nitrogen',O:'Oxygen',X:'Other'};
+let mode='pred',data=null,imgs={},samples=[],selected=null,active=-1,request=0,lastJob=null;
+const metrics=/* METRICS */ null;
+const orderColors={single:'#00877b',double:'#2259d4',triple:'#b32d61',aromatic:'#8e42bd'};
+for(const [order,color] of Object.entries(orderColors)){
+ const el=document.createElement('span');el.style.setProperty('--color',color);
+ el.innerHTML='<i></i>'+order[0].toUpperCase()+order.slice(1)+' <b id="order-'+order+'"></b>';
+ $('orderLegend').append(el);
+}
+$('showOrders').onchange=()=>draw();
+['ESOL · four views','ESOL · tilted','FreeSolv · mixed'].forEach((name,i)=>{
+ const stat=metrics.ordered[['esol','tilt','freesolv'][i]];
+ const details=$('orderScores').insertRow();
+ for(const cell of [name,stat.correct_orders+' / '+stat.edges,stat.order_micro_f1.toFixed(3),stat.full_ordered_graph+' / '+stat.images]){
+  details.insertCell().textContent=cell;
+ }
+ const row=$('scores').insertRow();if(i===1)row.className='highlight';
+ row.insertCell().textContent=name;
+ for(const net of ['opencv','standard','perspective']){
+  const m=metrics[net][i];row.insertCell().textContent=m.full_connectivity+' / '+m.images;
+ }
+});
+$('versions').onclick=e=>{
+ const net=e.target.dataset.net;
+ if(!net)return;
+ for(const btn of $('versions').children)btn.setAttribute('aria-pressed',String(btn.dataset.net===net));
+ useNetwork(net);
+ lastJob?.();
+};
+const fileHint=$('note').textContent;
+for(const [el,name] of Object.entries(names)){
+ const item=document.createElement('div');item.className='element';
+ item.innerHTML='<i class="dot" style="--c:'+colors[el]+'"></i>'+name+'<b id="num'+el+'">—</b>';
+ $('elements').append(item);
+}
+// Recompute every view from the original input, never from the last slider frame.
+let challengeTimer;
+const adjustments=[$('rotation'),$('defocus'),$('tilt')];
+function queueChallenge(){
+ const [degrees,sigma,percent]=adjustments.map(el=>el.valueAsNumber);
+ const labels=[degrees+'°',sigma.toFixed(1)+' px',percent+'%'];
+ ['angleValue','blurValue','tiltValue'].forEach((id,i)=>{
+  $(id).value=labels[i];adjustments[i].setAttribute('aria-valuetext',labels[i]);
+ });
+ $('reset').disabled=!degrees&&!sigma&&!percent;
+ $('adjusted').textContent=$('reset').disabled?'Original input':'Modified input';
+ clearTimeout(challengeTimer);
+ status('Updating','busy');
+ challengeTimer=setTimeout(()=>lastJob?.(true),125);
+}
+adjustments.forEach(el=>el.addEventListener('input',queueChallenge));
+$('reset').onclick=()=>{
+ for(const el of adjustments)el.value='0';
+ queueChallenge();
+};
+function gaussianBlur(image,n,sigma){
+ const radius=Math.ceil(3*sigma),kernel=[];
+ let total=0;
+ for(let i=-radius;i<=radius;i++){
+  const v=Math.exp(-.5*i*i/(sigma*sigma));kernel.push(v);total+=v;
+ }
+ const tmp=new Float32Array(image.length);
+ for(let pass=0;pass<2;pass++){
+  const src=pass?tmp:image,dest=pass?image:tmp;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   const pos=4*(y*n+x);
+   let r=0,g=0,b=0;
+   for(let j=-radius;j<=radius;j++){
+    const offset=Math.max(0,Math.min(n-1,(pass?y:x)+j));
+    const k=4*(pass?offset*n+x:y*n+offset),w=kernel[j+radius];
+    r+=src[k]*w;g+=src[k+1]*w;b+=src[k+2]*w;
+   }
+   dest[pos]=r/total;dest[pos+1]=g/total;dest[pos+2]=b/total;
+  }
+ }
+}
+function applyChallenge(c,context,ref){
+ const [degrees,sigma,percent]=adjustments.map(el=>el.valueAsNumber);
+ if(!degrees&&!sigma&&!percent)return ref;
+ const n=c.width,half=n/2,angle=degrees*Math.PI/180,t=percent/100;
+ const cs=Math.cos(angle),sn=Math.sin(angle),fit=Math.abs(cs)+Math.abs(sn);
+ // A common letterbox scale keeps the entire square visible even at +/-40% tilt.
+ const scale=(1-Math.abs(t))/fit,project=t/(fit*half);
+ let result=ref,frame=context.getImageData(0,0,n,n);
+ if(degrees||percent){
+  if(ref)result={...ref,atoms:ref.atoms.map(([x,y,...labels])=>{
+   const u=cs*(x-half)-sn*(y-half),v=sn*(x-half)+cs*(y-half);
+   const k=scale/(1+project*v);
+   return [half+k*u,half+k*v,...labels];
+  })};
+  // Inverse map output pixel centers, using bilinear sampling on a white background.
+  const src=frame.data;
+  frame=context.createImageData(n,n);
+  const dest=frame.data;dest.fill(255);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   const dx=x+.5-half,dy=y+.5-half,d=scale-project*dy;
+   if(d<=0)continue;
+   const u=half+(cs*dx+sn*dy)/d,v=half+(cs*dy-sn*dx)/d;
+   if(u<0||v<0||u>=n||v>=n)continue;
+   const a=Math.max(0,u-.5),b=Math.max(0,v-.5),x0=Math.floor(a),y0=Math.floor(b);
+   const i=4*(y0*n+x0),j=i+(x0<n-1?4:0),step=y0<n-1?4*n:0;
+   const f=a-x0,g=b-y0;
+   for(let k=0;k<3;k++){
+    dest[4*(y*n+x)+k]=(1-g)*((1-f)*src[i+k]+f*src[j+k])+g*((1-f)*src[i+step+k]+f*src[j+step+k]);
+   }
+  }
+ }
+ if(sigma)gaussianBlur(frame.data,n,sigma);
+ context.putImageData(frame,0,0);
+ return result;
+}
+function countMatches(pred,ref){
+ const pairs=[],matches=new Map(),used=new Set();
+ pred.atoms.forEach(([x,y],i)=>ref.atoms.forEach(([u,v],j)=>{
+  const d=Math.hypot(x-u,y-v);
+  if(d<=4)pairs.push([d,i,j]);
+ }));
+ pairs.sort(([d,i,j],[e,k,l])=>d-e||i-k||j-l);
+ for(const [,i,j] of pairs)if(!matches.has(i)&&!used.has(j)){matches.set(i,j);used.add(j)}
+ const key=(i,j)=>Math.min(i,j)+'/'+Math.max(i,j);
+ const edges=new Map(ref.bonds.map(([i,j],n)=>[key(i,j),ref.orders?.[n]]));
+ let hits=0,typed=0;
+ for(const [n,[i,j]] of pred.bonds.entries()){
+  if(!matches.has(i)||!matches.has(j))continue;
+  const edge=key(matches.get(i),matches.get(j));
+  if(!edges.has(edge))continue;
+  if(pred.orders?.[n]&&pred.orders[n]===edges.get(edge))typed++;
+  hits++;edges.delete(edge);
+ }
+ return [matches.size,hits,typed];
+}
+function compareView(p){
+ $('comparison').hidden=!p?.reference;
+ if(!p?.reference)return;
+ const scores=countMatches(p.prediction,p.reference);
+ $('orderScore').hidden=!p.prediction.orders||!p.reference.orders;
+ $('orderHits').textContent=scores[2]+' / '+p.reference.bonds.length;
+ for(const [i,key,name] of [[0,'atoms','center'],[1,'bonds','link']]){
+  const extra=p.prediction[key].length-scores[i];
+  $(name+'Hits').textContent=scores[i]+' / '+p.reference[key].length;
+  $(name+'Extras').textContent=extra?'+'+extra+' extra':'';
+ }
+}
+function paintGraph(g,ref){
+ const a=g.atoms;
+ const stroke=ref?'#f58126':'#109875';
+ ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+ if(ref||$('bonds').checked){
+  if(ref)ctx.setLineDash([1.7,1.6]);
+  for(const [n,[i,j]] of g.bonds.entries()){
+   if(!a[i]||!a[j])continue;
+   ctx.beginPath();
+   ctx.moveTo(a[i][0],a[i][1]);ctx.lineTo(a[j][0],a[j][1]);
+   const color=!ref&&$('showOrders').checked&&orderColors[g.orders?.[n]];
+   ctx.lineWidth=ref?1.4:2.6;ctx.strokeStyle='rgba(255,255,255,.8)';ctx.stroke();
+   ctx.lineWidth=ref?.8:1.55;ctx.strokeStyle=color||stroke;ctx.stroke();
+  }
+ }
+ if(ref||$('atoms').checked){
+  a.forEach(([x,y,el],i)=>{
+   ctx.beginPath();ctx.arc(x,y,ref?3.7:(active===i?3.7:2.35),0,Math.PI*2);
+   if(!ref){ctx.fillStyle=colors[el]||colors.X;ctx.fill()}
+   ctx.strokeStyle=ref?stroke:'white';ctx.lineWidth=ref?1:.7;ctx.stroke();
+   if(!ref&&i===active){ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.strokeStyle='#102e25';ctx.stroke()}
+  });
+ }
+ ctx.restore();
+}
+function draw(){
+ const map=mode.endsWith('_map'),pred=mode==='pred';
+ $('atoms').disabled=$('bonds').disabled=!pred;
+ $('orderLegend').hidden=!data?.prediction?.orders||!pred;
+ $('showOrders').disabled=!$('bonds').checked;
+ $('orderLegend').classList.toggle('muted',!$('showOrders').checked||!$('bonds').checked);
+ $('stage').classList.toggle('dark',map);
+ $('truth').hidden=!$('ref').checked||!data?.reference;
+ if(!data)return;
+ ctx.setTransform(5,0,0,5,0,0);
+ ctx.fillStyle=map?'#0e2420':'white';ctx.fillRect(0,0,192,192);
+ if(map){
+  ctx.save();ctx.filter='invert(1) grayscale(1)';ctx.globalAlpha=.18;ctx.drawImage(imgs.image,0,0,192,192);
+  ctx.filter='none';ctx.globalAlpha=1;ctx.globalCompositeOperation='screen';ctx.drawImage(imgs[mode],0,0,192,192);ctx.restore();
+ }else ctx.drawImage(imgs.image,0,0,192,192);
+ if(pred)paintGraph(data.prediction,false);
+ if(!$('truth').hidden)paintGraph(data.reference,true);
+ const atom=data.prediction.atoms[active];
+ $('hint').textContent=map?'Brighter = stronger response':pred&&$('atoms').checked?
+ (atom?(names[atom[2]]||'Other')+' · x '+Math.round(atom[0])+'   y '+Math.round(atom[1]):'Point to an atom to inspect'):mode==='image'?'Input to the model':'Geometric connections';
+}
+function setMode(next){
+ mode=next;active=-1;
+ for(const b of $('modes').children)b.setAttribute('aria-pressed',String(b.dataset.view===next));
+ draw();
+}
+$('modes').onclick=e=>{if(e.target.dataset.view)setMode(e.target.dataset.view)};
+for(const id of ['atoms','bonds','ref'])$(id).onchange=()=>{active=-1;draw()};
+function point(e){
+ if(!data||mode!=='pred'||!$('atoms').checked)return;
+ const r=canvas.getBoundingClientRect(),size=Math.min(r.width,r.height);
+ const x=96+(e.clientX-r.left-r.width/2)*192/size,y=96+(e.clientY-r.top-r.height/2)*192/size;
+ let closest=-1,distance=7;
+ data.prediction.atoms.forEach(([a,b],i)=>{const d=Math.hypot(x-a,y-b);if(d<distance){distance=d;closest=i}});
+ if(closest!==active){active=closest;draw()}
+}
+canvas.onpointermove=canvas.onpointerdown=point;
+canvas.onpointerleave=e=>{if(e.pointerType==='mouse'){active=-1;draw()}};
+function status(text,state=''){
+ $('status').textContent=text;$('status').className='load small '+state;
+}
+function report(p){
+ compareView(p);
+ for(const name in orderColors)$('order-'+name).textContent=p?.prediction.orders?.filter(v=>v===name).length??'';
+ $('ac').textContent=p?.prediction.atoms.length??'—';$('bc').textContent=p?.prediction.bonds.length??'—';
+ $('runtime').textContent=p&&Number.isFinite(p.ms)?Number(p.ms.toFixed(1))+' ms':'—';
+ for(const k in names)$('num'+k).textContent=p?p.prediction.atoms.filter(a=>a[2]===k).length:'—';
+}
+function warn(text=''){$('warning').hidden=!text;$('warning').textContent=text}
+function failed(msg){
+ status('Unavailable','error');$('progress').textContent=msg;$('waiting').hidden=false;$('retry').hidden=false;
+}
+function choose(sample){
+ selected=sample;$('sample').value=sample?.name||'';
+ $('conditions').replaceChildren();
+ $('goal').hidden=sample?.name!=='Tilt challenge';
+ $('goal').textContent=sample?.name==='Tilt challenge'?'Compare the models, then check the dashed reference.':'';
+
+ const order=['clean','blur','grid','mixed'];
+ const group=samples.filter(s=>s.name===(sample?.name||samples[0]?.name)).sort((a,b)=>order.indexOf(a.condition.toLowerCase())-order.indexOf(b.condition.toLowerCase()));
+ $('conditions').style.gridTemplateColumns='repeat('+group.length+', 1fr)';
+ for(const s of group){
+  const btn=document.createElement('button');btn.textContent=s.condition.charAt(0).toUpperCase()+s.condition.slice(1);
+  btn.setAttribute('aria-pressed',String(s===sample));btn.onclick=()=>load(s);
+  $('conditions').append(btn);
+ }
+}
+async function load(sample,file=null,adjusting=false){
+ clearTimeout(challengeTimer);
+ const ticket=++request;
+ lastJob=(live=false)=>load(sample,file,live);active=-1;warn();
+ if(!adjusting)choose(sample);
+ const title=file?file.name:sample.name+' · '+sample.condition;
+ $('note').textContent=file?'Local upload · '+file.name:fileHint;
+ if(!adjusting||!data){
+  $('waiting').hidden=false;$('progress').textContent='Running the model…';$('retry').hidden=true;
+  report(null);$('ref').disabled=true;
+ }
+ status('Running','busy');
+ try{
+  const result=await localPrediction(sample,file),assets={};
+  if(ticket!==request)return;
+  await Promise.all(['image','atom_map','bond_map'].map(async key=>{
+   const img=new Image();img.src=result[key];await img.decode();assets[key]=img;
+  }));
+  if(ticket!==request)return;
+  data=result;imgs=assets;
+  $('ref').disabled=!data.reference;if(!data.reference)$('ref').checked=false;
+  canvas.setAttribute('aria-label',title+', '+data.prediction.atoms.length+' atom centers and '+data.prediction.bonds.length+' links predicted');
+  report(data);draw();window.dispatchEvent(new Event('predictionready'));$('waiting').hidden=true;status('Local model');
+ }catch(err){
+  if(ticket===request)failed(err.message||'Unable to display this sample.');
+ }
+}
+async function init(){
+ lastJob=init;$('retry').hidden=true;$('progress').textContent='Loading samples…';
+ try{
+  samples=payload.samples;
+  const blank=new Option('Your upload','');blank.hidden=true;$('sample').replaceChildren(blank);
+  for(const name of new Set(samples.map(s=>s.name)))$('sample').add(new Option(name,name));
+  if(!request)load(samples.find(s=>s.condition.toLowerCase()==='grid')||samples[0]);
+ }catch{if(!request)failed('Open the exported Vision lab file to load the model.')}
+}
+$('retry').onclick=()=>lastJob?.();
+$('sample').onchange=e=>{
+ const group=samples.filter(s=>s.name===e.target.value);
+ if(group.length)load(group.find(s=>s.condition===selected?.condition)||group[0]);
+};
+const up=$('upload'),input=$('uploadFile');
+function upload(f){
+ if(!f)return;
+ if(f.size>15*1024*1024){warn('Maximum file size is 15 MB.');return}
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)){warn('Choose a PNG, JPEG or WebP image.');return}
+ load(null,f);
+}
+up.onclick=()=>input.click();input.onchange=()=>{upload(input.files[0]);input.value=''};
+for(const name of ['dragenter','dragover','dragleave','drop'])up.addEventListener(name,e=>{
+ e.preventDefault();up.classList.toggle('drag',name==='dragover'||name==='dragenter');
+ if(name==='drop')upload(e.dataTransfer.files[0]);
+});
+/* TEXTMODE */
+init();
+</script>
+</body>
+</html>

@@ -5,6 +5,12 @@
 Образовательная платформа: берёшь известное лекарство, смотришь структуру, меняешь её и
 видишь, как меняются свойства молекулы (расчёты на RDKit).
 
+## MultiView и Vision Lab
+
+[Запуск на CPU, финальные метрики и демо](studio/research/therapeutic/MULTIVIEW.md) · [Результаты в JSON](studio/research/therapeutic/raw/multiview-v1/final.json) · [Архитектура](studio/research/therapeutic/multiview.py)
+
+Ветка содержит обученную сеть для поиска структуры по рисунку и шесть экспериментов по классификации ATC. Для проверки MultiView нужны Git LFS и Python 3.11. Доступ к Modal и видеокарта не требуются. В Studio доступна отдельная компактная модель GraphNet. Полная MultiView запускается локально в Vision Lab.
+
 ## Запуск PharmaCraft Studio
 
 Рабочая система отбора кандидатов, редактор структур, модель водной растворимости и кампании находятся в [studio/](studio/README.md). Из корня репозитория запустите Docker Desktop или Docker Engine с Compose и выполните:
