@@ -516,3 +516,65 @@ body :is(.search, .cam-search) input:focus-visible { outline: 0 !important; }
 }
 .scroll-thumb.on { opacity: 1; pointer-events: auto; }
 .scroll-thumb:hover::after, .scroll-thumb.drag::after { width: 5px; }
+
+/*
+ * Mobile and accessibility polish for the existing screens. Tokens only (npm run check:tokens).
+ * Built into dist/ui.css after typography.css, so `body`-prefixed rules there are matched here.
+ */
+
+/* iOS must not inflate text after a rotation; taps on controls respond without the double-tap delay. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body :is(button, a, summary, select, [role="button"], [role="tab"]) { touch-action: manipulation; }
+
+/* Keyboard focus ring for controls the base rule does not cover (summary, tabs, custom widgets). */
+body :is(summary, [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+/* Tables that scroll sideways: scrollbars are hidden in this app, so show soft edge shadows instead. */
+body :is(.table-scroll, .batchtable) {
+  overscroll-behavior-x: contain;
+  background:
+    linear-gradient(to right, var(--ui-card) 30%, transparent) left center / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--ui-card) 30%, transparent) right center / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ui-fg) 16%, transparent), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ui-fg) 16%, transparent), transparent) right center / 12px 100% no-repeat scroll;
+}
+
+@media (max-width: 800px) {
+  body { -webkit-tap-highlight-color: transparent; }
+
+  /* Top bar: one line, always. The page name is cut with an ellipsis instead of wrapping. */
+  body .ops-top { flex-wrap: nowrap; position: sticky; top: 0; z-index: var(--ui-z-sticky); }
+  body .crumbs { flex: 1 1 auto; min-width: 0; white-space: nowrap; }
+  body .crumbs span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  body .ops-status { flex: 0 0 auto; white-space: nowrap; margin-left: 0; }
+  body .userpill { flex: 0 0 auto; white-space: nowrap; }
+
+  /* Comfortable touch targets for the main page and panel actions. */
+  body :is(.workhead, .pagehead, .ops-panelhead) .btn:not(#_) { min-height: var(--ui-control-height-xl); padding-inline: 14px; }
+  body .iconbutton:not(#_) { width: var(--ui-control-height-xl); min-height: var(--ui-control-height-xl); }
+}
+
+@media (max-width: 560px) {
+  /* The page name alone is enough on a phone; "Workspace >" only takes room. */
+  body .crumbs > button, body .crumbs > svg { display: none; }
+  /* Status shrinks to its dot; the text stays available to screen readers via the label on the pill. */
+  body .ops-status { font-size: 0; gap: 0; }
+
+  /* Title on its own line, actions below it in a row, instead of squeezing the title next to them. */
+  body .pagehead { flex-wrap: wrap; gap: 12px; }
+  body :is(.workhead, .pagehead) > :first-child { flex: 1 1 100%; min-width: 0; }
+  body :is(.workhead, .pagehead) :is(.workactions, .buttonrow, .ar-actions) { width: 100%; flex-wrap: wrap; }
+  body :is(.workhead, .pagehead) h1 { overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body *, body *::before, body *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
