@@ -61,6 +61,8 @@ export function Shell({
 	const [drawer, setDrawer] = useState(false),
 		[compact, setCompact] = useState(false);
 	const current = campaigns.active;
+	const pillLabel =
+		user?.email?.split("@")[0] || (connected ? "Sign in" : "Local profile");
 	const choose = (p) => {
 		setDrawer(false);
 		go(p);
@@ -148,7 +150,7 @@ export function Shell({
 				</div>
 			</aside>
 			<div className="ops-app">
-				<div className="ops-top">
+				<header className="ops-top">
 					<button
 						className="mobilemenu iconbutton"
 						aria-label="Open navigation"
@@ -168,23 +170,17 @@ export function Shell({
 					<button
 						className="userpill"
 						aria-label={
-							user
-								? "Account settings"
-								: connected
-									? "Sign in"
-									: "Device notebook"
+							pillLabel +
+							(user ? ", account settings" : connected ? "" : ", device notebook")
 						}
 						onClick={
 							user ? account : connected ? auth : () => choose("notebook")
 						}
 					>
 						<UserRound size={15} />
-						<span>
-							{user?.email?.split("@")[0] ||
-								(connected ? "Sign in" : "Local profile")}
-						</span>
+						<span>{pillLabel}</span>
 					</button>
-				</div>
+				</header>
 				<main className="shell ops-main" id="main" tabIndex="-1">
 					{children}
 				</main>

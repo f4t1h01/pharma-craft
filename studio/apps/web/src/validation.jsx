@@ -143,7 +143,7 @@ function SolubilityValidation() {
 					A uniform random selection of {picks.length} from the same {supported.length} compounds would average <strong>{expected.toFixed(1)}</strong>.</p>}
 				<div className="table-scroll"><table className="operational"><thead><tr><th>Compound</th><th>Predicted logS</th><th>Measured logS</th><th>Verification result</th></tr></thead>
 					<tbody>{picks.map((row) => <tr key={row.id} className={row.id === selectedId ? "val-selected" : ""}>
-						<td><button type="button" onClick={() => setSelectedId(row.id)} aria-label={"Inspect " + row.id}>{displayName(row)} <ChevronRight size={13}/></button><small>{row.id}</small></td>
+						<td><button type="button" onClick={() => setSelectedId(row.id)} aria-label={"Inspect " + displayName(row) + " (" + row.id + ")"}>{displayName(row)} <ChevronRight size={13}/></button><small>{row.id}</small></td>
 						<td>{short(row.logS)}</td><td>{revealed ? short(row.measured) : "Hidden"}</td>
 						<td>{revealed ? (belowThreshold(row) ? "Below threshold" : "At or above threshold") : "Awaiting reveal"}</td>
 					</tr>)}</tbody></table></div>
