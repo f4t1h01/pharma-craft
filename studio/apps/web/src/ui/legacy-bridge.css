@@ -84,7 +84,7 @@ button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid
 .tenant { background: var(--ui-surface-2); border: 0; color: var(--ui-fg-secondary); border-radius: var(--ui-radius-sm); }
 .tenant-icon { border-color: var(--ui-line); color: var(--ui-fg-secondary); }
 .tenant b { color: var(--ui-fg); }
-.tenant small { color: var(--ui-fg-tertiary); }
+.tenant small { color: var(--ui-fg-secondary); }
 .ops-side nav h2 { color: var(--ui-fg-tertiary); }
 .ops-side nav a, .sidebottom button { color: var(--ui-fg-secondary); border-radius: var(--ui-radius-sm); transition: background-color 150ms; }
 .ops-side nav a svg { color: var(--ui-icon-tertiary); }
@@ -92,5 +92,5 @@ button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid
 .ops-side nav a:active, .sidebottom button:active { background: var(--ui-pressed); }
 .ops-side nav a.selected { color: var(--ui-fg); background: var(--ui-surface-3); }
 .ops-side nav a.selected svg { color: var(--ui-fg); }
-.ops-side nav a small { color: var(--ui-fg-tertiary); }
+.ops-side nav a small { color: var(--ui-fg-secondary); }
 .sidebottom { border-top-color: var(--ui-line); }

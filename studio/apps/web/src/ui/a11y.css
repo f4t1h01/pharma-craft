@@ -1,0 +1,19 @@
+/*
+ * Skip link (WCAG 2.4.1): the first Tab stop on every page, hidden until it gets keyboard focus.
+ * It is plain HTML in dist/index.html. The click handler moves focus to <main id="main"> and
+ * keeps the URL hash, because the hash is the page route.
+ */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: var(--ui-z-toast);
+  padding: 8px 14px;
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-brand);
+  color: var(--ui-on-brand);
+  font: 500 14px/20px var(--ui-font-family);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }

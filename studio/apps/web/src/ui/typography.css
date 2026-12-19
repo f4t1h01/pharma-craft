@@ -104,7 +104,6 @@ body .ops-side nav h2 {
   font: 500 12px var(--sans);
   text-transform: none;
   letter-spacing: 0;
-  opacity: .75;
   margin: 0 0 6px 12px;
 }
 body .ops-side nav section { margin-bottom: 20px; }
